@@ -1,0 +1,69 @@
+@layouts.marketing({ title: 'À propos — Église CEEV' })
+  @include('partials/site_header')
+
+  <main id="main">
+    <section class="relative overflow-hidden bg-night pb-20 pt-36 text-warm-white max-[640px]:pb-14 max-[640px]:pt-28">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_25%,rgb(48_112_201_/_32%),transparent_38%),radial-gradient(ellipse_at_18%_90%,rgb(199_63_112_/_18%),transparent_38%)]" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-[1360px] px-5 sm:px-8 xl:px-12">
+        <p class="mb-6 flex items-center gap-3 text-[.68rem] font-bold uppercase tracking-[.2em] text-white/65"><span class="h-px w-8 bg-gold"></span>LE CENTRE ÉVANGÉLIQUE CEEV</p>
+        <h1 class="m-0 max-w-[16ch] font-display text-[clamp(3.5rem,9vw,8rem)] font-black uppercase leading-[.88] tracking-[-.05em] [text-wrap:balance] max-[640px]:text-[clamp(2.7rem,13vw,4.4rem)]">Une église<br /><em class="not-italic text-gold">pour la vie.</em></h1>
+        <p class="mt-7 max-w-[42rem] text-[clamp(1rem,1.7vw,1.2rem)] leading-[1.7] text-white/75">Centre Évangélique La Parole Esprit et Vie : une église d’amour, de foi, de puissance et d’excellence.</p>
+        <a class="mt-8 inline-flex items-center gap-3 rounded-full border border-white/30 px-5 py-3 text-[.82rem] font-bold text-white transition hover:border-gold hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="/#a-propos"><span aria-hidden="true">←</span>Retour à l’accueil</a>
+      </div>
+    </section>
+
+    <section id="mission" class="bg-paper py-[clamp(4.5rem,10svh,8rem)] text-[#17131a]">
+      <div class="mx-auto grid max-w-[1360px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-20 xl:px-12">
+        <div class="relative overflow-hidden rounded-[1.6rem] shadow-[0_28px_80px_rgb(20_16_27_/_0.16)]">
+          <img class="h-[clamp(20rem,43vw,37rem)] w-full object-cover [object-position:50%_55%]" src="/images/worship-hero.jpg" alt="Une assemblée réunie pour un temps de louange" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-night/75 via-transparent to-transparent"></div>
+          <p class="absolute bottom-5 left-5 m-0 rounded-full border border-white/25 bg-night/65 px-4 py-2 text-[.65rem] font-bold tracking-[.12em] text-white backdrop-blur-md">LA PAROLE · L’ESPRIT · LA VIE</p>
+        </div>
+        <div class="max-w-[42rem]">
+          <p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#716a70]"><span class="h-px w-7 bg-gold"></span>NOTRE MISSION</p>
+          <h2 class="m-0 font-display text-[clamp(3rem,6vw,6.2rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em] [text-wrap:balance] max-[640px]:text-[clamp(2.45rem,10vw,3.4rem)]">Manifester<br /><em class="not-italic text-gold">son amour.</em></h2>
+          <p class="mt-6 text-[1.02rem] leading-[1.8] text-[#5e565d]">Manifester l’amour de Dieu et la puissance du Saint-Esprit pour le salut des âmes et la transformation spirituelle de chaque famille.</p>
+          <p class="mt-4 border-l-2 border-gold pl-5 text-[.9rem] leading-[1.75] text-[#716a70]">Notre désir est d’accompagner chacun vers une vie nouvelle en Jésus, au sein d’une communauté où l’on peut grandir, servir et trouver sa place.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="vision" class="bg-[#101019] py-[clamp(4.5rem,10svh,8rem)] text-warm-white">
+      <div class="mx-auto max-w-[1360px] px-5 sm:px-8 xl:px-12">
+        <div class="mb-10 max-w-[50rem]">
+          <p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-white/65"><span class="h-px w-7 bg-gold"></span>NOTRE VISION · ACTES 26:17-18</p>
+          <h2 class="m-0 font-display text-[clamp(3rem,6vw,6.2rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em] [text-wrap:balance] max-[640px]:text-[clamp(2.45rem,10vw,3.4rem)]">Des ténèbres<br /><em class="not-italic text-gold">à la lumière.</em></h2>
+          <p class="mt-5 max-w-[42rem] text-[.96rem] leading-[1.75] text-white/70">Ouvrir les yeux des nations pour qu’elles se tournent vers la lumière et vers Dieu. Cette vision se traduit en quatre engagements.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="rounded-2xl border border-white/10 bg-white/[.04] p-5 transition hover:-translate-y-1 hover:border-gold/50 hover:bg-white/[.07]"><span class="font-display text-xs font-bold tracking-[.14em] text-gold">01</span><h3 class="mb-2 mt-5 text-[.9rem] font-extrabold uppercase tracking-[.04em]">Éclairer les nations</h3><p class="m-0 text-[.82rem] leading-[1.6] text-white/65">Annoncer l’Évangile et dissiper les ténèbres spirituelles.</p></article>
+          <article class="rounded-2xl border border-white/10 bg-white/[.04] p-5 transition hover:-translate-y-1 hover:border-gold/50 hover:bg-white/[.07]"><span class="font-display text-xs font-bold tracking-[.14em] text-gold">02</span><h3 class="mb-2 mt-5 text-[.9rem] font-extrabold uppercase tracking-[.04em]">Libérer les familles</h3><p class="m-0 text-[.82rem] leading-[1.6] text-white/65">Sortir des chaînes du mal pour entrer dans la vie de Dieu.</p></article>
+          <article class="rounded-2xl border border-white/10 bg-white/[.04] p-5 transition hover:-translate-y-1 hover:border-gold/50 hover:bg-white/[.07]"><span class="font-display text-xs font-bold tracking-[.14em] text-gold">03</span><h3 class="mb-2 mt-5 text-[.9rem] font-extrabold uppercase tracking-[.04em]">Restaurer les cœurs</h3><p class="m-0 text-[.82rem] leading-[1.6] text-white/65">Rompre l’emprise du mal et ramener les cœurs à Dieu.</p></article>
+          <article class="rounded-2xl border border-white/10 bg-white/[.04] p-5 transition hover:-translate-y-1 hover:border-gold/50 hover:bg-white/[.07]"><span class="font-display text-xs font-bold tracking-[.14em] text-gold">04</span><h3 class="mb-2 mt-5 text-[.9rem] font-extrabold uppercase tracking-[.04em]">Réconciliation & héritage</h3><p class="m-0 text-[.82rem] leading-[1.6] text-white/65">Recevoir le pardon et une place parmi les sanctifiés.</p></article>
+        </div>
+        <p class="mb-0 mt-8 max-w-[45rem] border-l border-gold/70 pl-5 font-serif text-[1.05rem] italic leading-[1.7] text-white/65">« Ouvrir les yeux des nations afin qu’elles se tournent des ténèbres vers la lumière, de la puissance de Satan vers Dieu. » <span class="not-italic text-gold">Actes 26:17-18</span></p>
+      </div>
+    </section>
+
+    <section id="rendez-vous" class="bg-paper py-[clamp(4.5rem,10svh,8rem)] text-[#17131a]">
+      <div class="mx-auto grid max-w-[1360px] gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_.95fr] xl:px-12">
+        <div>
+          <p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#716a70]"><span class="h-px w-7 bg-gold"></span>NOUS NOUS RETROUVONS</p>
+          <h2 class="m-0 font-display text-[clamp(3rem,6vw,6.2rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em] [text-wrap:balance] max-[640px]:text-[clamp(2.45rem,10vw,3.4rem)]">Une place<br /><em class="not-italic text-gold">t’attend.</em></h2>
+          <div class="mt-8 divide-y divide-[#17131a]/10 border-y border-[#17131a]/10">
+            <div class="flex items-center justify-between gap-5 py-5"><div><h3 class="m-0 text-[.9rem] font-extrabold uppercase">Étude biblique</h3><p class="mb-0 mt-1 text-[.78rem] text-[#716a70]">Mercredi</p></div><span class="text-[.8rem] font-semibold text-[#94601c]">17h30 – 19h30</span></div>
+            <div class="flex items-center justify-between gap-5 py-5"><div><h3 class="m-0 text-[.9rem] font-extrabold uppercase">Culte d’intercession</h3><p class="mb-0 mt-1 text-[.78rem] text-[#716a70]">Vendredi</p></div><span class="text-[.8rem] font-semibold text-[#94601c]">17h30 – 19h30</span></div>
+            <div class="flex items-center justify-between gap-5 py-5"><div><h3 class="m-0 text-[.9rem] font-extrabold uppercase">Culte de célébration</h3><p class="mb-0 mt-1 text-[.78rem] text-[#716a70]">Dimanche</p></div><span class="text-[.8rem] font-semibold text-[#94601c]">08h00 – 10h30</span></div>
+          </div>
+        </div>
+        <aside class="self-end rounded-[1.5rem] bg-[#e9dfd5] p-7 sm:p-9">
+          <p class="mb-4 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#716a70]"><span class="h-px w-7 bg-gold"></span>NOUS TROUVER</p>
+          <h3 class="m-0 font-display text-[clamp(2rem,4vw,3.4rem)] font-bold uppercase leading-[.95]">Centre Évangélique<br />La Parole Esprit et Vie</h3>
+          <p class="mb-0 mt-5 max-w-[26rem] text-[.9rem] leading-[1.75] text-[#5e565d]">02 Bis, Avenue Cibimbi, Mbudi · CPA Mushie<br />Repère : route de Lutendele, en diagonale de l’École Cosmos.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  @include('partials/site_footer')
+@end

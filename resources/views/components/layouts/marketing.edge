@@ -1,3 +1,4 @@
+@let(pageTitle = $props.get('title', 'Accueil — Église CEEV'))
 <!DOCTYPE html>
 <html
   class="scroll-pt-[76px] max-sm:scroll-pt-[68px]"
@@ -8,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#090912" />
     <meta name="description" content="Une place pour toi. Découvre notre communauté et ses rencontres." />
-    <title>Accueil — Église CEEV</title>
+    <title>{{ pageTitle }}</title>
     @vite(['resources/css/home.css', 'resources/js/app.js'])
     @stack('dumper')
   </head>
