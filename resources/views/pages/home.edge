@@ -1,7 +1,7 @@
 @layouts.marketing()
   <a class="fixed left-4 top-4 z-[100] -translate-y-[180%] rounded-full bg-gold px-4 py-3 font-bold text-night focus:translate-y-0" href="#main">Aller au contenu</a>
 
-  <header class="absolute inset-x-0 top-0 z-30 text-warm-white" x-data="mobileNav" @keydown.escape.window="close()">
+  <header class="fixed inset-x-0 top-0 z-50 bg-night/95 text-warm-white shadow-lg shadow-black/20 backdrop-blur-md" x-data="mobileNav" @keydown.escape.window="close()">
     <div class="mx-auto flex h-[76px] max-w-[1560px] items-center justify-between gap-4 border-b border-white/15 px-5 sm:px-8 xl:px-12 max-sm:h-[68px]">
       <a class="inline-flex shrink-0 items-center gap-3 text-warm-white" href="#accueil" aria-label="Église CEEV, accueil">
         <img class="size-11 object-contain max-sm:size-10" src="/images/logo_white.png" alt="Logo de l’Église CEEV" />
@@ -9,15 +9,15 @@
       </a>
 
       <nav class="hidden items-center justify-center gap-[clamp(.85rem,.95vw,1.25rem)] xl:flex" aria-label="Navigation principale">
-        <a class="whitespace-nowrap text-[.72rem] text-white/80 transition-colors hover:text-white" href="#accueil" aria-current="page">Accueil</a>
-        <a class="whitespace-nowrap text-[.72rem] text-white/80 transition-colors hover:text-white" href="#a-propos">À propos</a>
-        <a class="whitespace-nowrap text-[.72rem] text-white/80 transition-colors hover:text-white" href="#rencontres">Programme</a>
-        <a class="whitespace-nowrap text-[.72rem] text-white/80 transition-colors hover:text-white" href="#predications">Prédications</a>
-        <a class="whitespace-nowrap text-[.72rem] text-white/80 transition-colors hover:text-white" href="#evenements">Événements</a>
-        <a class="whitespace-nowrap text-[.72rem] text-white/80 transition-colors hover:text-white" href="#parole">Parole du jour</a>
-        <a class="whitespace-nowrap text-[.72rem] text-white/80 transition-colors hover:text-white" href="#aide">Besoin d’aide&nbsp;?</a>
-        <a class="inline-flex items-center gap-1 whitespace-nowrap text-[.72rem] font-semibold text-gold transition-colors hover:text-amber-200" href="#contact"><svg class="size-4 fill-none stroke-current stroke-[1.7]" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.8 8.7c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z" /></svg>Faire un don</a>
-        <a class="whitespace-nowrap text-[.72rem] text-white/80 transition-colors hover:text-white" href="#aide">Parler à l’équipe</a>
+        <a class="whitespace-nowrap text-[.8rem] text-white/80 transition-colors hover:text-white" href="#accueil" aria-current="page">Accueil</a>
+        <a class="whitespace-nowrap text-[.8rem] text-white/80 transition-colors hover:text-white" href="#a-propos">À propos</a>
+        <a class="whitespace-nowrap text-[.8rem] text-white/80 transition-colors hover:text-white" href="#rencontres">Programme</a>
+        <a class="whitespace-nowrap text-[.8rem] text-white/80 transition-colors hover:text-white" href="#predications">Prédications</a>
+        <a class="whitespace-nowrap text-[.8rem] text-white/80 transition-colors hover:text-white" href="#evenements">Événements</a>
+        <a class="whitespace-nowrap text-[.8rem] text-white/80 transition-colors hover:text-white" href="#parole">Parole du jour</a>
+        <a class="whitespace-nowrap text-[.8rem] text-white/80 transition-colors hover:text-white" href="#aide">Besoin d’aide&nbsp;?</a>
+        <a class="inline-flex items-center gap-1 whitespace-nowrap text-[.8rem] font-semibold text-gold transition-colors hover:text-amber-200" href="#contact"><svg class="size-4 fill-none stroke-current stroke-[1.7]" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.8 8.7c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z" /></svg>Faire un don</a>
+        <a class="whitespace-nowrap text-[.8rem] text-white/80 transition-colors hover:text-white" href="#aide">Parler à l’équipe</a>
       </nav>
 
       <a class="hidden min-h-[2.65rem] shrink-0 items-center justify-center rounded-md bg-gold px-3 text-center text-[.7rem] font-bold leading-tight text-[#171018] transition hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white xl:inline-flex" href="#aide">Je veux donner ma vie à Jésus</a>
@@ -39,8 +39,8 @@
   </header>
 
   <main id="main">
-    <section id="accueil" class="relative isolate min-h-[max(640px,100svh)] overflow-hidden bg-night max-[640px]:min-h-[82svh]" x-data="heroCarousel" aria-label="Bienvenue à l’église" aria-roledescription="carrousel">
-      <div class="absolute inset-0" aria-live="polite">
+    <section id="accueil" class="relative isolate min-h-[max(640px,100svh)] overflow-hidden bg-night max-[640px]:min-h-[82svh]" x-data="heroCarousel" @mouseenter="pauseRotation()" @mouseleave="resumeRotation()" @focusin="pauseRotation()" @focusout="if (!$el.contains($event.relatedTarget)) resumeRotation()" aria-label="Bienvenue à l’église" aria-roledescription="carrousel">
+      <div class="absolute inset-0" :aria-live="rotationTimer ? 'off' : 'polite'">
         <template x-for="(slide, index) in slides" :key="slide.image">
           <article class="absolute inset-0 isolate overflow-hidden bg-night" :style="`--hero-image: url('${slide.image}'); --hero-position: ${slide.position}; --hero-tint: ${slide.tint};`" x-show="active === index" x-transition:enter="transition ease-out duration-700" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-500" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" :aria-hidden="(active !== index).toString()" role="group" :aria-label="`Slide ${index + 1} sur ${slides.length}`" aria-roledescription="diapositive">
             <img class="absolute inset-0 z-0 size-full scale-[1.015] object-cover" :src="slide.image" alt="" :style="`object-position: ${slide.position}`" :fetchpriority="index === 0 ? 'high' : 'auto'" />
@@ -64,8 +64,7 @@
         </template>
       </div>
 
-      <div class="absolute inset-x-0 bottom-[clamp(1rem,3svh,2.2rem)] z-[6] mx-auto flex max-w-[1560px] items-center justify-between px-5 text-warm-white sm:px-8 xl:px-12 max-[640px]:bottom-[max(.8rem,2svh)] max-[640px]:px-5">
-        <div class="flex items-center gap-2.5 font-display text-base tracking-[.12em]" aria-live="polite"><span x-text="String(active + 1).padStart(2, '0')"></span><span class="text-white/40">/</span><span x-text="String(slides.length).padStart(2, '0')"></span></div>
+      <div class="absolute inset-x-0 bottom-[clamp(1rem,3svh,2.2rem)] z-[6] mx-auto flex max-w-[1560px] items-center justify-end px-5 text-warm-white sm:px-8 xl:px-12 max-[640px]:bottom-[max(.8rem,2svh)] max-[640px]:px-5">
         <div class="flex items-center gap-3 max-[640px]:gap-2">
           <button class="grid size-10 place-items-center rounded-full border border-white/35 text-white transition hover:border-gold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white max-[640px]:size-[2.15rem]" type="button" aria-label="Diapositive précédente" @click="previous()"><svg class="size-4 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m0 0 7 7m-7-7 7-7" /></svg></button>
           <div class="flex items-center gap-1.5" role="group" aria-label="Choisir une diapositive">

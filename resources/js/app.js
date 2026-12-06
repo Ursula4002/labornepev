@@ -43,29 +43,89 @@ Alpine.data('mobileNav', function () {
 Alpine.data('heroCarousel', function () {
   return {
     active: 0,
+    rotationTimer: null,
+    rotationPaused: false,
+    reducedMotion: false,
+    motionQuery: null,
+    visibilityHandler: null,
+    motionHandler: null,
     slides: [
       {
         number: '01', category: 'Bienvenue', title: 'Une place\npour toi.',
-        description: 'Une communauté où la foi grandit et où chacun trouve sa place.',
+        description: 'Découvre une communauté où la foi grandit et où chacun trouve sa place.',
         image: '/images/worship-hero.jpg', position: '52% 48%', tint: '#b547ed', layout: 'left',
-        primaryLabel: 'Découvrir l’église', primaryHref: '#a-propos', secondaryLabel: 'Besoin d’aide ?', secondaryHref: '#aide',
+        primaryLabel: 'Voir une prédication', primaryHref: '#predications', secondaryLabel: 'Découvrir l’église', secondaryHref: '#a-propos',
       },
       {
         number: '02', category: 'La foi', title: 'Dieu veut faire\nquelque chose\nde nouveau.',
-        description: 'Prends le temps de découvrir la communauté et les rencontres qui rythment sa vie.',
+        description: 'Dieu peut ouvrir un nouveau chapitre. Découvre les rencontres qui font vivre notre communauté.',
         image: '/images/worship-crowd.jpg', position: '50% 54%', tint: '#3187f5', layout: 'left',
-        primaryLabel: 'Nos rencontres', primaryHref: '#rencontres', secondaryLabel: 'Parole du jour', secondaryHref: '#parole',
+        primaryLabel: 'Donner ma vie à Jésus', primaryHref: '#aide', secondaryLabel: 'Nos rencontres', secondaryHref: '#rencontres',
       },
       {
         number: '03', category: 'Invitation', title: 'Nous serions\nheureux de te\nrencontrer.',
-        description: 'Un accueil, un temps de partage et une place pour toi.',
+        description: 'Tu veux rencontrer l’équipe ou tu as besoin d’aide ? Nous sommes là pour t’accueillir et t’écouter.',
         image: '/images/worship-leader.jpg', position: '53% 50%', tint: '#e74c88', layout: 'split',
-        primaryLabel: 'Nous rencontrer', primaryHref: '#rencontres', secondaryLabel: 'Contacter l’équipe', secondaryHref: '#aide',
+        primaryLabel: 'Rencontrer l’équipe', primaryHref: '#aide', secondaryLabel: 'Besoin d’aide ?', secondaryHref: '#aide',
       },
     ],
-    goTo(index) { this.active = index },
-    next() { this.active = (this.active + 1) % this.slides.length },
-    previous() { this.active = (this.active - 1 + this.slides.length) % this.slides.length },
+    init() {
+      this.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+      this.reducedMotion = this.motionQuery.matches
+      this.motionHandler = (event) => {
+        this.reducedMotion = event.matches
+        if (this.reducedMotion) this.stopRotation()
+        else this.startRotation()
+      }
+      this.visibilityHandler = () => {
+        if (document.hidden) this.stopRotation()
+        else this.startRotation()
+      }
+
+      this.motionQuery.addEventListener('change', this.motionHandler)
+      document.addEventListener('visibilitychange', this.visibilityHandler)
+      this.startRotation()
+    },
+    destroy() {
+      this.stopRotation()
+      this.motionQuery?.removeEventListener('change', this.motionHandler)
+      document.removeEventListener('visibilitychange', this.visibilityHandler)
+    },
+    startRotation() {
+      if (this.rotationTimer || this.rotationPaused || this.reducedMotion || document.hidden) return
+      this.rotationTimer = window.setInterval(() => {
+        this.active = (this.active + 1) % this.slides.length
+      }, 7000)
+    },
+    stopRotation() {
+      if (!this.rotationTimer) return
+      window.clearInterval(this.rotationTimer)
+      this.rotationTimer = null
+    },
+    pauseRotation() {
+      this.rotationPaused = true
+      this.stopRotation()
+    },
+    resumeRotation() {
+      this.rotationPaused = false
+      this.startRotation()
+    },
+    resetRotation() {
+      this.stopRotation()
+      this.startRotation()
+    },
+    goTo(index) {
+      this.active = index
+      this.resetRotation()
+    },
+    next() {
+      this.active = (this.active + 1) % this.slides.length
+      this.resetRotation()
+    },
+    previous() {
+      this.active = (this.active - 1 + this.slides.length) % this.slides.length
+      this.resetRotation()
+    },
   }
 })
 
