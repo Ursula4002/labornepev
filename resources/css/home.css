@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@source "../views";
+
+@theme {
+  --color-night: #090912;
+  --color-paper: #f4f0eb;
+  --color-warm-white: #fffaf5;
+  --color-gold: #f3b24a;
+  --color-rose: #ec4c82;
+  --font-sans: "Inter", "Aptos", "Segoe UI", sans-serif;
+  --font-display: "Arial Narrow", Impact, Haettenschweiler, sans-serif;
+}
+
+:root { color-scheme: dark; scroll-behavior: smooth; overflow-x: clip; background: #090912; }
+body { min-width: 320px; margin: 0; overflow-x: clip; background: #090912; color: #fffaf5; font-family: "Inter", "Aptos", "Segoe UI", sans-serif; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+[x-cloak] { display: none !important; }
+
+/* Custom-only visual effect: SVG turbulence used as film grain. */
+.hero-grain { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E"); }

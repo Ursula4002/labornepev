@@ -1,134 +1,153 @@
 @layouts.marketing()
-  <div class="home">
-    <article class="prose-card">
-      <div class="pc-top">
-        <span class="pc-status mono tag" style="color: var(--ok);">
-          <span class="dot"></span>
-          Server ready
-        </span>
+  <a class="fixed left-4 top-4 z-[100] -translate-y-[180%] rounded-full bg-gold px-4 py-3 font-bold text-night focus:translate-y-0" href="#main">Aller au contenu</a>
+
+  <header class="absolute inset-x-0 top-0 z-30 text-warm-white" x-data="mobileNav" @keydown.escape.window="close()">
+    <div class="mx-auto flex h-[76px] max-w-[1560px] items-center justify-between gap-4 border-b border-white/15 px-5 sm:px-8 xl:px-12 max-sm:h-[68px]">
+      <a class="inline-flex shrink-0 items-center gap-3 text-warm-white" href="#accueil" aria-label="Église CEEV, accueil">
+        <img class="size-11 object-contain max-sm:size-10" src="/images/logo_white.png" alt="Logo de l’Église CEEV" />
+        <span class="grid font-display text-[1.1rem] font-extrabold leading-[.9] tracking-[.08em] max-sm:text-base">CEEV<span class="mt-1 font-sans text-[.5rem] font-semibold tracking-[.26em]">ÉGLISE</span></span>
+      </a>
+
+      <nav class="hidden items-center justify-center gap-[clamp(.85rem,.95vw,1.25rem)] xl:flex" aria-label="Navigation principale">
+        <a class="whitespace-nowrap text-[.72rem] text-white/80 transition-colors hover:text-white" href="#accueil" aria-current="page">Accueil</a>
+        <a class="whitespace-nowrap text-[.72rem] text-white/80 transition-colors hover:text-white" href="#a-propos">À propos</a>
+        <a class="whitespace-nowrap text-[.72rem] text-white/80 transition-colors hover:text-white" href="#rencontres">Programme</a>
+        <a class="whitespace-nowrap text-[.72rem] text-white/80 transition-colors hover:text-white" href="#predications">Prédications</a>
+        <a class="whitespace-nowrap text-[.72rem] text-white/80 transition-colors hover:text-white" href="#evenements">Événements</a>
+        <a class="whitespace-nowrap text-[.72rem] text-white/80 transition-colors hover:text-white" href="#parole">Parole du jour</a>
+        <a class="whitespace-nowrap text-[.72rem] text-white/80 transition-colors hover:text-white" href="#aide">Besoin d’aide&nbsp;?</a>
+        <a class="inline-flex items-center gap-1 whitespace-nowrap text-[.72rem] font-semibold text-gold transition-colors hover:text-amber-200" href="#contact"><svg class="size-4 fill-none stroke-current stroke-[1.7]" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.8 8.7c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z" /></svg>Faire un don</a>
+        <a class="whitespace-nowrap text-[.72rem] text-white/80 transition-colors hover:text-white" href="#aide">Parler à l’équipe</a>
+      </nav>
+
+      <a class="hidden min-h-[2.65rem] shrink-0 items-center justify-center rounded-md bg-gold px-3 text-center text-[.7rem] font-bold leading-tight text-[#171018] transition hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white xl:inline-flex" href="#aide">Je veux donner ma vie à Jésus</a>
+      <button class="grid size-11 shrink-0 place-content-center gap-1.5 rounded-full border border-white/40 bg-night/25 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white xl:hidden" type="button" aria-label="Ouvrir le menu" :aria-expanded="open.toString()" @click="toggle()"><span class="h-px w-4 bg-current"></span><span class="h-px w-4 bg-current"></span></button>
+    </div>
+
+    <nav class="absolute inset-x-4 top-[68px] z-20 grid max-h-[calc(100svh-5.5rem)] gap-px overflow-y-auto overscroll-contain border border-white/15 bg-night/95 p-3 shadow-2xl backdrop-blur-xl xl:hidden" x-show="open" x-cloak x-transition.opacity aria-label="Navigation mobile">
+      <a class="rounded-md px-3 py-2.5 text-[.92rem] text-white/85 hover:bg-white/10" href="#accueil" @click="close()">Accueil</a>
+      <a class="rounded-md px-3 py-2.5 text-[.92rem] text-white/85 hover:bg-white/10" href="#a-propos" @click="close()">À propos</a>
+      <a class="rounded-md px-3 py-2.5 text-[.92rem] text-white/85 hover:bg-white/10" href="#rencontres" @click="close()">Programme</a>
+      <a class="rounded-md px-3 py-2.5 text-[.92rem] text-white/85 hover:bg-white/10" href="#predications" @click="close()">Prédications</a>
+      <a class="rounded-md px-3 py-2.5 text-[.92rem] text-white/85 hover:bg-white/10" href="#evenements" @click="close()">Événements</a>
+      <a class="rounded-md px-3 py-2.5 text-[.92rem] text-white/85 hover:bg-white/10" href="#parole" @click="close()">Parole du jour</a>
+      <a class="rounded-md px-3 py-2.5 text-[.92rem] text-white/85 hover:bg-white/10" href="#aide" @click="close()">Besoin d’aide&nbsp;?</a>
+      <a class="rounded-md px-3 py-2.5 text-[.92rem] text-white/85 hover:bg-white/10" href="#aide" @click="close()">Parler à l’équipe</a>
+      <a class="inline-flex items-center gap-2 rounded-md px-3 py-2.5 text-[.92rem] font-semibold text-gold hover:bg-white/10" href="#contact" @click="close()"><svg class="size-4 fill-none stroke-current stroke-[1.7]" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.8 8.7c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z" /></svg>Faire un don</a>
+      <a class="mt-2 inline-flex min-h-[3.15rem] max-w-full items-center justify-center rounded-full bg-gold px-3 text-center text-sm font-bold leading-tight text-[#171018] transition hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#aide" @click="close()">Je veux donner ma vie à Jésus</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="accueil" class="relative isolate min-h-[max(640px,100svh)] overflow-hidden bg-night max-[640px]:min-h-[82svh]" x-data="heroCarousel" aria-label="Bienvenue à l’église" aria-roledescription="carrousel">
+      <div class="absolute inset-0" aria-live="polite">
+        <template x-for="(slide, index) in slides" :key="slide.image">
+          <article class="absolute inset-0 isolate overflow-hidden bg-night" :style="`--hero-image: url('${slide.image}'); --hero-position: ${slide.position}; --hero-tint: ${slide.tint};`" x-show="active === index" x-transition:enter="transition ease-out duration-700" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-500" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" :aria-hidden="(active !== index).toString()" role="group" :aria-label="`Slide ${index + 1} sur ${slides.length}`" aria-roledescription="diapositive">
+            <img class="absolute inset-0 z-0 size-full scale-[1.015] object-cover" :src="slide.image" alt="" :style="`object-position: ${slide.position}`" :fetchpriority="index === 0 ? 'high' : 'auto'" />
+            <div class="pointer-events-none absolute inset-0 z-[1] [background-image:linear-gradient(90deg,rgb(9_8_18_/_88%),rgb(12_10_25_/_64%)_39%,rgb(12_9_22_/_18%)_74%,rgb(8_8_17_/_28%)),linear-gradient(0deg,rgb(8_8_17_/_85%),transparent_54%,rgb(8_8_17_/_30%)),radial-gradient(ellipse_at_70%_46%,color-mix(in_srgb,var(--hero-tint),transparent_68%),transparent_48%)]" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -inset-[16%] z-[2] bg-[radial-gradient(ellipse_at_70%_40%,rgb(42_154_255_/_22%),transparent_35%),radial-gradient(ellipse_at_76%_67%,rgb(226_67_178_/_25%),transparent_29%)] blur-[50px] mix-blend-screen max-[640px]:inset-0 max-[640px]:opacity-70 max-[640px]:blur-[34px]" aria-hidden="true"></div>
+            <div class="hero-grain pointer-events-none absolute inset-0 z-[3] opacity-[.16] mix-blend-soft-light" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute inset-x-0 top-[18%] z-[4] overflow-hidden bg-cover bg-no-repeat bg-clip-text text-center font-display text-[clamp(11rem,27vw,29rem)] font-black leading-[.72] tracking-[-.07em] text-transparent opacity-[.52] [-webkit-background-clip:text] [-webkit-text-fill-color:transparent] [background-image:var(--hero-image)] [background-position:var(--hero-position,center)] [filter:brightness(1.75)_saturate(1.22)] [transform:scaleX(.86)] mix-blend-screen select-none max-[900px]:top-[23%] max-[900px]:text-[32vw] max-[640px]:top-[21%] max-[640px]:text-[31vw] max-[640px]:tracking-[-.08em] max-[640px]:opacity-[.42] max-[640px]:[transform:scaleX(.9)]" x-text="'JESUS'" aria-hidden="true"></div>
+
+            <div class="relative z-[5] mx-auto flex min-h-[max(640px,100svh)] max-w-[1560px] items-center px-5 pt-[clamp(7rem,14svh,9rem)] pb-[clamp(7.5rem,16svh,10rem)] sm:px-8 xl:px-12 max-[900px]:pt-[clamp(6rem,12svh,8rem)] max-[900px]:pb-[clamp(7.5rem,15svh,9rem)] max-[640px]:min-h-[82svh] max-[640px]:items-end max-[640px]:px-5 max-[640px]:pt-[9svh] max-[640px]:pb-[12svh]">
+              <div class="w-full max-w-[750px] max-[900px]:max-w-[680px] max-[640px]:pt-12" :class="slide.number === '02' ? 'max-w-[900px] max-[900px]:max-w-[680px]' : slide.layout === 'center' ? 'mx-auto text-center' : ''">
+                <p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-white/75 max-[640px]:mb-4 max-[640px]:text-[.58rem]" :class="slide.layout === 'center' ? 'justify-center' : ''"><span class="h-px w-7 bg-gold"></span><span x-text="slide.category"></span></p>
+                <h1 class="m-0 max-w-[12ch] whitespace-pre-line font-display text-[clamp(4.35rem,8.6vw,8.2rem)] font-black uppercase leading-[.83] tracking-[-.035em] text-warm-white [text-shadow:0_2px_30px_rgb(8_7_17_/_22%)] [text-wrap:balance] max-[900px]:text-[clamp(4.3rem,12vw,7.5rem)] max-[640px]:max-w-[10.5ch] max-[640px]:text-[clamp(2.8rem,11.5vw,4.5rem)] max-[640px]:leading-[.86]" :class="slide.number !== '01' ? 'max-w-[14ch] text-[clamp(3.2rem,5.2vw,6rem)]! max-[900px]:text-[clamp(3rem,7vw,4.5rem)]! max-[640px]:max-w-full max-[640px]:text-[clamp(2rem,8vw,3rem)]!' : ''" x-text="slide.title"></h1>
+                <p class="my-5 mb-7 max-w-[34rem] text-[clamp(.98rem,1.3vw,1.12rem)] leading-[1.65] text-white/85 max-[640px]:my-4 max-[640px]:mb-5 max-[640px]:max-w-[27rem] max-[640px]:text-[.88rem] max-[640px]:leading-[1.55]" :class="slide.layout === 'center' ? 'mx-auto' : ''" x-text="slide.description"></p>
+                <div class="flex flex-wrap items-center gap-3 max-[640px]:gap-2">
+                  <a class="inline-flex min-h-[3.2rem] items-center justify-center gap-3 rounded-full bg-gold px-5 py-3 text-sm font-bold leading-tight text-[#171018] transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white max-[640px]:min-h-12 max-[640px]:px-4 max-[640px]:text-xs" :href="slide.primaryHref" x-text="slide.primaryLabel"></a>
+                  <a class="inline-flex min-h-[3.2rem] items-center justify-center gap-3 rounded-full border border-white/60 bg-night/20 px-5 py-3 text-sm font-bold leading-tight text-warm-white transition hover:-translate-y-0.5 hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white max-[640px]:min-h-12 max-[640px]:px-4 max-[640px]:text-xs" :href="slide.secondaryHref" x-text="slide.secondaryLabel"></a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </template>
       </div>
 
-      <div class="pc-lead">Welcome to the power of a Hypermedia app.</div>
-
-      <p class="pc-para">
-        A lightweight foundation for building modern web interfaces. Straightforward, flexible, and true to the web's core simplicity.
-      </p>
-
-      <p class="pc-para">
-        This page is simply proof the engine started. Everything from here is yours to build.
-      </p>
-
-      <ul class="links">
-        <li>
-          <a class="lrow" href="https://docs.adonisjs.com" target="_blank" rel="noreferrer">
-            <span class="lrow__bullet"></span>
-            <span class="lrow__title">Documentation</span>
-            <span class="lrow__desc">Guides & API reference</span>
-            <span class="lrow__arrow">
-              @svg('lucide:arrow-up-right', { width: 16, height: 16 })
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="lrow" href="https://plus.adonisjs.com" target="_blank" rel="noreferrer">
-            <span class="lrow__bullet"></span>
-            <span class="lrow__title">AdonisJS Plus</span>
-            <span class="lrow__desc">Feature packs and Flow AI</span>
-            <span class="lrow__arrow">
-              @svg('lucide:arrow-up-right', { width: 16, height: 16 })
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="lrow" href="https://discord.com/invite/vDcEjq6" target="_blank" rel="noreferrer">
-            <span class="lrow__bullet"></span>
-            <span class="lrow__title">Discord</span>
-            <span class="lrow__desc">Meet fellow AdonisJS developers</span>
-            <span class="lrow__arrow">
-              @svg('lucide:arrow-up-right', { width: 16, height: 16 })
-            </span>
-          </a>
-        </li>
-      </ul>
-
-      <div class="stack">
-        <span class="tag">Built with</span>
-        <div class="pile" role="list" aria-label="Tech stack">
-          <span class="tile" role="listitem" title="AdonisJS" style="background: #5A45FF;">
-            <svg viewBox="0 0 160 160" fill="#fff" aria-hidden="true">
-              <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-                d="M0 80.0001C0 144.521 15.4786 160 79.9999 160 144.521 160 160 144.521 160 80.0001 160 15.4786 144.521 0 79.9999 0 15.4786 0 0 15.4786 0 80.0001zm32.2607 16.6191l25.0918-57.0266c4.2361-9.613 12.3825-14.8268 22.6474-14.8268 10.265 0 18.4113 5.2138 22.6481 14.8268l25.091 57.0266c1.141 2.77 2.118 6.3538 2.118 9.4498 0 14.175-9.939 24.114-24.114 24.114-4.828 0-8.6629-1.232-12.5444-2.479-3.9771-1.278-8.0036-2.572-13.1987-2.572-5.1349 0-9.2597 1.306-13.3154 2.589-3.9233 1.241-7.7814 2.462-12.4279 2.462-14.1752 0-24.1141-9.939-24.1141-24.114 0-3.096.9776-6.6798 2.1182-9.4498zm47.7392-47.0871L55.2344 105.581c7.332-3.422 15.8043-5.051 24.7655-5.051 8.6358 0 17.434 1.629 24.4401 5.051L79.9999 49.5321z"
-              />
-            </svg>
-          </span>
-          <span class="tile" role="listitem" title="Edge" style="background: #4F46E5;">
-            <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
-              <path d="M6 4l6 16 6-16-3 0-3 9-3-9z" />
-            </svg>
-          </span>
-          <span class="tile" role="listitem" title="Alpine.js" style="background: #2D3748;">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 7l6 6-6 6h6l6-6-6-6z" fill="#77C1D2" />
-              <path d="M9 7l6 6-6 6h6l6-6-6-6z" fill="#2D3441" />
-            </svg>
-          </span>
-          <span class="tile" role="listitem" title="TypeScript" style="background: #3178C6;">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <text
-                x="12"
-                y="17"
-                text-anchor="middle"
-                font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
-                font-weight="700"
-                font-size="10"
-                fill="#fff"
-                letter-spacing="-0.5"
-              >
-                TS
-              </text>
-            </svg>
-          </span>
-          <span class="tile" role="listitem" title="Vite" style="background: #1E1B2E;">
-            <svg viewBox="0 0 410 404" aria-hidden="true">
-              <defs>
-                <linearGradient
-                  id="viteA"
-                  x1="6"
-                  y1="33"
-                  x2="235"
-                  y2="344"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stop-color="#41D1FF" />
-                  <stop offset="1" stop-color="#BD34FE" />
-                </linearGradient>
-                <linearGradient
-                  id="viteB"
-                  x1="194"
-                  y1="8"
-                  x2="236"
-                  y2="292"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stop-color="#FFEA83" />
-                  <stop offset=".083" stop-color="#FFDD35" />
-                  <stop offset="1" stop-color="#FFA800" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M399.641 59.5246L215.643 388.545C211.844 395.338 202.084 395.378 198.228 388.618L10.5817 59.5563C6.38087 52.1896 12.6802 43.2665 21.0281 44.7586L205.223 77.6824C206.398 77.8924 207.601 77.8904 208.776 77.6763L389.119 44.8058C397.439 43.2894 403.768 52.1434 399.641 59.5246Z"
-                fill="url(#viteA)"
-              />
-              <path
-                d="M292.965 1.5744L156.801 28.2552C154.563 28.6937 152.906 30.5903 152.771 32.8664L144.395 174.33C144.198 177.662 147.258 180.248 150.51 179.498L188.42 170.749C191.967 169.931 195.172 173.055 194.443 176.622L183.18 231.775C182.422 235.487 185.907 238.661 189.532 237.56L212.947 230.446C216.577 229.344 220.065 232.527 219.297 236.242L201.398 322.875C200.278 328.294 207.486 331.249 210.492 326.603L212.5 323.5L323.454 102.072C325.312 98.3645 322.108 94.137 318.036 94.9233L279.014 102.452C275.347 103.159 272.227 99.7398 273.262 96.1457L298.731 7.66608C299.767 4.06956 296.642 0.649737 292.965 1.5744Z"
-                fill="url(#viteB)"
-              />
-            </svg>
-          </span>
+      <div class="absolute inset-x-0 bottom-[clamp(1rem,3svh,2.2rem)] z-[6] mx-auto flex max-w-[1560px] items-center justify-between px-5 text-warm-white sm:px-8 xl:px-12 max-[640px]:bottom-[max(.8rem,2svh)] max-[640px]:px-5">
+        <div class="flex items-center gap-2.5 font-display text-base tracking-[.12em]" aria-live="polite"><span x-text="String(active + 1).padStart(2, '0')"></span><span class="text-white/40">/</span><span x-text="String(slides.length).padStart(2, '0')"></span></div>
+        <div class="flex items-center gap-3 max-[640px]:gap-2">
+          <button class="grid size-10 place-items-center rounded-full border border-white/35 text-white transition hover:border-gold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white max-[640px]:size-[2.15rem]" type="button" aria-label="Diapositive précédente" @click="previous()"><svg class="size-4 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m0 0 7 7m-7-7 7-7" /></svg></button>
+          <div class="flex items-center gap-1.5" role="group" aria-label="Choisir une diapositive">
+            <template x-for="(slide, index) in slides" :key="slide.number"><button class="grid h-10 w-8 place-items-center p-0 max-[640px]:w-[1.3rem]" :aria-label="`Afficher la diapositive ${index + 1} : ${slide.category}`" :aria-pressed="(active === index).toString()" type="button" @click="goTo(index)"><span class="block h-0.5 w-full transition-colors" :class="active === index ? 'h-[3px] bg-gold!' : 'bg-white/40'"></span></button></template>
+          </div>
+          <button class="grid size-10 place-items-center rounded-full border border-white/35 text-white transition hover:border-gold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white max-[640px]:size-[2.15rem]" type="button" aria-label="Diapositive suivante" @click="next()"><svg class="size-4 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0-7-7m7 7-7 7" /></svg></button>
         </div>
       </div>
-    </article>
-  </div>
+    </section>
+
+    <section id="a-propos" class="overflow-hidden bg-paper py-[clamp(4rem,9svh,7rem)] text-[#18131a] max-[640px]:py-[clamp(3rem,8svh,4rem)]">
+      <div class="mx-auto grid max-w-[1360px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-20 xl:px-12">
+        <div class="relative pb-10 pr-4 max-[640px]:pb-7 max-[640px]:pr-4">
+          <div class="relative h-[clamp(340px,42vw,600px)] overflow-hidden max-[640px]:h-[clamp(17rem,55svh,23rem)]"><img class="size-full object-cover [object-position:50%_55%]" src="/images/worship-crowd.jpg" alt="Une assemblée réunie pendant un temps de louange" loading="lazy" /><div class="pointer-events-none absolute inset-x-0 bottom-0 top-[45%] bg-gradient-to-b from-transparent to-night/40"></div></div>
+          <p class="absolute bottom-0 right-0 z-[2] w-[min(88%,24rem)] bg-gold px-5 py-4 text-[.65rem] font-bold tracking-[.12em] text-[#211820] max-[640px]:w-[90%] max-[640px]:px-4 max-[640px]:py-3 max-[640px]:text-[.53rem]"><span class="mr-2 font-display text-xl tracking-[.04em]">CEEV</span>· UNE COMMUNAUTÉ, UNE FAMILLE</p>
+          <span class="absolute -top-8 right-1 font-display text-[clamp(6rem,12vw,11rem)] font-black leading-none text-night/[.09] max-[640px]:-top-4 max-[640px]:text-[6.5rem]" aria-hidden="true">01</span>
+        </div>
+        <div class="max-w-[38rem] py-6">
+          <p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#716a70]"><span class="h-px w-7 bg-gold"></span>À PROPOS</p>
+          <h2 class="m-0 font-display text-[clamp(3.2rem,6.2vw,6.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em] text-[#16131a] [text-wrap:balance] max-[640px]:text-[clamp(2.55rem,10vw,3.5rem)]">Une famille,<br /><em class="not-italic text-gold">pas un public.</em></h2>
+          <p class="my-6 max-w-[32rem] text-base leading-[1.8] text-[#5e565d]">Une place pour se rencontrer, découvrir la foi et grandir ensemble. Ici, chacun peut avancer à son rythme et trouver une communauté qui marche avec lui.</p>
+          <a class="inline-flex items-center gap-3 border-b border-[#aa6d20] pb-2 text-[.83rem] font-bold text-[#30212a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-night" href="#rencontres">Découvrir nos rencontres <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="rencontres" class="flex min-h-[76svh] items-center bg-[#101019] py-[clamp(4rem,9svh,7rem)] max-[640px]:py-[clamp(3rem,8svh,4rem)]">
+      <div class="mx-auto w-full max-w-[1360px] px-5 sm:px-8 xl:px-12">
+        <div class="mb-14 flex items-end justify-between gap-8 max-[640px]:mb-10 max-[640px]:flex-col max-[640px]:items-start">
+          <div><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#b5aeb2]"><span class="h-px w-7 bg-gold"></span>LA VIE DE L’ÉGLISE</p><h2 class="m-0 font-display text-[clamp(3.2rem,6.2vw,6.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em] [text-wrap:balance] max-[640px]:text-[clamp(2.55rem,10vw,3.5rem)]">Nos <em class="not-italic text-gold">rencontres.</em></h2></div>
+          <p class="m-0 max-w-[22rem] text-base leading-[1.8] text-[#c4bdc4]">Des temps pour célébrer, prier et construire des liens.</p>
+        </div>
+        <div class="border-t border-white/20">
+          <article class="grid min-h-24 grid-cols-[3.2rem_1fr_auto_1.6rem] items-center gap-5 border-b border-white/15 max-[640px]:min-h-[5.5rem] max-[640px]:grid-cols-[2rem_1fr_1.2rem] max-[640px]:gap-2.5"><span class="font-display text-[.92rem] text-gold">01</span><h3 class="m-0 font-display text-[clamp(1.5rem,2.4vw,2.25rem)] font-bold tracking-[-.02em] max-[640px]:text-[1.4rem]">Culte du dimanche</h3><p class="m-0 text-[.8rem] text-[#a59da7] max-[640px]:col-start-2 max-[640px]:row-start-2 max-[640px]:-mt-3 max-[640px]:text-[.71rem]">Horaire à confirmer</p><span class="text-xl text-gold max-[640px]:col-start-3 max-[640px]:row-span-2" aria-hidden="true">↗</span></article>
+          <article class="grid min-h-24 grid-cols-[3.2rem_1fr_auto_1.6rem] items-center gap-5 border-b border-white/15 max-[640px]:min-h-[5.5rem] max-[640px]:grid-cols-[2rem_1fr_1.2rem] max-[640px]:gap-2.5"><span class="font-display text-[.92rem] text-gold">02</span><h3 class="m-0 font-display text-[clamp(1.5rem,2.4vw,2.25rem)] font-bold tracking-[-.02em] max-[640px]:text-[1.4rem]">Temps de prière</h3><p class="m-0 text-[.8rem] text-[#a59da7] max-[640px]:col-start-2 max-[640px]:row-start-2 max-[640px]:-mt-3 max-[640px]:text-[.71rem]">Jour et horaire à confirmer</p><span class="text-xl text-gold max-[640px]:col-start-3 max-[640px]:row-span-2" aria-hidden="true">↗</span></article>
+          <article class="grid min-h-24 grid-cols-[3.2rem_1fr_auto_1.6rem] items-center gap-5 border-b border-white/15 max-[640px]:min-h-[5.5rem] max-[640px]:grid-cols-[2rem_1fr_1.2rem] max-[640px]:gap-2.5"><span class="font-display text-[.92rem] text-gold">03</span><h3 class="m-0 font-display text-[clamp(1.5rem,2.4vw,2.25rem)] font-bold tracking-[-.02em] max-[640px]:text-[1.4rem]">Jeunesse</h3><p class="m-0 text-[.8rem] text-[#a59da7] max-[640px]:col-start-2 max-[640px]:row-start-2 max-[640px]:-mt-3 max-[640px]:text-[.71rem]">Programme à confirmer</p><span class="text-xl text-gold max-[640px]:col-start-3 max-[640px]:row-span-2" aria-hidden="true">↗</span></article>
+        </div>
+        <p class="mt-4 text-xs text-[#8a838d]">Horaires et informations en attente de validation par l’équipe de l’église.</p>
+      </div>
+    </section>
+
+    <section id="evenements" class="bg-paper py-[clamp(4rem,9svh,7rem)] text-[#17131a] max-[640px]:py-[clamp(3rem,8svh,4rem)]">
+      <div class="mx-auto max-w-[1360px] px-5 sm:px-8 xl:px-12">
+        <div class="mb-14 flex items-end justify-between gap-8 max-[640px]:mb-10 max-[640px]:flex-col max-[640px]:items-start">
+          <div><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#6f6870]"><span class="h-px w-7 bg-gold"></span>À VENIR</p><h2 class="m-0 font-display text-[clamp(3.2rem,6.2vw,6.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em] text-[#151219] [text-wrap:balance] max-[640px]:text-[clamp(2.55rem,10vw,3.5rem)]">On se retrouve <em class="not-italic text-gold">bientôt.</em></h2></div>
+          <span class="rounded-full border border-[#17131a]/25 px-4 py-2.5 text-[.68rem] tracking-wide text-[#645c64]">Dates à confirmer</span>
+        </div>
+        <article class="grid min-h-96 grid-cols-[1.25fr_.75fr] bg-[#13111b] text-warm-white max-[640px]:grid-cols-1">
+          <div class="relative min-h-96 overflow-hidden max-[640px]:min-h-80"><img class="absolute inset-0 size-full object-cover [object-position:50%_58%]" src="/images/worship-leader.jpg" alt="Une personne levant les mains pendant un moment de louange" loading="lazy" /><div class="absolute inset-x-0 bottom-0 top-[45%] bg-gradient-to-b from-transparent to-night/55"></div><span class="absolute bottom-6 left-6 z-[1] text-[.62rem] font-bold tracking-[.16em]">RENDEZ-VOUS DE LA COMMUNAUTÉ</span></div>
+          <div class="flex flex-col items-start justify-center p-[clamp(1.8rem,4vw,4rem)] max-[640px]:min-h-[19rem]">
+            <p class="mb-4 font-display text-[.9rem] tracking-[.11em] text-gold">DATE À CONFIRMER</p><h3 class="m-0 font-display text-[clamp(2.2rem,4vw,4.4rem)] font-bold uppercase leading-[.95] tracking-[-.03em] max-[640px]:text-[clamp(1.75rem,8vw,2.7rem)]">Un prochain temps<br />à vivre ensemble.</h3><p class="my-5 mb-7 max-w-[21rem] text-[.85rem] leading-[1.65] text-[#b8b1bd]">Les détails de cet événement seront ajoutés par l’équipe de l’église.</p><span class="text-xs font-bold text-gold">Informations à venir <span class="ml-1" aria-hidden="true">↗</span></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="predications" class="bg-[#0b0a12] py-[clamp(4rem,9svh,7rem)] max-[640px]:py-[clamp(3rem,8svh,4rem)]">
+      <div class="mx-auto grid max-w-[1360px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.05fr_.95fr] xl:px-12">
+        <div class="relative min-h-80 overflow-hidden max-[640px]:min-h-64"><img class="absolute inset-0 size-full object-cover [object-position:48%_52%]" src="/images/worship-hero.jpg" alt="Un groupe conduit un temps de louange" loading="lazy" /><div class="absolute inset-0 bg-gradient-to-t from-night/40 to-transparent"></div><span class="absolute left-1/2 top-1/2 z-[1] grid size-[4.4rem] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/75 bg-night/35 pl-1 text-white" aria-hidden="true">▶</span></div>
+        <div class="max-w-[36rem]"><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#b5aeb2]"><span class="h-px w-7 bg-gold"></span>À ÉCOUTER</p><h2 class="m-0 font-display text-[clamp(3.2rem,6.2vw,6.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em] [text-wrap:balance] max-[640px]:text-[clamp(2.55rem,10vw,3.5rem)]">La dernière<br /><em class="not-italic text-gold">prédication.</em></h2><p class="my-6 max-w-[34rem] text-base leading-[1.8] text-[#c4bdc4]">Le prochain message sera publié ici dès qu’il sera disponible.</p><span class="mt-4 block text-xs text-[#8a838d]">Vidéo et informations à ajouter</span></div>
+      </div>
+    </section>
+
+    <section id="parole" class="flex min-h-[76svh] items-center bg-paper py-[clamp(4rem,9svh,7rem)] text-[#151219] max-[640px]:py-[clamp(3rem,8svh,4rem)]">
+      <div class="mx-auto grid w-full max-w-[1360px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr] xl:px-12">
+        <div><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#6f6870]"><span class="h-px w-7 bg-gold"></span>CHAQUE JOUR</p><h2 class="m-0 font-display text-[clamp(3.2rem,6.2vw,6.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em] [text-wrap:balance] max-[640px]:text-[clamp(2.55rem,10vw,3.5rem)]">La parole<br /><em class="not-italic text-gold">du jour.</em></h2></div>
+        <div class="relative min-h-56 border-l border-[#d9a34d] py-8 pl-14 pr-8 max-[640px]:pl-11"><span class="absolute left-4 top-0 font-serif text-6xl leading-none text-[#d7a250] max-[640px]:left-2">“</span><p class="my-4 max-w-[38rem] font-serif text-[clamp(1.5rem,3vw,2.7rem)] italic leading-[1.25] text-[#3a323a]">Le verset et la réflexion du jour seront ajoutés par l’équipe éditoriale.</p><span class="text-[.64rem] font-bold tracking-[.14em] text-[#7e747e]">RÉFÉRENCE BIBLIQUE À AJOUTER</span></div>
+      </div>
+    </section>
+
+    <section id="aide" class="overflow-hidden bg-[#292039] text-warm-white">
+      <div class="relative mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-8 px-5 py-16 sm:px-8 md:flex-row md:items-end md:py-24 xl:px-12 max-[640px]:py-[4.8rem]">
+        <div class="relative z-[1] w-full max-w-[42rem]"><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-white/70"><span class="h-px w-7 bg-gold"></span>NOUS SOMMES LÀ</p><h2 class="m-0 font-display text-[clamp(3.4rem,7vw,7rem)] font-extrabold uppercase leading-[.87] tracking-[-.04em] max-[640px]:text-[clamp(2.5rem,10vw,3.8rem)]">Tu n’as pas à<br />traverser cela seul.</h2><p class="mt-5 max-w-[27rem] text-[.94rem] leading-relaxed text-white/75">Tu souhaites donner ta vie à Jésus ou simplement parler avec quelqu’un&nbsp;? L’équipe pastorale est là pour t’écouter et t’accompagner.</p></div>
+        <div class="relative z-[2] grid justify-items-start gap-3"><a class="inline-flex min-h-[3.2rem] items-center justify-center gap-3 rounded-full bg-warm-white px-5 py-3 text-sm font-bold text-[#171018] transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#contact">Parler à l’équipe <span aria-hidden="true">↗</span></a><span class="text-[.7rem] text-white/65">Canal officiel à configurer</span></div>
+        <div class="pointer-events-none absolute -right-24 -top-56 size-[37rem] rounded-full bg-[radial-gradient(circle,rgb(210_63_143_/_42%),transparent_68%)]" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="bg-[#e7dbd0] text-[#17131a]">
+      <div class="mx-auto flex max-w-[1360px] flex-col justify-between gap-8 px-5 py-14 sm:px-8 md:flex-row md:items-center xl:px-12"><div><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#665e65]"><span class="h-px w-7 bg-gold"></span>GÉNÉROSITÉ</p><h2 class="m-0 font-display text-[clamp(3.4rem,7vw,7rem)] font-extrabold uppercase leading-[.87] tracking-[-.04em] max-[640px]:text-[clamp(2.5rem,10vw,3.8rem)]">Faire grandir<br /><em class="not-italic text-[#a9444d]">la mission.</em></h2></div><div class="max-w-[26rem]"><img class="mb-4 size-14 object-contain" src="/images/logo_dark.png" alt="Logo de l’Église CEEV" /><p class="text-[.9rem] leading-[1.7] text-[#5d535b]">Les possibilités de don seront publiées après validation des informations officielles.</p><span class="text-[.63rem] font-bold tracking-[.12em] text-[#826f74]">MÉTHODE DE DON À CONFIGURER</span></div></div>
+    </section>
+  </main>
+
+  <footer class="bg-night text-[#a9a2ac]"><div class="mx-auto flex max-w-[1560px] flex-col gap-6 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between xl:px-12"><a class="inline-flex items-center gap-3 text-warm-white" href="#accueil" aria-label="Retour à l’accueil CEEV"><img class="size-11 object-contain" src="/images/logo_white.png" alt="Logo de l’Église CEEV" /><span class="grid font-display text-lg font-extrabold leading-[.9] tracking-[.08em]">CEEV<span class="mt-1 font-sans text-[.5rem] font-semibold tracking-[.26em]">ÉGLISE</span></span></a><p class="m-0 text-[.7rem] max-[640px]:max-w-64 max-[640px]:text-xs max-[640px]:leading-relaxed">Adresse, horaires et coordonnées officielles à confirmer.</p><a href="#accueil" class="text-xs text-gold">Retour en haut ↑</a></div></footer>
 @end
