@@ -1,7 +1,7 @@
 @layouts.marketing()
   @include('partials/site_header')
 
-  <main id="main">
+  <main id="main" class="animate-[page-enter_650ms_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none">
     <section id="accueil" class="relative isolate min-h-[max(640px,100svh)] overflow-hidden bg-night max-[640px]:min-h-[82svh]" x-data="heroCarousel" @mouseenter="pauseRotation()" @mouseleave="resumeRotation()" @focusin="pauseRotation()" @focusout="if (!$el.contains($event.relatedTarget)) resumeRotation()" aria-label="Bienvenue à l’église" aria-roledescription="carrousel">
       <div class="absolute inset-0" :aria-live="rotationTimer ? 'off' : 'polite'">
         <template x-for="(slide, index) in slides" :key="slide.image">
