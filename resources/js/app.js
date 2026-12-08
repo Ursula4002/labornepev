@@ -129,4 +129,20 @@ Alpine.data('heroCarousel', function () {
   }
 })
 
+document.querySelectorAll('[data-current-year]').forEach((element) => {
+  element.textContent = String(new Date().getFullYear())
+})
+
+const backToTopButton = document.querySelector('[data-back-to-top]')
+if (backToTopButton) {
+  if ('IntersectionObserver' in window) {
+    const backToTopObserver = new IntersectionObserver(([entry]) => {
+      backToTopButton.classList.toggle('is-visible', entry.isIntersecting)
+    }, { threshold: 0.5 })
+    backToTopObserver.observe(backToTopButton)
+  } else {
+    backToTopButton.classList.add('is-visible')
+  }
+}
+
 Alpine.start()
