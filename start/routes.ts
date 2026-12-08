@@ -13,6 +13,8 @@ import router from '@adonisjs/core/services/router'
 
 router.on('/').render('pages/home').as('home')
 router.on('/a-propos').render('pages/about').as('about')
+router.on('/enseignements').render('pages/teachings').as('teachings')
+router.on('/programme').render('pages/programme').as('programme')
 
 router
   .group(() => {

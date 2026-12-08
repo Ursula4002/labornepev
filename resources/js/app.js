@@ -54,13 +54,13 @@ Alpine.data('heroCarousel', function () {
         number: '01', category: 'Bienvenue', title: 'Une place\npour toi.',
         description: 'Découvre une communauté où la foi grandit et où chacun trouve sa place.',
         image: '/images/worship-hero.jpg', position: '52% 48%', tint: '#b547ed', layout: 'left',
-        primaryLabel: 'Voir une prédication', primaryHref: '#predications', secondaryLabel: 'Découvrir l’église', secondaryHref: '#a-propos',
+        primaryLabel: 'Voir une prédication', primaryHref: '/enseignements', secondaryLabel: 'Découvrir l’église', secondaryHref: '#a-propos',
       },
       {
         number: '02', category: 'La foi', title: 'Dieu veut faire\nquelque chose\nde nouveau.',
         description: 'Dieu peut ouvrir un nouveau chapitre. Découvre les rencontres qui font vivre notre communauté.',
         image: '/images/worship-crowd.jpg', position: '50% 54%', tint: '#3187f5', layout: 'left',
-        primaryLabel: 'Donner ma vie à Jésus', primaryHref: '#aide', secondaryLabel: 'Nos rencontres', secondaryHref: '#rencontres',
+        primaryLabel: 'Donner ma vie à Jésus', primaryHref: '#aide', secondaryLabel: 'Nos rencontres', secondaryHref: '/programme',
       },
       {
         number: '03', category: 'Invitation', title: 'Nous serions\nheureux de te\nrencontrer.',
