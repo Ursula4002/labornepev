@@ -8,10 +8,10 @@
     </a>
 
     <nav class="hidden items-center justify-center gap-[clamp(.85rem,.95vw,1.25rem)] xl:flex" aria-label="Navigation principale">
-      <a class="whitespace-nowrap text-[.8rem] text-white/80 transition-colors hover:text-white" href="/#accueil">Accueil</a>
-      <a class="whitespace-nowrap text-[.8rem] text-white/80 transition-colors hover:text-white" href="/a-propos">À propos</a>
-      <a class="whitespace-nowrap text-[.8rem] text-white/80 transition-colors hover:text-white" href="/programme">Programme</a>
-      <a class="whitespace-nowrap text-[.8rem] text-white/80 transition-colors hover:text-white" href="/enseignements">Enseignements</a>
+      <a class="relative whitespace-nowrap py-2 text-[.8rem] transition-colors" :class="isActive('/') ? 'font-semibold text-gold!' : 'text-white/80 hover:text-white'" :aria-current="isActive('/') ? 'page' : null" href="/#accueil">Accueil<span class="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-gold" x-show="isActive('/')" x-cloak></span></a>
+      <a class="relative whitespace-nowrap py-2 text-[.8rem] transition-colors" :class="isActive('/a-propos') ? 'font-semibold text-gold!' : 'text-white/80 hover:text-white'" :aria-current="isActive('/a-propos') ? 'page' : null" href="/a-propos">À propos<span class="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-gold" x-show="isActive('/a-propos')" x-cloak></span></a>
+      <a class="relative whitespace-nowrap py-2 text-[.8rem] transition-colors" :class="isActive('/programme') ? 'font-semibold text-gold!' : 'text-white/80 hover:text-white'" :aria-current="isActive('/programme') ? 'page' : null" href="/programme">Programme<span class="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-gold" x-show="isActive('/programme')" x-cloak></span></a>
+      <a class="relative whitespace-nowrap py-2 text-[.8rem] transition-colors" :class="isActive('/enseignements') ? 'font-semibold text-gold!' : 'text-white/80 hover:text-white'" :aria-current="isActive('/enseignements') ? 'page' : null" href="/enseignements">Enseignements<span class="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-gold" x-show="isActive('/enseignements')" x-cloak></span></a>
       <a class="whitespace-nowrap text-[.8rem] text-white/80 transition-colors hover:text-white" href="/#evenements">Événements</a>
       <a class="whitespace-nowrap text-[.8rem] text-white/80 transition-colors hover:text-white" href="/#parole">Parole du jour</a>
       <a class="whitespace-nowrap text-[.8rem] text-white/80 transition-colors hover:text-white" href="/#aide">Besoin d’aide&nbsp;?</a>
@@ -20,14 +20,14 @@
     </nav>
 
     <a class="hidden min-h-[2.65rem] shrink-0 items-center justify-center rounded-md bg-gold px-3 text-center text-[.7rem] font-bold leading-tight text-[#171018] transition hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white xl:inline-flex" href="/#aide">Je veux donner ma vie à Jésus</a>
-    <button class="grid size-11 shrink-0 place-content-center gap-1.5 rounded-full border border-white/40 bg-night/25 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white xl:hidden" type="button" aria-label="Ouvrir le menu" :aria-expanded="open.toString()" @click="toggle()"><span class="h-px w-4 bg-current"></span><span class="h-px w-4 bg-current"></span></button>
+    <button class="grid size-11 shrink-0 place-items-center rounded-full border border-white/40 bg-night/25 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white xl:hidden" type="button" :aria-label="open ? 'Fermer le menu' : 'Ouvrir le menu'" :aria-expanded="open.toString()" @click="toggle()"><span class="relative block size-4"><span class="absolute left-0 top-1/2 h-px w-4 bg-current transition-transform duration-200" :class="open ? 'translate-y-0 rotate-45' : '-translate-y-[3px]' "></span><span class="absolute left-0 top-1/2 h-px w-4 bg-current transition-transform duration-200" :class="open ? 'translate-y-0 -rotate-45' : 'translate-y-[3px]' "></span></span></button>
   </div>
 
   <nav class="absolute inset-x-4 top-[68px] z-20 grid max-h-[calc(100svh-5.5rem)] gap-px overflow-y-auto overscroll-contain border border-white/15 bg-night/95 p-3 shadow-2xl backdrop-blur-xl xl:hidden" x-show="open" x-cloak x-transition.opacity aria-label="Navigation mobile">
-    <a class="rounded-md px-3 py-2.5 text-[.92rem] text-white/85 hover:bg-white/10" href="/#accueil" @click="close()">Accueil</a>
-    <a class="rounded-md px-3 py-2.5 text-[.92rem] text-white/85 hover:bg-white/10" href="/a-propos" @click="close()">À propos</a>
-    <a class="rounded-md px-3 py-2.5 text-[.92rem] text-white/85 hover:bg-white/10" href="/programme" @click="close()">Programme</a>
-    <a class="rounded-md px-3 py-2.5 text-[.92rem] text-white/85 hover:bg-white/10" href="/enseignements" @click="close()">Enseignements</a>
+    <a class="flex flex-col items-start rounded-md px-3 py-2.5 text-[.92rem] transition-colors" :class="isActive('/') ? 'font-semibold text-gold!' : 'text-white/85 hover:text-white'" :aria-current="isActive('/') ? 'page' : null" href="/#accueil" @click="close()">Accueil<span class="mt-1 h-0.5 w-6 rounded-full bg-gold" x-show="isActive('/')" x-cloak></span></a>
+    <a class="flex flex-col items-start rounded-md px-3 py-2.5 text-[.92rem] transition-colors" :class="isActive('/a-propos') ? 'font-semibold text-gold!' : 'text-white/85 hover:text-white'" :aria-current="isActive('/a-propos') ? 'page' : null" href="/a-propos" @click="close()">À propos<span class="mt-1 h-0.5 w-6 rounded-full bg-gold" x-show="isActive('/a-propos')" x-cloak></span></a>
+    <a class="flex flex-col items-start rounded-md px-3 py-2.5 text-[.92rem] transition-colors" :class="isActive('/programme') ? 'font-semibold text-gold!' : 'text-white/85 hover:text-white'" :aria-current="isActive('/programme') ? 'page' : null" href="/programme" @click="close()">Programme<span class="mt-1 h-0.5 w-6 rounded-full bg-gold" x-show="isActive('/programme')" x-cloak></span></a>
+    <a class="flex flex-col items-start rounded-md px-3 py-2.5 text-[.92rem] transition-colors" :class="isActive('/enseignements') ? 'font-semibold text-gold!' : 'text-white/85 hover:text-white'" :aria-current="isActive('/enseignements') ? 'page' : null" href="/enseignements" @click="close()">Enseignements<span class="mt-1 h-0.5 w-6 rounded-full bg-gold" x-show="isActive('/enseignements')" x-cloak></span></a>
     <a class="rounded-md px-3 py-2.5 text-[.92rem] text-white/85 hover:bg-white/10" href="/#evenements" @click="close()">Événements</a>
     <a class="rounded-md px-3 py-2.5 text-[.92rem] text-white/85 hover:bg-white/10" href="/#parole" @click="close()">Parole du jour</a>
     <a class="rounded-md px-3 py-2.5 text-[.92rem] text-white/85 hover:bg-white/10" href="/#aide" @click="close()">Besoin d’aide&nbsp;?</a>

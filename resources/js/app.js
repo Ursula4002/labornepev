@@ -35,8 +35,10 @@ Alpine.data('themeToggle', function () {
 Alpine.data('mobileNav', function () {
   return {
     open: false,
+    pathname: window.location.pathname,
     toggle() { this.open = !this.open },
     close() { this.open = false },
+    isActive(path) { return this.pathname === path },
   }
 })
 
