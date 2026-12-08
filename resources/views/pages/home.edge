@@ -28,7 +28,7 @@
         </template>
       </div>
 
-      <div class="absolute inset-x-0 bottom-[clamp(4.5rem,10svh,6.5rem)] z-[6] mx-auto flex max-w-[1560px] items-center justify-end px-5 text-warm-white sm:px-8 xl:px-12 max-[640px]:bottom-[1.25rem] max-[640px]:px-5">
+      <div class="absolute inset-x-0 bottom-[clamp(4.5rem,10svh,6.5rem)] z-[6] mx-auto flex max-w-[1560px] items-center justify-end px-5 text-warm-white sm:px-8 xl:px-12 max-[640px]:bottom-auto max-[640px]:top-[5rem] max-[640px]:px-5">
         <div class="flex items-center gap-3 max-[640px]:gap-2">
           <button class="grid size-10 place-items-center rounded-full border border-white/35 text-white transition hover:border-gold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white max-[640px]:size-[2.15rem]" type="button" aria-label="Diapositive précédente" @click="previous()"><svg class="size-4 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m0 0 7 7m-7-7 7-7" /></svg></button>
           <div class="flex items-center gap-1.5" role="group" aria-label="Choisir une diapositive">
@@ -39,8 +39,13 @@
       </div>
     </section>
 
-    <section class="relative z-10 px-5 py-5 sm:px-8 md:absolute md:inset-x-0 md:top-full md:-translate-y-1/2 md:px-8 md:py-0 xl:px-12 max-[640px]:px-5" aria-label="À découvrir">
-      <div class="mx-auto grid max-w-[1040px] gap-3 md:grid-cols-3 md:gap-4">
+    <section class="absolute inset-x-0 top-full z-10 -translate-y-1/2 px-5 sm:px-8 xl:px-12 max-[640px]:px-5" aria-label="À découvrir">
+      <a class="group mx-auto flex min-h-[4.25rem] w-full max-w-[30rem] items-center gap-3 rounded-[1rem] border border-white/75 bg-[linear-gradient(125deg,rgb(255_255_255_/_0.82),rgb(255_255_255_/_0.64)_48%,rgb(255_255_255_/_0.74))] px-3.5 py-2.5 text-[#1a151c] shadow-[inset_0_1px_0_rgb(255_255_255_/_0.95),0_10px_26px_rgb(20_16_27_/_0.1)] backdrop-blur-lg transition duration-300 hover:border-[#d9a34d]/70 hover:shadow-[inset_0_1px_0_rgb(255_255_255_/_0.98),0_14px_32px_rgb(20_16_27_/_0.14)] md:hidden" href="#rencontres">
+        <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-[#f3b24a]/15 text-[#9a671f] ring-1 ring-[#d9a34d]/25"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path stroke-linecap="round" d="M7.5 3v4M16.5 3v4M4 9.5h16M8 13h2m4 0h2m-8 4h2"/></svg></span>
+        <span class="min-w-0 flex-1"><span class="block text-[.52rem] font-extrabold uppercase tracking-[.12em] text-[#9a671f]">Prochain rendez-vous</span><span class="mt-0.5 block text-[.82rem] font-bold leading-tight">Étude biblique <span class="font-medium text-[#625961]">· Mercredi, 17h30–19h30</span></span></span>
+        <svg class="size-4 shrink-0 text-[#9a671f] transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+      <div class="mx-auto hidden max-w-[1040px] gap-3 md:grid md:grid-cols-3 md:gap-4">
         <a class="group relative flex min-h-[5.5rem] items-center gap-3 overflow-hidden rounded-[1.05rem] border border-white/65 bg-[linear-gradient(125deg,rgb(255_255_255_/_0.78),rgb(255_255_255_/_0.54)_48%,rgb(255_255_255_/_0.68))] p-3 text-[#1a151c] shadow-[inset_0_1px_0_rgb(255_255_255_/_0.9),inset_0_-1px_0_rgb(255_255_255_/_0.35),0_14px_36px_rgb(20_16_27_/_0.16)] backdrop-blur-lg backdrop-saturate-150 transition duration-300 hover:-translate-y-0.5 hover:border-white/85 hover:bg-[linear-gradient(125deg,rgb(255_255_255_/_0.84),rgb(255_255_255_/_0.62)_48%,rgb(255_255_255_/_0.74))] hover:shadow-[inset_0_1px_0_rgb(255_255_255_/_0.96),inset_0_-1px_0_rgb(255_255_255_/_0.42),0_18px_40px_rgb(20_16_27_/_0.18)]" href="#rencontres">
           <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-[#f3b24a]/20 text-[#8c5717] ring-1 ring-[#d9a34d]/25"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path stroke-linecap="round" d="M7.5 3v4M16.5 3v4M4 9.5h16M8 13h2m4 0h2m-8 4h2"/></svg></span>
           <span class="min-w-0 flex-1"><span class="mb-0.5 block text-[.53rem] font-extrabold uppercase tracking-[.13em] text-[#815519]">Prochain rendez-vous</span><span class="block font-display text-[.92rem] font-bold uppercase leading-tight">Étude biblique</span><span class="mt-0.5 block text-[.64rem] text-[#534a52]">Mercredi · 17h30–19h30</span></span>
