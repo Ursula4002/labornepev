@@ -10,8 +10,14 @@
 import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
+import { getDailyVerse } from '#services/youversion_service'
 
-router.on('/').render('pages/home').as('home')
+router
+  .get('/', async ({ view }) => {
+    const dailyVerse = await getDailyVerse()
+    return view.render('pages/home', { dailyVerse })
+  })
+  .as('home')
 router.on('/a-propos').render('pages/about').as('about')
 router.on('/enseignements').render('pages/teachings').as('teachings')
 router.on('/programme').render('pages/programme').as('programme')
