@@ -6,4 +6,5 @@
 export const controllers = {
   NewAccount: () => import('#controllers/new_account_controller'),
   Session: () => import('#controllers/session_controller'),
+  TestimonialSubmissions: () => import('#controllers/testimonial_submissions_controller'),
 }

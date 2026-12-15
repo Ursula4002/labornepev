@@ -1,134 +1,310 @@
 @layouts.marketing()
-  <div class="home">
-    <article class="prose-card">
-      <div class="pc-top">
-        <span class="pc-status mono tag" style="color: var(--ok);">
-          <span class="dot"></span>
-          Server ready
-        </span>
+  @include('partials/site_header')
+
+  <main id="main" class="animate-[page-enter_650ms_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none">
+    <div class="relative">
+    <section id="accueil" class="relative isolate min-h-[max(640px,100svh)] overflow-hidden bg-night max-[640px]:min-h-[82svh]" x-data="heroCarousel" @mouseenter="pauseRotation()" @mouseleave="resumeRotation()" @focusin="pauseRotation()" @focusout="if (!$el.contains($event.relatedTarget)) resumeRotation()" aria-label="Bienvenue à l’église" aria-roledescription="carrousel">
+      <div class="absolute inset-0" :aria-live="rotationTimer ? 'off' : 'polite'">
+        <template x-for="(slide, index) in slides" :key="slide.image">
+          <article class="absolute inset-0 isolate overflow-hidden bg-night" :style="`--hero-image: url('${slide.image}'); --hero-position: ${slide.position}; --hero-tint: ${slide.tint};`" x-show="active === index" x-transition:enter="transition ease-out duration-700" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-500" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" :aria-hidden="(active !== index).toString()" role="group" :aria-label="`Slide ${index + 1} sur ${slides.length}`" aria-roledescription="diapositive">
+            <img class="absolute inset-0 z-0 size-full scale-[1.015] object-cover" :src="slide.image" alt="" :style="`object-position: ${slide.position}`" :fetchpriority="index === 0 ? 'high' : 'auto'" />
+            <div class="pointer-events-none absolute inset-0 z-[1] [background-image:linear-gradient(90deg,rgb(9_8_18_/_88%),rgb(12_10_25_/_64%)_39%,rgb(12_9_22_/_18%)_74%,rgb(8_8_17_/_28%)),linear-gradient(0deg,rgb(8_8_17_/_85%),transparent_54%,rgb(8_8_17_/_30%)),radial-gradient(ellipse_at_70%_46%,color-mix(in_srgb,var(--hero-tint),transparent_68%),transparent_48%)]" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -inset-[16%] z-[2] bg-[radial-gradient(ellipse_at_70%_40%,rgb(42_154_255_/_22%),transparent_35%),radial-gradient(ellipse_at_76%_67%,rgb(226_67_178_/_25%),transparent_29%)] blur-[50px] mix-blend-screen max-[640px]:inset-0 max-[640px]:opacity-70 max-[640px]:blur-[34px]" aria-hidden="true"></div>
+            <div class="hero-grain pointer-events-none absolute inset-0 z-[3] opacity-[.16] mix-blend-soft-light" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute inset-x-0 top-[18%] z-[4] overflow-hidden bg-cover bg-no-repeat bg-clip-text text-center font-display text-[clamp(11rem,27vw,29rem)] font-black leading-[.72] tracking-[-.07em] text-transparent opacity-[.52] [-webkit-background-clip:text] [-webkit-text-fill-color:transparent] [background-image:var(--hero-image)] [background-position:var(--hero-position,center)] [filter:brightness(1.75)_saturate(1.22)] [transform:scaleX(.86)] mix-blend-screen select-none max-[900px]:top-[23%] max-[900px]:text-[32vw] max-[640px]:top-[21%] max-[640px]:text-[31vw] max-[640px]:tracking-[-.08em] max-[640px]:opacity-[.42] max-[640px]:[transform:scaleX(.9)]" x-text="'JESUS'" aria-hidden="true"></div>
+
+            <div class="relative z-[5] mx-auto flex min-h-[max(640px,100svh)] max-w-[1560px] items-center px-5 pt-[clamp(7rem,14svh,9rem)] pb-[clamp(7.5rem,16svh,10rem)] sm:px-8 xl:px-12 max-[900px]:pt-[clamp(6rem,12svh,8rem)] max-[900px]:pb-[clamp(7.5rem,15svh,9rem)] max-[640px]:min-h-[82svh] max-[640px]:items-end max-[640px]:px-5 max-[640px]:pt-[9svh] max-[640px]:pb-[12svh]">
+              <div class="w-full max-w-[750px] max-[900px]:max-w-[680px] max-[640px]:pt-12" :class="slide.number === '02' ? 'max-w-[900px] max-[900px]:max-w-[680px]' : slide.layout === 'center' ? 'mx-auto text-center' : ''">
+                <p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-white/75 max-[640px]:mb-4 max-[640px]:text-[.58rem]" :class="slide.layout === 'center' ? 'justify-center' : ''"><span class="h-px w-7 bg-gold"></span><span x-text="slide.category"></span></p>
+                <h1 class="m-0 max-w-[12ch] whitespace-pre-line font-display text-[clamp(4.35rem,8.6vw,8.2rem)] font-black uppercase leading-[.83] tracking-[-.035em] text-warm-white [text-shadow:0_2px_30px_rgb(8_7_17_/_22%)] [text-wrap:balance] max-[900px]:text-[clamp(4.3rem,12vw,7.5rem)] max-[640px]:max-w-[10.5ch] max-[640px]:text-[clamp(2.8rem,11.5vw,4.5rem)] max-[640px]:leading-[.86]" :class="slide.number !== '01' ? 'max-w-[14ch] text-[clamp(3.2rem,5.2vw,6rem)]! max-[900px]:text-[clamp(3rem,7vw,4.5rem)]! max-[640px]:max-w-full max-[640px]:text-[clamp(2rem,8vw,3rem)]!' : ''" x-text="slide.title"></h1>
+                <p class="my-5 mb-7 max-w-[34rem] text-[clamp(.98rem,1.3vw,1.12rem)] leading-[1.65] text-white/85 max-[640px]:my-4 max-[640px]:mb-5 max-[640px]:max-w-[27rem] max-[640px]:text-[.88rem] max-[640px]:leading-[1.55]" :class="slide.layout === 'center' ? 'mx-auto' : ''" x-text="slide.description"></p>
+                <div class="flex flex-wrap items-center gap-3 max-[640px]:gap-2">
+                  <a class="inline-flex min-h-[3.2rem] items-center justify-center gap-3 rounded-full bg-gold px-5 py-3 text-sm font-bold leading-tight text-[#171018] transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white max-[640px]:min-h-12 max-[640px]:px-4 max-[640px]:text-xs" :href="slide.primaryHref" x-text="slide.primaryLabel"></a>
+                  <a class="inline-flex min-h-[3.2rem] items-center justify-center gap-3 rounded-full border border-white/60 bg-night/20 px-5 py-3 text-sm font-bold leading-tight text-warm-white transition hover:-translate-y-0.5 hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white max-[640px]:min-h-12 max-[640px]:px-4 max-[640px]:text-xs" :href="slide.secondaryHref" x-text="slide.secondaryLabel"></a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </template>
       </div>
 
-      <div class="pc-lead">Welcome to the power of a Hypermedia app.</div>
-
-      <p class="pc-para">
-        A lightweight foundation for building modern web interfaces. Straightforward, flexible, and true to the web's core simplicity.
-      </p>
-
-      <p class="pc-para">
-        This page is simply proof the engine started. Everything from here is yours to build.
-      </p>
-
-      <ul class="links">
-        <li>
-          <a class="lrow" href="https://docs.adonisjs.com" target="_blank" rel="noreferrer">
-            <span class="lrow__bullet"></span>
-            <span class="lrow__title">Documentation</span>
-            <span class="lrow__desc">Guides & API reference</span>
-            <span class="lrow__arrow">
-              @svg('lucide:arrow-up-right', { width: 16, height: 16 })
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="lrow" href="https://plus.adonisjs.com" target="_blank" rel="noreferrer">
-            <span class="lrow__bullet"></span>
-            <span class="lrow__title">AdonisJS Plus</span>
-            <span class="lrow__desc">Feature packs and Flow AI</span>
-            <span class="lrow__arrow">
-              @svg('lucide:arrow-up-right', { width: 16, height: 16 })
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="lrow" href="https://discord.com/invite/vDcEjq6" target="_blank" rel="noreferrer">
-            <span class="lrow__bullet"></span>
-            <span class="lrow__title">Discord</span>
-            <span class="lrow__desc">Meet fellow AdonisJS developers</span>
-            <span class="lrow__arrow">
-              @svg('lucide:arrow-up-right', { width: 16, height: 16 })
-            </span>
-          </a>
-        </li>
-      </ul>
-
-      <div class="stack">
-        <span class="tag">Built with</span>
-        <div class="pile" role="list" aria-label="Tech stack">
-          <span class="tile" role="listitem" title="AdonisJS" style="background: #5A45FF;">
-            <svg viewBox="0 0 160 160" fill="#fff" aria-hidden="true">
-              <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-                d="M0 80.0001C0 144.521 15.4786 160 79.9999 160 144.521 160 160 144.521 160 80.0001 160 15.4786 144.521 0 79.9999 0 15.4786 0 0 15.4786 0 80.0001zm32.2607 16.6191l25.0918-57.0266c4.2361-9.613 12.3825-14.8268 22.6474-14.8268 10.265 0 18.4113 5.2138 22.6481 14.8268l25.091 57.0266c1.141 2.77 2.118 6.3538 2.118 9.4498 0 14.175-9.939 24.114-24.114 24.114-4.828 0-8.6629-1.232-12.5444-2.479-3.9771-1.278-8.0036-2.572-13.1987-2.572-5.1349 0-9.2597 1.306-13.3154 2.589-3.9233 1.241-7.7814 2.462-12.4279 2.462-14.1752 0-24.1141-9.939-24.1141-24.114 0-3.096.9776-6.6798 2.1182-9.4498zm47.7392-47.0871L55.2344 105.581c7.332-3.422 15.8043-5.051 24.7655-5.051 8.6358 0 17.434 1.629 24.4401 5.051L79.9999 49.5321z"
-              />
-            </svg>
-          </span>
-          <span class="tile" role="listitem" title="Edge" style="background: #4F46E5;">
-            <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
-              <path d="M6 4l6 16 6-16-3 0-3 9-3-9z" />
-            </svg>
-          </span>
-          <span class="tile" role="listitem" title="Alpine.js" style="background: #2D3748;">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 7l6 6-6 6h6l6-6-6-6z" fill="#77C1D2" />
-              <path d="M9 7l6 6-6 6h6l6-6-6-6z" fill="#2D3441" />
-            </svg>
-          </span>
-          <span class="tile" role="listitem" title="TypeScript" style="background: #3178C6;">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <text
-                x="12"
-                y="17"
-                text-anchor="middle"
-                font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
-                font-weight="700"
-                font-size="10"
-                fill="#fff"
-                letter-spacing="-0.5"
-              >
-                TS
-              </text>
-            </svg>
-          </span>
-          <span class="tile" role="listitem" title="Vite" style="background: #1E1B2E;">
-            <svg viewBox="0 0 410 404" aria-hidden="true">
-              <defs>
-                <linearGradient
-                  id="viteA"
-                  x1="6"
-                  y1="33"
-                  x2="235"
-                  y2="344"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stop-color="#41D1FF" />
-                  <stop offset="1" stop-color="#BD34FE" />
-                </linearGradient>
-                <linearGradient
-                  id="viteB"
-                  x1="194"
-                  y1="8"
-                  x2="236"
-                  y2="292"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stop-color="#FFEA83" />
-                  <stop offset=".083" stop-color="#FFDD35" />
-                  <stop offset="1" stop-color="#FFA800" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M399.641 59.5246L215.643 388.545C211.844 395.338 202.084 395.378 198.228 388.618L10.5817 59.5563C6.38087 52.1896 12.6802 43.2665 21.0281 44.7586L205.223 77.6824C206.398 77.8924 207.601 77.8904 208.776 77.6763L389.119 44.8058C397.439 43.2894 403.768 52.1434 399.641 59.5246Z"
-                fill="url(#viteA)"
-              />
-              <path
-                d="M292.965 1.5744L156.801 28.2552C154.563 28.6937 152.906 30.5903 152.771 32.8664L144.395 174.33C144.198 177.662 147.258 180.248 150.51 179.498L188.42 170.749C191.967 169.931 195.172 173.055 194.443 176.622L183.18 231.775C182.422 235.487 185.907 238.661 189.532 237.56L212.947 230.446C216.577 229.344 220.065 232.527 219.297 236.242L201.398 322.875C200.278 328.294 207.486 331.249 210.492 326.603L212.5 323.5L323.454 102.072C325.312 98.3645 322.108 94.137 318.036 94.9233L279.014 102.452C275.347 103.159 272.227 99.7398 273.262 96.1457L298.731 7.66608C299.767 4.06956 296.642 0.649737 292.965 1.5744Z"
-                fill="url(#viteB)"
-              />
-            </svg>
-          </span>
+      <div class="absolute inset-x-0 bottom-[clamp(4.5rem,10svh,6.5rem)] z-[6] mx-auto flex max-w-[1560px] items-center justify-end px-5 text-warm-white sm:px-8 xl:px-12 max-[640px]:bottom-auto max-[640px]:top-[5rem] max-[640px]:px-5">
+        <div class="flex items-center gap-3 max-[640px]:gap-2">
+          <button class="grid size-10 place-items-center rounded-full border border-white/35 text-white transition hover:border-gold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white max-[640px]:size-[2.15rem]" type="button" aria-label="Diapositive précédente" @click="previous()"><svg class="size-4 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m0 0 7 7m-7-7 7-7" /></svg></button>
+          <div class="flex items-center gap-1.5" role="group" aria-label="Choisir une diapositive">
+            <template x-for="(slide, index) in slides" :key="slide.number"><button class="grid h-10 w-8 place-items-center p-0 max-[640px]:w-[1.3rem]" :aria-label="`Afficher la diapositive ${index + 1} : ${slide.category}`" :aria-pressed="(active === index).toString()" type="button" @click="goTo(index)"><span class="block h-0.5 w-full transition-colors" :class="active === index ? 'h-[3px] bg-gold!' : 'bg-white/40'"></span></button></template>
+          </div>
+          <button class="grid size-10 place-items-center rounded-full border border-white/35 text-white transition hover:border-gold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white max-[640px]:size-[2.15rem]" type="button" aria-label="Diapositive suivante" @click="next()"><svg class="size-4 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0-7-7m7 7-7 7" /></svg></button>
         </div>
       </div>
-    </article>
-  </div>
+    </section>
+
+    <section class="absolute inset-x-0 top-full z-10 -translate-y-1/2 px-5 sm:px-8 xl:px-12 max-[640px]:px-5" aria-label="À découvrir">
+      <a class="group mx-auto flex min-h-[4.25rem] w-full max-w-[30rem] items-center gap-3 rounded-[1rem] border border-white/75 bg-[linear-gradient(125deg,rgb(255_255_255_/_0.82),rgb(255_255_255_/_0.64)_48%,rgb(255_255_255_/_0.74))] px-3.5 py-2.5 text-[#1a151c] shadow-[inset_0_1px_0_rgb(255_255_255_/_0.95),0_10px_26px_rgb(20_16_27_/_0.1)] backdrop-blur-lg transition duration-300 hover:border-[#d9a34d]/70 hover:shadow-[inset_0_1px_0_rgb(255_255_255_/_0.98),0_14px_32px_rgb(20_16_27_/_0.14)] md:hidden" href="#rencontres">
+        <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-[#f3b24a]/15 text-[#9a671f] ring-1 ring-[#d9a34d]/25"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path stroke-linecap="round" d="M7.5 3v4M16.5 3v4M4 9.5h16M8 13h2m4 0h2m-8 4h2"/></svg></span>
+        <span class="min-w-0 flex-1"><span class="block text-[.52rem] font-extrabold uppercase tracking-[.12em] text-[#9a671f]">Prochain rendez-vous</span><span class="mt-0.5 block text-[.82rem] font-bold leading-tight">Étude biblique <span class="font-medium text-[#625961]">· Mercredi, 17h30–19h30</span></span></span>
+        <svg class="size-4 shrink-0 text-[#9a671f] transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+      <div class="mx-auto hidden max-w-[1040px] gap-3 md:grid md:grid-cols-3 md:gap-4">
+        <a class="group relative flex min-h-[5.5rem] items-center gap-3 overflow-hidden rounded-[1.05rem] border border-white/65 bg-[linear-gradient(125deg,rgb(255_255_255_/_0.78),rgb(255_255_255_/_0.54)_48%,rgb(255_255_255_/_0.68))] p-3 text-[#1a151c] shadow-[inset_0_1px_0_rgb(255_255_255_/_0.9),inset_0_-1px_0_rgb(255_255_255_/_0.35),0_14px_36px_rgb(20_16_27_/_0.16)] backdrop-blur-lg backdrop-saturate-150 transition duration-300 hover:-translate-y-0.5 hover:border-white/85 hover:bg-[linear-gradient(125deg,rgb(255_255_255_/_0.84),rgb(255_255_255_/_0.62)_48%,rgb(255_255_255_/_0.74))] hover:shadow-[inset_0_1px_0_rgb(255_255_255_/_0.96),inset_0_-1px_0_rgb(255_255_255_/_0.42),0_18px_40px_rgb(20_16_27_/_0.18)]" href="#rencontres">
+          <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-[#f3b24a]/20 text-[#8c5717] ring-1 ring-[#d9a34d]/25"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path stroke-linecap="round" d="M7.5 3v4M16.5 3v4M4 9.5h16M8 13h2m4 0h2m-8 4h2"/></svg></span>
+          <span class="min-w-0 flex-1"><span class="mb-0.5 block text-[.53rem] font-extrabold uppercase tracking-[.13em] text-[#815519]">Prochain rendez-vous</span><span class="block font-display text-[.92rem] font-bold uppercase leading-tight">Étude biblique</span><span class="mt-0.5 block text-[.64rem] text-[#534a52]">Mercredi · 17h30–19h30</span></span>
+          <span class="grid size-7 shrink-0 place-items-center rounded-full border border-[#80531d]/35 text-[#80531d] transition group-hover:border-[#80531d]/60 group-hover:bg-white/30" aria-hidden="true"><svg class="size-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
+        <a class="group relative flex min-h-[5.5rem] items-center gap-3 overflow-hidden rounded-[1.05rem] border border-white/65 bg-[linear-gradient(125deg,rgb(255_255_255_/_0.78),rgb(255_255_255_/_0.54)_48%,rgb(255_255_255_/_0.68))] p-3 text-[#1a151c] shadow-[inset_0_1px_0_rgb(255_255_255_/_0.9),inset_0_-1px_0_rgb(255_255_255_/_0.35),0_14px_36px_rgb(20_16_27_/_0.16)] backdrop-blur-lg backdrop-saturate-150 transition duration-300 hover:-translate-y-0.5 hover:border-white/85 hover:bg-[linear-gradient(125deg,rgb(255_255_255_/_0.84),rgb(255_255_255_/_0.62)_48%,rgb(255_255_255_/_0.74))] hover:shadow-[inset_0_1px_0_rgb(255_255_255_/_0.96),inset_0_-1px_0_rgb(255_255_255_/_0.42),0_18px_40px_rgb(20_16_27_/_0.18)]" href="#predications">
+          <span class="grid size-9 shrink-0 place-items-center rounded-lg border border-white/30 bg-white/20 text-[#8c5717]"><svg class="ml-0.5 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 9 6-9 6V6Z"/><circle cx="12" cy="12" r="9.25"/></svg></span>
+          <span class="min-w-0 flex-1"><span class="mb-0.5 block text-[.53rem] font-extrabold uppercase tracking-[.13em] text-[#815519]">À écouter</span><span class="block font-display text-[.92rem] font-bold uppercase leading-tight">Messages & prédications</span><span class="mt-0.5 block text-[.64rem] text-[#534a52]">Retrouve nos enseignements</span></span>
+          <span class="grid size-7 shrink-0 place-items-center rounded-full border border-[#80531d]/35 text-[#80531d] transition group-hover:border-[#80531d]/60 group-hover:bg-white/30" aria-hidden="true"><svg class="size-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
+        <a class="group relative flex min-h-[5.5rem] items-center gap-3 overflow-hidden rounded-[1.05rem] border border-white/65 bg-[linear-gradient(125deg,rgb(255_255_255_/_0.78),rgb(255_255_255_/_0.54)_48%,rgb(255_255_255_/_0.68))] p-3 text-[#1a151c] shadow-[inset_0_1px_0_rgb(255_255_255_/_0.9),inset_0_-1px_0_rgb(255_255_255_/_0.35),0_14px_36px_rgb(20_16_27_/_0.16)] backdrop-blur-lg backdrop-saturate-150 transition duration-300 hover:-translate-y-0.5 hover:border-white/85 hover:bg-[linear-gradient(125deg,rgb(255_255_255_/_0.84),rgb(255_255_255_/_0.62)_48%,rgb(255_255_255_/_0.74))] hover:shadow-[inset_0_1px_0_rgb(255_255_255_/_0.96),inset_0_-1px_0_rgb(255_255_255_/_0.42),0_18px_40px_rgb(20_16_27_/_0.18)]" href="#a-propos">
+          <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-[#292039]/[.09] text-[#51425f] ring-1 ring-[#292039]/10"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7.5-3.8 7.5-10.2A4.3 4.3 0 0 0 12 8.6a4.3 4.3 0 0 0-7.5 2.2C4.5 17.2 12 21 12 21Z"/><path stroke-linecap="round" d="M8.5 13h2l1.2-2.3 1.6 4 1.1-1.7h1.1"/></svg></span>
+          <span class="min-w-0 flex-1"><span class="mb-0.5 block text-[.53rem] font-extrabold uppercase tracking-[.13em] text-[#62566a]">Bienvenue chez nous</span><span class="block font-display text-[.92rem] font-bold uppercase leading-tight">Une place pour toi</span><span class="mt-0.5 block text-[.64rem] text-[#534a52]">Découvre notre vision</span></span>
+          <span class="grid size-7 shrink-0 place-items-center rounded-full border border-[#80531d]/35 text-[#80531d] transition group-hover:border-[#80531d]/60 group-hover:bg-white/30" aria-hidden="true"><svg class="size-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </section>
+    </div>
+
+    <section id="a-propos" class="overflow-hidden bg-paper py-[clamp(4rem,9svh,7rem)] text-[#18131a] max-[640px]:py-[clamp(3rem,8svh,4rem)]">
+      <div class="mx-auto grid max-w-[1360px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-16 xl:px-12">
+        <div class="relative overflow-hidden rounded-[1.6rem] border border-white shadow-[0_28px_80px_rgb(20_16_27_/_0.14)]">
+          <div class="relative h-[clamp(340px,42vw,600px)] overflow-hidden max-[640px]:h-[clamp(17rem,55svh,23rem)]"><img class="size-full object-cover [object-position:50%_55%]" src="/images/worship-crowd.jpg" alt="Une assemblée réunie pendant un temps de louange" loading="lazy" /><div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/85 via-night/10 to-transparent"></div><div class="absolute bottom-5 left-5 right-5 rounded-xl border border-white/15 bg-night/75 px-5 py-4 text-warm-white shadow-xl backdrop-blur-md max-[640px]:bottom-4 max-[640px]:left-4 max-[640px]:right-4 max-[640px]:px-4 max-[640px]:py-3"><p class="mb-1 text-[.58rem] font-bold tracking-[.2em] text-gold">NOTRE IDENTITÉ</p><p class="m-0 text-[.9rem] font-extrabold uppercase leading-snug tracking-[.06em] max-[640px]:text-[.76rem]">Une église d’amour, de foi et de puissance</p></div></div>
+        </div>
+        <div class="max-w-[44rem] py-6">
+          <p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#716a70]"><span class="h-px w-7 bg-gold"></span>NOTRE VISION · ACTES 26:17-18</p>
+          <h2 class="m-0 font-display text-[clamp(3.2rem,6.2vw,6.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em] text-[#16131a] [text-wrap:balance] max-[640px]:text-[clamp(2.55rem,10vw,3.5rem)]">Des ténèbres<br /><em class="not-italic text-gold">à la lumière.</em></h2>
+          <p class="my-5 max-w-[38rem] text-[.94rem] leading-[1.7] text-[#5e565d]">Manifester l’amour de Dieu et la puissance du Saint-Esprit pour le salut et la transformation spirituelle de chaque famille.</p>
+          <p class="mb-4 text-[.68rem] font-bold uppercase tracking-[.14em] text-[#716a70]">Quatre engagements au cœur de notre mission</p>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <article class="group relative overflow-hidden rounded-2xl border border-[#d8cdbf] bg-white p-5 shadow-[0_16px_42px_rgb(27_20_31_/_0.07)] transition duration-300 hover:-translate-y-1 hover:border-[#d9a34d] hover:shadow-[0_24px_50px_rgb(27_20_31_/_0.13)] max-[640px]:p-4"><span class="grid size-10 place-items-center rounded-full bg-[#fbf1df] font-display text-[.68rem] font-bold tracking-[.1em] text-[#94601c] ring-1 ring-[#d9a34d]/25">01</span><h3 class="mb-1 mt-4 text-[.86rem] font-extrabold uppercase tracking-[.04em]">Éclairer les nations</h3><p class="m-0 text-[.78rem] leading-[1.55] text-[#625961]">Annoncer l’Évangile et dissiper les ténèbres.</p><span class="absolute -bottom-10 -right-7 size-24 rounded-full bg-[#f7e8ca]/45 transition-transform duration-300 group-hover:scale-150" aria-hidden="true"></span></article>
+            <article class="group relative overflow-hidden rounded-2xl border border-[#d8cdbf] bg-white p-5 shadow-[0_16px_42px_rgb(27_20_31_/_0.07)] transition duration-300 hover:-translate-y-1 hover:border-[#d9a34d] hover:shadow-[0_24px_50px_rgb(27_20_31_/_0.13)] max-[640px]:p-4"><span class="grid size-10 place-items-center rounded-full bg-[#fbf1df] font-display text-[.68rem] font-bold tracking-[.1em] text-[#94601c] ring-1 ring-[#d9a34d]/25">02</span><h3 class="mb-1 mt-4 text-[.86rem] font-extrabold uppercase tracking-[.04em]">Libérer les familles</h3><p class="m-0 text-[.78rem] leading-[1.55] text-[#625961]">Sortir des chaînes du mal et entrer dans la vie de Dieu.</p><span class="absolute -bottom-10 -right-7 size-24 rounded-full bg-[#f7e8ca]/45 transition-transform duration-300 group-hover:scale-150" aria-hidden="true"></span></article>
+            <article class="group relative overflow-hidden rounded-2xl border border-[#d8cdbf] bg-white p-5 shadow-[0_16px_42px_rgb(27_20_31_/_0.07)] transition duration-300 hover:-translate-y-1 hover:border-[#d9a34d] hover:shadow-[0_24px_50px_rgb(27_20_31_/_0.13)] max-[640px]:p-4"><span class="grid size-10 place-items-center rounded-full bg-[#fbf1df] font-display text-[.68rem] font-bold tracking-[.1em] text-[#94601c] ring-1 ring-[#d9a34d]/25">03</span><h3 class="mb-1 mt-4 text-[.86rem] font-extrabold uppercase tracking-[.04em]">Restaurer les cœurs</h3><p class="m-0 text-[.78rem] leading-[1.55] text-[#625961]">Rompre l’emprise du mal et ramener les cœurs à Dieu.</p><span class="absolute -bottom-10 -right-7 size-24 rounded-full bg-[#f7e8ca]/45 transition-transform duration-300 group-hover:scale-150" aria-hidden="true"></span></article>
+            <article class="group relative overflow-hidden rounded-2xl border border-[#d8cdbf] bg-white p-5 shadow-[0_16px_42px_rgb(27_20_31_/_0.07)] transition duration-300 hover:-translate-y-1 hover:border-[#d9a34d] hover:shadow-[0_24px_50px_rgb(27_20_31_/_0.13)] max-[640px]:p-4"><span class="grid size-10 place-items-center rounded-full bg-[#fbf1df] font-display text-[.68rem] font-bold tracking-[.1em] text-[#94601c] ring-1 ring-[#d9a34d]/25">04</span><h3 class="mb-1 mt-4 text-[.86rem] font-extrabold uppercase tracking-[.04em]">Réconciliation & héritage</h3><p class="m-0 text-[.78rem] leading-[1.55] text-[#625961]">Recevoir le pardon et une place parmi les sanctifiés.</p><span class="absolute -bottom-10 -right-7 size-24 rounded-full bg-[#f7e8ca]/45 transition-transform duration-300 group-hover:scale-150" aria-hidden="true"></span></article>
+          </div>
+          <a class="mt-5 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-night px-5 py-3 text-[.82rem] font-bold text-warm-white shadow-[0_12px_30px_rgb(20_16_27_/_0.15)] transition hover:-translate-y-0.5 hover:bg-[#292039] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-night" href="/a-propos">En lire plus <span class="text-gold" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="rencontres" class="relative isolate overflow-hidden bg-[#101019] py-[clamp(4rem,9svh,7rem)] max-[640px]:py-[clamp(3.5rem,8svh,4.5rem)]">
+      <div class="pointer-events-none absolute -left-40 top-20 size-[28rem] rounded-full bg-[radial-gradient(circle,rgb(243_178_74_/_12%),transparent_68%)] blur-2xl" aria-hidden="true"></div>
+      <div class="mx-auto w-full max-w-[1360px] px-5 sm:px-8 xl:px-12">
+        <div class="mb-12 flex items-end justify-between gap-8 max-[640px]:mb-9 max-[640px]:flex-col max-[640px]:items-start">
+          <div><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#b5aeb2]"><span class="h-px w-7 bg-gold"></span>LA VIE DE L’ÉGLISE</p><h2 class="m-0 font-display text-[clamp(3.2rem,6.2vw,6.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em] [text-wrap:balance] max-[640px]:text-[clamp(2.55rem,10vw,3.5rem)]">Nos <em class="not-italic text-gold">rencontres.</em></h2></div>
+          <div class="max-w-[23rem]"><p class="m-0 text-base leading-[1.75] text-[#c4bdc4]">Des rendez-vous pour grandir dans la foi et vivre la communauté.</p></div>
+        </div>
+        <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4 xl:gap-5">
+          <article class="group relative isolate overflow-hidden rounded-[1.4rem] border border-white/15 bg-white/[.055] shadow-[0_20px_55px_rgb(0_0_0_/_0.22)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-gold/45 hover:bg-white/[.08]">
+            <div class="relative h-52 overflow-hidden sm:h-60"><img class="size-full object-cover transition duration-700 group-hover:scale-[1.04] [object-position:50%_45%]" src="/images/worship-hero.jpg" alt="Assemblée réunie pour un temps de partage et d’enseignement" loading="lazy" /><div class="absolute inset-0 bg-gradient-to-t from-[#101019]/90 via-[#101019]/10 to-transparent"></div><span class="absolute left-5 top-5 rounded-full border border-white/25 bg-night/45 px-3 py-1.5 text-[.6rem] font-bold uppercase tracking-[.14em] text-white backdrop-blur-md">Mercredi</span><span class="absolute bottom-4 left-5 flex items-center gap-2 text-[.7rem] font-semibold text-white/90"><svg class="size-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>17h30 — 19h30</span></div>
+            <div class="p-5 sm:p-6"><p class="mb-2 text-[.61rem] font-bold uppercase tracking-[.17em] text-gold">Grandir dans la Parole</p><h3 class="m-0 font-display text-[1.55rem] font-bold uppercase tracking-[-.02em] text-warm-white">Étude biblique</h3><p class="mb-0 mt-3 text-[.82rem] leading-[1.65] text-[#c4bdc4]">Un temps pour découvrir les Écritures, poser ses questions et avancer ensemble dans la foi.</p></div>
+          </article>
+          <article class="group relative isolate overflow-hidden rounded-[1.4rem] border border-white/15 bg-white/[.055] shadow-[0_20px_55px_rgb(0_0_0_/_0.22)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-gold/45 hover:bg-white/[.08]">
+            <div class="relative h-52 overflow-hidden sm:h-60"><img class="size-full object-cover transition duration-700 group-hover:scale-[1.04] [object-position:50%_55%]" src="/images/worship-leader.jpg" alt="Temps de prière et d’intercession pendant le culte" loading="lazy" /><div class="absolute inset-0 bg-gradient-to-t from-[#101019]/90 via-[#101019]/10 to-transparent"></div><span class="absolute left-5 top-5 rounded-full border border-white/25 bg-night/45 px-3 py-1.5 text-[.6rem] font-bold uppercase tracking-[.14em] text-white backdrop-blur-md">Vendredi</span><span class="absolute bottom-4 left-5 flex items-center gap-2 text-[.7rem] font-semibold text-white/90"><svg class="size-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>17h30 — 19h30</span></div>
+            <div class="p-5 sm:p-6"><p class="mb-2 text-[.61rem] font-bold uppercase tracking-[.17em] text-gold">Prier les uns pour les autres</p><h3 class="m-0 font-display text-[1.55rem] font-bold uppercase tracking-[-.02em] text-warm-white">Culte d’intercession</h3><p class="mb-0 mt-3 text-[.82rem] leading-[1.65] text-[#c4bdc4]">Un rendez-vous pour chercher Dieu, porter les familles et prier pour notre communauté.</p></div>
+          </article>
+          <article class="group relative isolate overflow-hidden rounded-[1.4rem] border border-white/15 bg-white/[.055] shadow-[0_20px_55px_rgb(0_0_0_/_0.22)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-gold/45 hover:bg-white/[.08]">
+            <div class="relative h-52 overflow-hidden sm:h-60"><img class="size-full object-cover transition duration-700 group-hover:scale-[1.04] [object-position:50%_52%]" src="/images/worship-crowd.jpg" alt="La communauté rassemblée pour célébrer" loading="lazy" /><div class="absolute inset-0 bg-gradient-to-t from-[#101019]/90 via-[#101019]/10 to-transparent"></div><span class="absolute left-5 top-5 rounded-full border border-white/25 bg-night/45 px-3 py-1.5 text-[.6rem] font-bold uppercase tracking-[.14em] text-white backdrop-blur-md">Dimanche</span><span class="absolute bottom-4 left-5 flex items-center gap-2 text-[.7rem] font-semibold text-white/90"><svg class="size-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>08h00 — 10h30</span></div>
+            <div class="p-5 sm:p-6"><p class="mb-2 text-[.61rem] font-bold uppercase tracking-[.17em] text-gold">Célébrer et transmettre</p><h3 class="m-0 font-display text-[1.55rem] font-bold uppercase tracking-[-.02em] text-warm-white">Célébration & Ecodim</h3><p class="mb-0 mt-3 text-[.82rem] leading-[1.65] text-[#c4bdc4]">Un culte de célébration pour toute la famille, avec un temps adapté aux enfants à l’Ecodim.</p></div>
+          </article>
+          <article class="group relative isolate overflow-hidden rounded-[1.4rem] border border-white/15 bg-white/[.055] shadow-[0_20px_55px_rgb(0_0_0_/_0.22)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-gold/45 hover:bg-white/[.08]">
+            <div class="relative h-52 overflow-hidden sm:h-60"><img class="size-full object-cover transition duration-700 group-hover:scale-[1.04] [object-position:50%_48%]" src="/images/worship-hero.jpg" alt="Des jeunes réunis pour partager un moment de foi" loading="lazy" /><div class="absolute inset-0 bg-gradient-to-t from-[#101019]/90 via-[#101019]/10 to-transparent"></div><span class="absolute left-5 top-5 rounded-full border border-white/25 bg-night/45 px-3 py-1.5 text-[.6rem] font-bold uppercase tracking-[.14em] text-white backdrop-blur-md">Samedi</span><span class="absolute bottom-4 left-5 flex items-center gap-2 text-[.7rem] font-semibold text-white/90"><svg class="size-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>17h00 — 19h00</span></div>
+            <div class="p-5 sm:p-6"><p class="mb-2 text-[.61rem] font-bold uppercase tracking-[.17em] text-gold">Foi, amitié et partage</p><h3 class="m-0 font-display text-[1.55rem] font-bold uppercase tracking-[-.02em] text-warm-white">Rencontre jeunesse</h3><p class="mb-0 mt-3 text-[.82rem] leading-[1.65] text-[#c4bdc4]">Un espace pour se retrouver, grandir dans la foi et avancer ensemble.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="evenements" class="bg-paper py-[clamp(4rem,9svh,7rem)] text-[#17131a] max-[640px]:py-[clamp(3rem,8svh,4rem)]">
+      <div class="mx-auto max-w-[1360px] px-5 sm:px-8 xl:px-12">
+        <div class="mb-12 flex items-end justify-between gap-8 max-[640px]:mb-9 max-[640px]:flex-col max-[640px]:items-start">
+          <div><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#6f6870]"><span class="h-px w-7 bg-gold"></span>RENDEZ-VOUS À VENIR</p><h2 class="m-0 font-display text-[clamp(3.2rem,6.2vw,6.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em] text-[#151219] [text-wrap:balance] max-[640px]:text-[clamp(2.55rem,10vw,3.5rem)]">On se retrouve <em class="not-italic text-gold">bientôt.</em></h2></div>
+          <span class="rounded-full border border-[#17131a]/15 bg-white/55 px-3.5 py-2 text-[.59rem] font-bold uppercase tracking-[.12em] text-[#716871]">Prochain rendez-vous</span>
+        </div>
+        <article class="group grid min-h-[27rem] grid-cols-[1.05fr_.95fr] overflow-hidden rounded-[1.6rem] bg-[#13111b] text-warm-white shadow-[0_24px_70px_rgb(20_16_27_/_0.16)] max-[800px]:grid-cols-1">
+          <div class="group relative min-h-[27rem] overflow-hidden max-[800px]:min-h-[20rem]"><img class="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-[1.035] [object-position:50%_56%]" src="/images/worship-crowd.jpg" alt="La communauté réunie pour un temps de célébration" loading="lazy" /><div class="absolute inset-0 bg-gradient-to-t from-night/75 via-night/10 to-transparent"></div><div class="absolute bottom-6 left-6 grid size-[5.5rem] content-center justify-items-center rounded-2xl border border-white/30 bg-night/55 text-center shadow-xl backdrop-blur-lg"><span class="text-[.55rem] font-bold uppercase tracking-[.14em] text-gold">JAN</span><span class="font-display text-[2rem] font-bold leading-none text-white">17</span><span class="mt-1 text-[.52rem] font-semibold uppercase tracking-[.1em] text-white/75">2027</span></div></div>
+          <div class="flex flex-col items-start justify-center p-[clamp(1.8rem,4vw,3.5rem)] max-[800px]:min-h-[24rem]">
+            <p class="mb-4 flex items-center gap-2 text-[.6rem] font-bold uppercase tracking-[.15em] text-gold"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path stroke-linecap="round" d="M7.5 3v4M16.5 3v4M4 9.5h16"/></svg>Dimanche · 16h00</p>
+            <h3 class="m-0 font-display text-[clamp(2rem,3.4vw,3.5rem)] font-bold uppercase leading-[.95] tracking-[-.03em] max-[640px]:text-[clamp(1.8rem,8vw,2.7rem)]">Une soirée<br />pour raviver la foi.</h3>
+            <p class="my-4 max-w-[25rem] text-[.85rem] leading-[1.7] text-white/70">Un temps de louange, de prière et de partage pour toute la communauté.</p>
+            <div class="mb-6 grid gap-2 text-[.72rem] text-white/65"><p class="m-0"><span class="text-white/40">Orateur</span><span class="mx-2 text-gold">·</span>Pasteur LABORNEPEV</p><p class="m-0"><span class="text-white/40">Thème</span><span class="mx-2 text-gold">·</span>Raviver la foi</p><p class="m-0"><span class="text-white/40">Lieu</span><span class="mx-2 text-gold">·</span>02 Bis, Avenue Cibimbi, Mbudi · CPA Mushie</p></div>
+            <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/35 px-4 py-2.5 text-[.75rem] font-bold text-white transition hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-[#171018] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="/programme">Voir tous nos programmes <span class="text-gold group-hover:text-[#171018]" aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="predications" class="bg-[#0b0a12] py-[clamp(4rem,9svh,7rem)] max-[640px]:py-[clamp(3rem,8svh,4rem)]">
+      <div class="mx-auto grid max-w-[1360px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.05fr_.95fr] xl:px-12">
+        <a class="group relative min-h-80 overflow-hidden rounded-[1.35rem] border border-white/10 max-[640px]:min-h-64" href="/enseignements" aria-label="Découvrir les enseignements de l’église"><img class="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-[1.035] [object-position:48%_52%]" src="/images/worship-hero.jpg" alt="Un groupe conduit un temps de louange" loading="lazy" /><div class="absolute inset-0 bg-gradient-to-t from-night/60 via-transparent to-transparent"></div><span class="absolute left-1/2 top-1/2 z-[1] grid size-[4.4rem] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/75 bg-night/35 pl-1 text-white transition duration-300 group-hover:scale-110 group-hover:border-gold group-hover:bg-gold group-hover:text-night" aria-hidden="true">▶</span><span class="absolute bottom-5 left-5 text-[.6rem] font-bold uppercase tracking-[.16em] text-white/80">Enseignements & prédications</span></a>
+        <div class="max-w-[36rem]"><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#b5aeb2]"><span class="h-px w-7 bg-gold"></span>DERNIÈRE PUBLICATION</p><h2 class="m-0 font-display text-[clamp(3.2rem,6.2vw,6.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em] [text-wrap:balance] max-[640px]:text-[clamp(2.55rem,10vw,3.5rem)]">La dernière<br /><em class="not-italic text-gold">prédication.</em></h2><p class="my-5 max-w-[34rem] text-base leading-[1.8] text-[#c4bdc4]">La foi qui ouvre un chemin — un enseignement pour avancer avec confiance dans les saisons d’attente.</p><dl class="mb-6 grid gap-2 text-[.76rem] text-white/65 sm:grid-cols-2"><div><dt class="inline text-white/40">Orateur</dt><dd class="ml-2 inline font-medium text-white/85">Pasteur LABORNEPEV</dd></div><div><dt class="inline text-white/40">Thème</dt><dd class="ml-2 inline font-medium text-white/85">Foi & persévérance</dd></div><div class="sm:col-span-2"><dt class="inline text-white/40">Lieu</dt><dd class="ml-2 inline font-medium text-white/85">Centre Évangélique Parole Esprit et Vie · 02 Bis, Avenue Cibimbi, Mbudi · CPA Mushie</dd></div></dl><a class="mt-1 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-gold px-5 py-3 text-[.8rem] font-bold text-[#171018] transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="/enseignements">Voir les enseignements <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="testimonials-invitation-title" class="bg-paper pb-[clamp(3.5rem,7svh,5rem)] text-[#17131a]">
+      <div class="mx-auto max-w-[1360px] px-5 sm:px-8 xl:px-12">
+        <article class="grid gap-8 rounded-[1.5rem] border border-[#17131a]/10 bg-[#e9dfd5] p-6 shadow-[0_18px_50px_rgb(20_16_27_/_0.08)] sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12 lg:p-12">
+          <div class="max-w-[52rem]">
+            <p class="mb-4 flex items-center gap-3 text-[.64rem] font-bold uppercase tracking-[.19em] text-[#716a70]"><span class="h-px w-7 bg-gold"></span>TON HISTOIRE COMPTE</p>
+            <p class="mb-3 text-[.68rem] font-semibold text-[#746b72]">Pas encore de témoignage publié</p>
+            <h2 id="testimonials-invitation-title" class="m-0 max-w-[20ch] font-display text-[clamp(2rem,4.5vw,4.2rem)] font-extrabold uppercase leading-[.94] tracking-[-.045em] [text-wrap:balance]">Dieu a accompli quelque chose de grand dans ta vie&nbsp;?</h2>
+            <p class="mb-0 mt-4 max-w-[42rem] text-[.88rem] leading-[1.75] text-[#5e565d]">Sois le premier à partager ton témoignage. Chaque histoire est relue par l’équipe et publiée uniquement avec l’accord de son auteur.</p>
+          </div>
+          <a class="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 rounded-full bg-gold px-5 py-3 text-[.8rem] font-bold text-[#171018] transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171018]" href="/temoignages">Partager mon témoignage <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section id="parole" class="flex min-h-[76svh] items-center bg-paper py-[clamp(4rem,9svh,7rem)] text-[#151219] max-[640px]:py-[clamp(3rem,8svh,4rem)]">
+      <div class="mx-auto grid w-full max-w-[1360px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr] xl:px-12">
+        <div><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#6f6870]"><span class="h-px w-7 bg-gold"></span>CHAQUE JOUR</p><h2 class="m-0 font-display text-[clamp(3.2rem,6.2vw,6.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em] [text-wrap:balance] max-[640px]:text-[clamp(2.55rem,10vw,3.5rem)]">La parole<br /><em class="not-italic text-gold">du jour.</em></h2></div>
+        <div class="relative min-h-56 border-l border-[#d9a34d] py-8 pl-14 pr-8 max-[640px]:pl-11"><span class="absolute left-4 top-0 font-serif text-6xl leading-none text-[#d7a250] max-[640px]:left-2">“</span>
+          @if(dailyVerse)
+            <p class="my-4 max-w-[38rem] font-serif text-[clamp(1.5rem,3vw,2.7rem)] italic leading-[1.25] text-[#3a323a]">{{ dailyVerse.content }}</p>
+            <p class="mb-2 text-[.7rem] font-bold tracking-[.1em] text-[#7e747e]">{{ dailyVerse.reference }} · {{ dailyVerse.version }}</p>
+            @if(dailyVerse.copyright)
+              <p class="m-0 max-w-[38rem] text-[.6rem] leading-relaxed text-[#827982]">{{ dailyVerse.copyright }}</p>
+            @end
+          @else
+            <p class="my-4 max-w-[38rem] font-serif text-[clamp(1.5rem,3vw,2.7rem)] italic leading-[1.25] text-[#3a323a]">Le verset du jour sera bientôt disponible.</p>
+            <span class="text-[.64rem] font-bold tracking-[.14em] text-[#7e747e]">LA PAROLE, CHAQUE JOUR</span>
+          @end
+        </div>
+      </div>
+    </section>
+
+    <section id="aide" aria-labelledby="support-section-title" class="overflow-hidden bg-[#292039] text-warm-white" x-data="supportCarousel" @keydown.escape.window="closeRequest()">
+      <div class="relative mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-8 px-5 py-16 sm:px-8 md:gap-10 md:py-20 lg:mx-8 lg:grid-cols-[1.05fr_.95fr] lg:items-stretch lg:gap-0 lg:overflow-hidden lg:rounded-[1.5rem] lg:border lg:border-white/15 lg:bg-transparent lg:px-0 lg:py-12 lg:shadow-[0_28px_80px_rgb(12_8_18_/_0.18)] xl:mx-12 xl:max-w-none">
+        <figure class="relative z-0 m-0 hidden h-[27rem] overflow-hidden rounded-[1.4rem] border border-white/20 bg-[#aa9a8d] shadow-[0_24px_70px_rgb(0_0_0_/_0.2)] lg:col-start-2 lg:row-start-1 lg:block lg:h-auto lg:min-h-[36rem] lg:rounded-none lg:border-0 lg:shadow-none">
+          <template x-for="(slide, index) in slides" :key="slide.number">
+            <img class="absolute inset-0 size-full object-cover object-[50%_42%] transition-opacity duration-700" :class="slide.image.includes('thorns') || slide.image.includes('easter-postcard') ? 'object-contain mix-blend-multiply' : 'object-cover'" x-show="activeSlide === index" x-transition:enter="transition-opacity ease-out duration-700" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity ease-in duration-700" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" :src="slide.image" :alt="slide.imageAlt" loading="lazy" />
+          </template>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#292039]/20 via-[#292039]/5 to-transparent" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#15101b]/20 via-transparent to-transparent" aria-hidden="true"></div>
+        </figure>
+
+        <div class="relative z-[1] overflow-hidden rounded-[1.4rem] border border-white/35 bg-white/[.13] p-5 shadow-[0_24px_70px_rgb(0_0_0_/_0.2)] backdrop-blur-xl sm:p-7 md:p-8 lg:col-start-1 lg:row-start-1 lg:rounded-none lg:border-0 lg:border-r lg:border-white/15 lg:bg-white/[.07] lg:shadow-none lg:backdrop-blur-xl lg:p-9 xl:p-10" @mouseenter="pauseForPointer()" @mouseleave="resumeFromPointer()" @focusin="pauseForFocus()" @focusout="resumeFromFocus($event)">
+          <div class="pointer-events-none absolute inset-0 z-0 lg:hidden" aria-hidden="true">
+            <template x-for="(slide, index) in slides" :key="slide.number">
+              <img class="absolute inset-0 size-full object-cover object-[50%_42%] opacity-60 transition-opacity duration-700" :class="slide.image.includes('easter-postcard') ? 'object-contain mix-blend-multiply' : ''" x-show="activeSlide === index" x-transition:enter="transition-opacity ease-out duration-700" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-60" x-transition:leave="transition-opacity ease-in duration-700" x-transition:leave-start="opacity-60" x-transition:leave-end="opacity-0" :src="slide.image" alt="" loading="lazy" />
+            </template>
+            <div class="absolute inset-0 bg-[#21192b]/45" aria-hidden="true"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-[#21192b]/15 via-transparent to-[#21192b]/45" aria-hidden="true"></div>
+          </div>
+          <div class="relative z-10">
+          <h2 id="support-section-title" class="mb-5 mt-0 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-white/75"><span class="h-px w-7 bg-gold" aria-hidden="true"></span>Besoin d’aide</h2>
+
+          <div class="grid min-h-[26rem] content-between" aria-roledescription="carrousel" aria-label="Messages de soutien" aria-live="polite">
+            <div class="grid">
+              <template x-for="(slide, index) in slides" :key="slide.number">
+                <article class="col-start-1 row-start-1" x-show="activeSlide === index" x-transition:enter="transition ease-out duration-500" x-transition:enter-start="translate-y-0.5 opacity-0" x-transition:enter-end="translate-y-0 opacity-100" x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="-translate-y-0.5 opacity-0" :aria-hidden="(activeSlide !== index).toString()">
+                  <p class="mb-3 text-[.62rem] font-bold uppercase tracking-[.17em] text-gold" x-text="`${slide.number} · UN MOT POUR TOI`"></p>
+                  <h3 class="m-0 max-w-[20ch] font-display text-[clamp(1.7rem,3.2vw,2.7rem)] font-extrabold uppercase leading-[.96] tracking-[-.04em] max-[640px]:text-[clamp(1.65rem,7.4vw,2.2rem)]" x-text="slide.title"></h3>
+                  <p class="mb-0 mt-4 max-w-[38rem] whitespace-pre-line text-[.86rem] leading-[1.65] text-white/80" x-text="slide.message"></p>
+                  <blockquote class="mb-0 mt-4 max-w-[38rem] border-l border-gold/80 pl-3 text-[.82rem] italic leading-[1.55] text-white/90" x-text="slide.verseText"></blockquote>
+                  <p class="mb-0 mt-2 text-[.64rem] font-bold uppercase tracking-[.14em] text-white/60" x-text="slide.verse"></p>
+                  <button class="mt-5 inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full bg-gold px-4 py-2.5 text-center text-[.74rem] font-bold leading-tight text-[#171018] transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-5 sm:text-[.82rem]" type="button" @click="openRequest(slide.action)"><span x-text="slide.actionLabel"></span><span x-show="slide.actionIcon === 'cross'" x-cloak class="inline-flex shrink-0" aria-hidden="true"><svg class="size-3.5 drop-shadow-[0_0_2px_rgb(255_255_255_/_0.55)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2h4v6h5v4h-5v10h-4V12H5V8h5z" /></svg></span><svg x-show="slide.actionIcon !== 'cross'" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" /></svg></button>
+                </article>
+              </template>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between border-t border-white/15 pt-4">
+              <div class="flex items-center gap-1.5" role="group" aria-label="Choisir un message">
+                <template x-for="(slide, index) in slides" :key="slide.number"><button class="h-1.5 rounded-full transition-all duration-300" :class="activeSlide === index ? 'w-7 bg-[#f3b24a]' : 'w-2 bg-white/45 hover:bg-white/75'" type="button" :aria-label="`Afficher le message ${index + 1}`" :aria-pressed="(activeSlide === index).toString()" @click="goToSlide(index)"></button></template>
+              </div>
+              <div class="flex items-center gap-2">
+                <button class="grid size-9 place-items-center rounded-full border border-white/35 text-white/85 transition hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" type="button" aria-label="Message précédent" @click="previousSlide()"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6" /></svg></button>
+                <button class="grid size-9 place-items-center rounded-full border border-white/35 text-white/85 transition hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" type="button" aria-label="Message suivant" @click="nextSlide()"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" /></svg></button>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <div class="pointer-events-none absolute -right-24 -top-56 size-[37rem] rounded-full bg-[radial-gradient(circle,rgb(210_63_143_/_28%),transparent_68%)]" aria-hidden="true"></div>
+      </div>
+
+      <template x-teleport="body">
+        <div class="fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-[#110d17]/65 p-4 backdrop-blur-sm" x-show="selectedAction" x-cloak @click.self="closeRequest()" role="presentation" style="display: none">
+          <div class="relative my-auto max-h-[min(90svh,48rem)] w-full max-w-[34rem] overflow-y-auto rounded-[1.5rem] border border-[#e1d8d0] bg-[#fbf8f4] p-5 text-[#17131a] shadow-[0_30px_100px_rgb(0_0_0_/_0.35)] sm:p-8" role="dialog" aria-modal="true" aria-labelledby="support-dialog-title" @click.stop>
+            <button class="absolute right-4 top-4 grid size-10 place-items-center rounded-full border border-[#d9d0c9] text-[#514750] transition hover:bg-[#eee6df] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17131a]" type="button" aria-label="Fermer" @click="closeRequest()"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18" /></svg></button>
+            <form class="grid gap-4" @submit.prevent="submitRequest($event)">
+              <p class="mb-0 text-[.62rem] font-bold uppercase tracking-[.18em] text-[#8b6b43]">NOUS SOMMES À TON ÉCOUTE</p>
+              <h3 id="support-dialog-title" class="mb-0 mt-0 pr-10 font-display text-[clamp(1.55rem,5vw,2.1rem)] font-extrabold uppercase leading-[.98] tracking-[-.03em]" x-text="selectedAction === 'salvation' ? 'Un nouveau départ avec Dieu' : selectedAction === 'prayer' ? 'Partager une demande de prière' : 'Parler à quelqu’un de l’église'"></h3>
+              <p class="m-0 text-[.82rem] leading-[1.7] text-[#5d535b]" x-text="selectedAction === 'salvation' ? 'Nous serions heureux de t’accompagner dans cette démarche et de répondre à tes questions.' : selectedAction === 'prayer' ? 'Confie-nous ce que tu traverses. Nous prendrons le temps de prier avec toi.' : 'Tu peux nous écrire simplement. Notre équipe te répondra avec bienveillance.'"></p>
+              <label class="flex items-start gap-2 text-[.76rem] leading-relaxed" x-show="selectedAction === 'prayer'"><input class="mt-1 size-4 accent-[#9a671f]" type="checkbox" x-model="anonymous" /><span>Je souhaite rester anonyme.</span></label>
+              <label class="grid gap-1.5 text-[.75rem] font-semibold" for="support-request-name">Prénom <span x-show="!anonymous" class="text-[#a9444d]">*</span><input id="support-request-name" x-ref="requestName" class="min-h-11 rounded-lg border border-[#d9d0c9] bg-white px-3 text-[.85rem] font-normal outline-none transition focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="name" autocomplete="given-name" :required="!anonymous" :disabled="anonymous" /></label>
+              <label class="grid gap-1.5 text-[.75rem] font-semibold" for="support-request-phone">Téléphone (facultatif)<input id="support-request-phone" class="min-h-11 rounded-lg border border-[#d9d0c9] bg-white px-3 text-[.85rem] font-normal outline-none transition focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" type="tel" name="phone" autocomplete="tel" /></label>
+              <label class="grid gap-1.5 text-[.75rem] font-semibold" for="support-request-message">Message (facultatif)<textarea id="support-request-message" class="min-h-28 resize-y rounded-lg border border-[#d9d0c9] bg-white px-3 py-2.5 text-[.85rem] font-normal outline-none transition focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="message"></textarea></label>
+              <p class="m-0 rounded-lg border border-[#d5e6d7] bg-[#edf7ee] p-3 text-[.75rem] leading-relaxed text-[#38583d]" role="status" x-show="requestSent" x-cloak>WhatsApp devrait s’ouvrir avec ton message. Envoie-le depuis l’application pour nous le transmettre.</p>
+              <button class="inline-flex min-h-12 items-center justify-center rounded-full bg-gold px-5 py-3 text-[.8rem] font-bold text-[#171018] transition hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171018]" type="submit">Continuer sur WhatsApp</button>
+            </form>
+          </div>
+        </div>
+      </template>
+    </section>
+
+    <section id="contact" class="overflow-hidden bg-[#f2ece6] text-[#17131a]" x-data="{ dialogOpen: false, selectedMethod: null, number: '+243812634762', copied: false, async copyNumber() { await navigator.clipboard.writeText(this.number); this.copied = true; setTimeout(() => this.copied = false, 1800) } }" @keydown.escape.window="dialogOpen = false">
+      <div class="mx-auto max-w-[1360px] px-5 py-16 sm:px-8 sm:py-20 xl:px-12">
+        <div class="grid items-center gap-10 lg:grid-cols-[.82fr_1.18fr] lg:gap-16">
+          <div class="max-w-[34rem]">
+            <p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#665e65]"><span class="h-px w-7 bg-gold"></span>GÉNÉROSITÉ</p>
+            <h2 class="m-0 font-display text-[clamp(3.1rem,6.5vw,6rem)] font-extrabold uppercase leading-[.88] tracking-[-.045em] max-[640px]:text-[clamp(2.6rem,11vw,3.8rem)]">Faire<br /><em class="not-italic text-[#a9444d]">un don.</em></h2>
+            <p class="mb-0 mt-6 max-w-[30rem] text-[.96rem] leading-[1.75] text-[#5d535b]">Votre générosité contribue à faire avancer la mission de notre église.</p>
+            <p class="mb-0 mt-4 text-[.83rem] font-semibold leading-[1.6] text-[#5d535b]">Merci pour votre générosité et votre soutien !</p>
+            <blockquote class="mb-0 mt-7 max-w-[32rem] border-l-2 border-gold pl-4 text-[.88rem] italic leading-[1.7] text-[#5d535b]">« Que chacun donne comme il l'a résolu en son cœur, sans tristesse ni contrainte, car Dieu aime celui qui donne avec joie. »<cite class="mt-2 block text-[.64rem] font-bold not-italic uppercase tracking-[.14em] text-[#8b6b43]">2 Corinthiens 9:7</cite></blockquote>
+          </div>
+
+          <div class="relative min-h-[20rem] overflow-hidden rounded-[1.5rem] bg-[#292039] shadow-[0_24px_70px_rgb(27_20_31_/_0.18)] sm:min-h-[25rem]" x-data="{ active: 0, slides: [{ image: '/images/worship-crowd.jpg', alt: 'Une assemblée réunie pendant un temps de louange', eyebrow: 'ENSEMBLE, NOUS ALLONS PLUS LOIN', title: 'Faire rayonner l’espérance' }, { image: '/images/worship-leader.jpg', alt: 'Un responsable conduit un temps de louange', eyebrow: 'UN GESTE QUI PORTE DU FRUIT', title: 'Soutenir la vie de l’église' }], next() { this.active = (this.active + 1) % this.slides.length }, previous() { this.active = (this.active + this.slides.length - 1) % this.slides.length } }" x-init="setInterval(() => { if (!$el.matches(':hover')) next() }, 6000)">
+            <template x-for="(slide, index) in slides" :key="slide.image">
+              <article class="absolute inset-0" x-show="active === index" x-transition:enter="transition ease-out duration-700" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-500" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" :aria-hidden="(active !== index).toString()">
+                <img class="size-full object-cover" :src="slide.image" :alt="slide.alt" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#111019]/90 via-[#111019]/20 to-[#111019]/10"></div>
+                <div class="absolute inset-x-0 bottom-0 p-6 text-white sm:p-9">
+                  <p class="mb-3 text-[.58rem] font-bold uppercase tracking-[.19em] text-[#f3b24a]" x-text="slide.eyebrow"></p>
+                  <h3 class="m-0 max-w-[18ch] font-display text-[clamp(1.7rem,3.2vw,2.8rem)] font-extrabold uppercase leading-[.95] tracking-[-.03em]" x-text="slide.title"></h3>
+                </div>
+              </article>
+            </template>
+            <div class="absolute right-4 top-4 z-[2] flex items-center gap-2 sm:right-5 sm:top-5">
+              <button class="grid size-9 place-items-center rounded-full border border-white/60 bg-black/20 text-white backdrop-blur-sm transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" type="button" aria-label="Image précédente" @click="previous()"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6" /></svg></button>
+              <button class="grid size-9 place-items-center rounded-full border border-white/60 bg-black/20 text-white backdrop-blur-sm transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" type="button" aria-label="Image suivante" @click="next()"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" /></svg></button>
+            </div>
+            <div class="absolute bottom-5 right-5 z-[2] flex gap-1.5" role="group" aria-label="Choisir une image">
+              <template x-for="(slide, index) in slides" :key="index"><button class="h-1.5 rounded-full transition-all" :class="active === index ? 'w-7 bg-[#f3b24a]' : 'w-2 bg-white/60'" type="button" :aria-label="`Afficher l’image ${index + 1}`" :aria-pressed="(active === index).toString()" @click="active = index"></button></template>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-col gap-5 rounded-[1.25rem] border border-white/90 bg-white/65 p-5 shadow-[0_16px_46px_rgb(27_20_31_/_0.06)] backdrop-blur sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div class="max-w-[32rem]"><p class="mb-1 text-[.62rem] font-bold uppercase tracking-[.17em] text-[#8b6b43]">SOUTENIR LABORNEPEV</p><h3 class="m-0 text-[1.05rem] font-extrabold">Coordonnées de don</h3><p class="mb-0 mt-1 text-[.78rem] leading-relaxed text-[#6a6067]">Choisissez un opérateur et copiez le numéro de réception.</p></div>
+          <button class="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-bold text-[#171018] transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171018]" type="button" aria-haspopup="dialog" :aria-expanded="dialogOpen.toString()" aria-controls="donation-dialog" @click="dialogOpen = true; selectedMethod = null"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20.2s-7.5-4.1-7.5-10.1A4.4 4.4 0 0 1 12 7.9a4.4 4.4 0 0 1 7.5 2.2c0 6-7.5 10.1-7.5 10.1Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 13h2l1.2-2.4 1.7 4 1.1-1.6h1"/></svg>Voir nos coordonnées <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" /></svg></button>
+        </div>
+
+        <template x-teleport="body">
+        <div id="donation-dialog" class="fixed inset-0 z-[100] grid place-items-center bg-[#110d17]/65 p-4 backdrop-blur-sm" x-show="dialogOpen" @click.self="dialogOpen = false" role="presentation" style="display: none">
+          <div class="relative max-h-[min(90svh,48rem)] w-full max-w-[42rem] overflow-y-auto rounded-[1.5rem] border border-white/80 bg-[#fbf8f4] p-5 text-[#17131a] shadow-[0_30px_100px_rgb(0_0_0_/_0.35)] sm:p-8" role="dialog" aria-modal="true" aria-labelledby="donation-dialog-title" @click.stop>
+            <button class="absolute right-4 top-4 grid size-10 place-items-center rounded-full border border-[#d9d0c9] text-[#514750] transition hover:bg-[#eee6df] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17131a]" type="button" aria-label="Fermer" @click="dialogOpen = false"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18" /></svg></button>
+            <p class="mb-3 text-[.6rem] font-bold uppercase tracking-[.18em] text-[#8b6b43]">SOUTENIR LA MISSION</p>
+            <h3 id="donation-dialog-title" class="mb-2 mt-0 pr-10 font-display text-[clamp(1.65rem,5vw,2.3rem)] font-extrabold uppercase leading-[.95] tracking-[-.03em]">Nos coordonnées de don</h3>
+            <p class="mb-4 rounded-lg border border-[#e8d7b8] bg-[#fbf1df] p-3 text-[.74rem] leading-relaxed text-[#6c5738]"><strong class="font-bold">Le paiement en ligne n'est pas encore disponible.</strong> Il le sera bientôt. En attendant, choisissez votre opérateur et effectuez un transfert classique vers le compte indiqué.</p>
+            <p class="mb-4 mt-0 text-[.82rem] leading-relaxed text-[#6a6067]">Choisis ton opérateur, puis copie le numéro pour faire un transfert classique depuis ton application.</p>
+            <div class="grid grid-cols-3 gap-2" role="group" aria-label="Sélectionner un service de paiement">
+              <button class="flex min-h-16 min-w-0 w-full flex-col items-center justify-center gap-1.5 rounded-xl border border-[#e1d8d1] bg-white px-1.5 py-2 text-center text-[.62rem] font-bold leading-tight transition hover:-translate-y-0.5 hover:border-[#e4232b] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17131a] sm:min-h-[4.5rem] sm:flex-row sm:gap-2 sm:px-3 sm:text-[.76rem]" :class="selectedMethod === 'airtel' ? 'border-[#e4232b] ring-2 ring-[#e4232b]/20' : ''" type="button" :aria-pressed="(selectedMethod === 'airtel').toString()" @click="selectedMethod = 'airtel'"><img class="h-7 w-auto max-w-[3.4rem] object-contain sm:h-9 sm:max-w-[4.5rem]" src="/images/airtel-money.png" alt="" /><span>Airtel Money</span></button>
+              <button class="flex min-h-16 min-w-0 w-full flex-col items-center justify-center gap-1.5 rounded-xl border border-[#e1d8d1] bg-white px-1.5 py-2 text-center text-[.62rem] font-bold leading-tight transition hover:-translate-y-0.5 hover:border-[#e31837] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17131a] sm:min-h-[4.5rem] sm:flex-row sm:gap-2 sm:px-3 sm:text-[.76rem]" :class="selectedMethod === 'mpesa' ? 'border-[#e31837] ring-2 ring-[#e31837]/20' : ''" type="button" :aria-pressed="(selectedMethod === 'mpesa').toString()" @click="selectedMethod = 'mpesa'"><img class="h-7 w-auto max-w-[3rem] object-contain sm:h-8 sm:max-w-[3.6rem]" src="/images/mpesa.png" alt="" /><span>M-Pesa</span></button>
+              <button class="flex min-h-16 min-w-0 w-full flex-col items-center justify-center gap-1.5 rounded-xl border border-[#e1d8d1] bg-white px-1.5 py-2 text-center text-[.62rem] font-bold leading-tight transition hover:-translate-y-0.5 hover:border-[#ff7900] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17131a] sm:min-h-[4.5rem] sm:flex-row sm:gap-2 sm:px-3 sm:text-[.76rem]" :class="selectedMethod === 'orange' ? 'border-[#ff7900] ring-2 ring-[#ff7900]/20' : ''" type="button" :aria-pressed="(selectedMethod === 'orange').toString()" @click="selectedMethod = 'orange'"><img class="h-5 w-auto max-w-[2.8rem] object-contain sm:h-6 sm:max-w-[3.4rem]" src="/images/orange-money.svg" alt="" /><span>Orange Money</span></button>
+            </div>
+            <div class="mt-5 rounded-xl border border-[#e8dfd8] bg-white/80 p-4 sm:p-5" x-show="selectedMethod">
+              <h4 class="mb-2 mt-0 text-[.88rem] font-extrabold" x-text="selectedMethod === 'airtel' ? 'Envoyer depuis Airtel Money' : selectedMethod === 'mpesa' ? 'Envoyer depuis M-Pesa' : 'Envoyer depuis Orange Money'"></h4>
+              <p class="mb-4 mt-0 text-[.76rem] leading-relaxed text-[#6a6067]">Copie ce numéro et effectue un transfert vers M-Pesa depuis l’application de ton opérateur. Saisis le montant dans l’application et vérifie le nom affiché avant de confirmer.</p>
+              <div class="flex flex-col gap-3 rounded-lg bg-[#f5f0eb] p-3 sm:flex-row sm:items-center sm:justify-between sm:px-4"><div><div class="flex flex-wrap items-baseline gap-x-1.5"><span class="text-[.56rem] font-bold uppercase tracking-[.14em] text-[#766c73]">Nom du compte :</span><strong class="text-[.8rem] font-bold text-[#514750]">Exaucé Lelo</strong></div><span class="mt-1 block text-[1.05rem] tracking-[.03em]" x-text="number.replace(/(\+243)(\d{3})(\d{3})(\d{3})/, '$1 $2 $3 $4')"></span></div><button class="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-[#d9d0c9] bg-white px-4 text-[.72rem] font-bold text-[#3f343b] transition hover:border-[#9a671f] hover:text-[#80531d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17131a]" type="button" @click="copyNumber()"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span x-text="copied ? 'Numéro copié' : 'Copier le numéro'"></span></button></div>
+              <p class="mb-0 mt-3 text-[.68rem] leading-relaxed text-[#6a6067]">Le transfert se fait directement depuis l’application de l’opérateur choisi.</p>
+            </div>
+          </div>
+        </div>
+        </template>
+      </div>
+    </section>
+  </main>
+
+  @include('partials/site_footer')
 @end

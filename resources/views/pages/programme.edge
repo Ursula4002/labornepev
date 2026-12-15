@@ -1,0 +1,43 @@
+@layouts.marketing({ title: 'Programmes & événements — LABORNEPEV' })
+  @include('partials/site_header')
+
+  <main id="main" class="animate-[page-enter_650ms_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none">
+    <section class="relative isolate overflow-hidden bg-night pb-20 pt-36 text-warm-white max-[640px]:pb-14 max-[640px]:pt-28">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_25%,rgb(48_112_201_/_28%),transparent_38%),radial-gradient(ellipse_at_18%_90%,rgb(199_63_112_/_18%),transparent_38%)]" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-[1360px] px-5 sm:px-8 xl:px-12">
+        <p class="mb-6 flex items-center gap-3 text-[.68rem] font-bold uppercase tracking-[.2em] text-white/65"><span class="h-px w-8 bg-gold"></span>LA VIE DE L’ÉGLISE</p>
+        <h1 class="m-0 max-w-[15ch] font-display text-[clamp(3.5rem,9vw,8rem)] font-black uppercase leading-[.88] tracking-[-.05em] [text-wrap:balance] max-[640px]:text-[clamp(2.7rem,13vw,4.4rem)]">Nos programmes<br /><em class="not-italic text-gold">& événements.</em></h1>
+        <p class="mt-7 max-w-[42rem] text-[clamp(1rem,1.7vw,1.2rem)] leading-[1.7] text-white/75">Retrouve les rendez-vous réguliers et les prochains temps forts de la communauté.</p>
+      </div>
+    </section>
+
+    <section id="rencontres" class="bg-[#101019] py-[clamp(4rem,9svh,7rem)] text-warm-white">
+      <div class="mx-auto w-full max-w-[1360px] px-5 sm:px-8 xl:px-12">
+        <div class="mb-10"><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#b5aeb2]"><span class="h-px w-7 bg-gold"></span>CHAQUE SEMAINE</p><h2 class="m-0 font-display text-[clamp(2.8rem,6vw,5.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em]">Nos rendez-vous</h2></div>
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <article class="rounded-2xl border border-white/12 bg-white/[.045] p-6 shadow-[0_18px_48px_rgb(0_0_0_/_0.18)]"><p class="mb-3 text-[.65rem] font-bold uppercase tracking-[.16em] text-gold">Mercredi · 17h30–19h30</p><h3 class="m-0 font-display text-[1.35rem] font-bold uppercase">Étude biblique</h3><p class="mb-0 mt-3 text-[.82rem] leading-[1.7] text-white/65">Un temps pour découvrir les Écritures et avancer ensemble dans la foi.</p></article>
+          <article class="rounded-2xl border border-white/12 bg-white/[.045] p-6 shadow-[0_18px_48px_rgb(0_0_0_/_0.18)]"><p class="mb-3 text-[.65rem] font-bold uppercase tracking-[.16em] text-gold">Vendredi · 17h30–19h30</p><h3 class="m-0 font-display text-[1.35rem] font-bold uppercase">Culte d’intercession</h3><p class="mb-0 mt-3 text-[.82rem] leading-[1.7] text-white/65">Un rendez-vous de prière pour les familles et la communauté.</p></article>
+          <article class="rounded-2xl border border-white/12 bg-white/[.045] p-6 shadow-[0_18px_48px_rgb(0_0_0_/_0.18)]"><p class="mb-3 text-[.65rem] font-bold uppercase tracking-[.16em] text-gold">Samedi · 17h–19h</p><h3 class="m-0 font-display text-[1.35rem] font-bold uppercase">Rencontre jeunesse</h3><p class="mb-0 mt-3 text-[.82rem] leading-[1.7] text-white/65">Un espace pour se retrouver, grandir dans la foi et avancer ensemble.</p></article>
+          <article class="rounded-2xl border border-white/12 bg-white/[.045] p-6 shadow-[0_18px_48px_rgb(0_0_0_/_0.18)]"><p class="mb-3 text-[.65rem] font-bold uppercase tracking-[.16em] text-gold">Dimanche · 08h–10h30</p><h3 class="m-0 font-display text-[1.35rem] font-bold uppercase">Célébration & Ecodim</h3><p class="mb-0 mt-3 text-[.82rem] leading-[1.7] text-white/65">Un culte pour toute la famille, avec un temps adapté aux enfants.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="evenements" class="bg-paper py-[clamp(4rem,9svh,7rem)] text-[#17131a]">
+      <div class="mx-auto max-w-[1360px] px-5 sm:px-8 xl:px-12">
+        <div class="mb-10"><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#6f6870]"><span class="h-px w-7 bg-gold"></span>À NE PAS MANQUER</p><h2 class="m-0 font-display text-[clamp(2.8rem,6vw,5.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em]">Prochain rendez-vous</h2></div>
+        <article class="grid overflow-hidden rounded-[1.5rem] bg-[#13111b] text-warm-white shadow-[0_24px_70px_rgb(20_16_27_/_0.16)] lg:grid-cols-[.9fr_1.1fr]">
+          <div class="relative min-h-[21rem] overflow-hidden"><img class="absolute inset-0 size-full object-cover [object-position:50%_56%]" src="/images/worship-crowd.jpg" alt="La communauté réunie pour un temps de célébration" loading="lazy" /><div class="absolute inset-0 bg-gradient-to-t from-night/75 via-night/10 to-transparent"></div><div class="absolute bottom-6 left-6 grid size-[5.5rem] content-center justify-items-center rounded-2xl border border-white/30 bg-night/55 text-center shadow-xl backdrop-blur-lg"><span class="text-[.55rem] font-bold uppercase tracking-[.14em] text-gold">JAN</span><span class="font-display text-[2rem] font-bold leading-none text-white">17</span><span class="mt-1 text-[.52rem] font-semibold uppercase tracking-[.1em] text-white/75">2027</span></div></div>
+          <div class="flex flex-col items-start justify-center p-[clamp(1.8rem,4vw,3.5rem)]">
+            <p class="mb-4 flex items-center gap-2 text-[.6rem] font-bold uppercase tracking-[.15em] text-gold">Dimanche · 16h00</p>
+            <h3 class="m-0 font-display text-[clamp(2rem,3.4vw,3.5rem)] font-bold uppercase leading-[.95] tracking-[-.03em]">Une soirée<br />pour raviver la foi.</h3>
+            <p class="my-4 max-w-[25rem] text-[.85rem] leading-[1.7] text-white/70">Un temps de louange, de prière et de partage pour toute la communauté.</p>
+            <dl class="grid gap-2 text-[.75rem] text-white/65"><div><dt class="inline text-white/40">Orateur</dt><dd class="ml-2 inline font-medium">Pasteur LABORNEPEV</dd></div><div><dt class="inline text-white/40">Thème</dt><dd class="ml-2 inline font-medium">Raviver la foi</dd></div><div><dt class="inline text-white/40">Lieu</dt><dd class="ml-2 inline font-medium">02 Bis, Avenue Cibimbi, Mbudi · CPA Mushie</dd></div></dl>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  @include('partials/site_footer')
+@end

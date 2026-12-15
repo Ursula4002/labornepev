@@ -1,0 +1,42 @@
+@layouts.marketing({ title: 'Enseignements & prédications — LABORNEPEV' })
+  @include('partials/site_header')
+
+  <main id="main" class="animate-[page-enter_650ms_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none">
+    <section class="relative isolate overflow-hidden bg-night pb-20 pt-36 text-warm-white max-[640px]:pb-14 max-[640px]:pt-28">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_25%,rgb(48_112_201_/_32%),transparent_38%),radial-gradient(ellipse_at_18%_90%,rgb(199_63_112_/_18%),transparent_38%)]" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-[1360px] px-5 sm:px-8 xl:px-12">
+        <p class="mb-6 flex items-center gap-3 text-[.68rem] font-bold uppercase tracking-[.2em] text-white/65"><span class="h-px w-8 bg-gold"></span>ENSEIGNEMENTS & PRÉDICATIONS</p>
+        <h1 class="m-0 max-w-[15ch] font-display text-[clamp(3.5rem,9vw,8rem)] font-black uppercase leading-[.88] tracking-[-.05em] [text-wrap:balance] max-[640px]:text-[clamp(2.7rem,13vw,4.4rem)]">La Parole<br /><em class="not-italic text-gold">à écouter.</em></h1>
+        <p class="mt-7 max-w-[42rem] text-[clamp(1rem,1.7vw,1.2rem)] leading-[1.7] text-white/75">Retrouve les messages de la communauté, avec leur thème, leur orateur et leur date.</p>
+      </div>
+    </section>
+
+    <section id="bibliotheque" class="bg-paper py-[clamp(4rem,9svh,7rem)] text-[#17131a]">
+      <div class="mx-auto max-w-[1360px] px-5 sm:px-8 xl:px-12">
+        <div class="mb-10 flex items-end justify-between gap-8 max-[640px]:flex-col max-[640px]:items-start">
+          <div><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#716a70]"><span class="h-px w-7 bg-gold"></span>À RETROUVER</p><h2 class="m-0 font-display text-[clamp(2.8rem,6vw,5.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em] [text-wrap:balance] max-[640px]:text-[clamp(2.4rem,10vw,3.3rem)]">La bibliothèque<br /><em class="not-italic text-gold">des messages.</em></h2></div>
+          <p class="m-0 max-w-[22rem] text-[.9rem] leading-[1.75] text-[#625961]">Retrouve les messages de la communauté et revisite les enseignements à ton rythme.</p>
+        </div>
+
+        <article class="grid overflow-hidden rounded-[1.5rem] bg-[#13111b] text-warm-white shadow-[0_24px_70px_rgb(20_16_27_/_0.16)] lg:grid-cols-[1.05fr_.95fr]">
+          <div class="group relative min-h-[22rem] overflow-hidden max-[640px]:min-h-[17rem]"><img class="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-[1.035] [object-position:50%_54%]" src="/images/worship-hero.jpg" alt="Un temps de louange pendant un enseignement" loading="lazy" /><div class="absolute inset-0 bg-gradient-to-t from-night/70 via-night/10 to-transparent"></div><span class="absolute bottom-5 left-5 grid size-14 place-items-center rounded-full border border-white/70 bg-night/40 pl-1 text-white backdrop-blur-sm" aria-hidden="true">▶</span></div>
+          <div class="flex flex-col items-start justify-center p-[clamp(1.75rem,4vw,3.5rem)]">
+            <p class="mb-3 text-[.6rem] font-extrabold uppercase tracking-[.16em] text-gold">Dernière publication</p>
+            <h3 class="m-0 font-display text-[clamp(1.8rem,3.3vw,3.4rem)] font-bold uppercase leading-[.95] tracking-[-.03em]">La foi qui ouvre un chemin</h3>
+            <p class="my-4 max-w-[28rem] text-[.84rem] leading-[1.7] text-white/70">Un enseignement pour garder le cap dans les saisons d’attente et avancer avec confiance.</p>
+            <dl class="mb-0 grid gap-2 text-[.72rem] sm:grid-cols-2"><div><dt class="inline text-white/45">Orateur </dt><dd class="ml-1 inline font-semibold text-white/85">Pasteur LABORNEPEV</dd></div><div><dt class="inline text-white/45">Thème </dt><dd class="ml-1 inline font-semibold text-white/85">Foi & persévérance</dd></div><div><dt class="inline text-white/45">Date </dt><dd class="ml-1 inline font-semibold text-white/85">6 décembre 2026</dd></div><div class="sm:col-span-2"><dt class="inline text-white/45">Lieu </dt><dd class="ml-1 inline font-semibold text-white/85">Centre Évangélique Parole Esprit et Vie · 02 Bis, Avenue Cibimbi, Mbudi · CPA Mushie</dd></div></dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="bg-[#101019] py-[clamp(3.5rem,8svh,6rem)] text-warm-white">
+      <div class="mx-auto flex max-w-[1360px] flex-col gap-5 px-5 sm:px-8 md:flex-row md:items-center md:justify-between xl:px-12">
+        <div><p class="mb-2 text-[.62rem] font-bold uppercase tracking-[.16em] text-gold">La suite arrive</p><h2 class="m-0 font-display text-[clamp(1.7rem,3vw,2.8rem)] font-bold uppercase">Un message à partager ?</h2><p class="mb-0 mt-2 text-[.82rem] text-white/65">La bibliothèque s’enrichira au fil des prochaines publications.</p></div>
+        <a class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-white/35 px-4 py-2.5 text-[.75rem] font-bold text-white transition hover:-translate-y-0.5 hover:border-gold hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="/#aide">Contacter l’équipe <span class="text-gold" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  @include('partials/site_footer')
+@end

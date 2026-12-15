@@ -10,8 +10,23 @@
 import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
+import { getDailyVerse } from '#services/youversion_service'
+import TestimonialSubmissionsController from '#controllers/testimonial_submissions_controller'
 
-router.on('/').render('pages/home').as('home')
+router
+  .get('/', async ({ view }) => {
+    const dailyVerse = await getDailyVerse()
+    return view.render('pages/home', { dailyVerse })
+  })
+  .as('home')
+router.on('/a-propos').render('pages/about').as('about')
+router.on('/enseignements').render('pages/teachings').as('teachings')
+router.on('/programme').render('pages/programme').as('programme')
+router.on('/equipe').render('pages/team').as('team')
+router.on('/temoignages').render('pages/testimonials').as('testimonials')
+router
+  .post('/temoignages', [TestimonialSubmissionsController, 'store'])
+  .as('testimonials.store')
 
 router
   .group(() => {
