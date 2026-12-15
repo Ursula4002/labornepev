@@ -360,6 +360,95 @@ Alpine.data('supportCarousel', function () {
   }
 })
 
+Alpine.data('testimonialsCarousel', function () {
+  return {
+    active: 0,
+    rotationTimer: null,
+    rotationPaused: false,
+    reducedMotion: false,
+    motionQuery: null,
+    visibilityHandler: null,
+    motionHandler: null,
+    slides: [
+      {
+        title: "Ton témoignage peut être la réponse de quelqu'un",
+        heading: 'Et si ton histoire aidait quelqu’un à croire encore ?',
+        paragraphs: [
+          'Tu as peut-être prié pour une situation qui semblait sans issue. Tu as peut-être vu Dieu agir dans un moment où tu ne t’y attendais plus. Ou peut-être qu’il t’a simplement accompagné dans une période difficile.',
+          'Ce que Dieu a fait dans ta vie mérite d’être raconté. Ce qui te semble parfois ordinaire peut être extraordinaire aux yeux de quelqu’un qui traverse aujourd’hui ce que tu as connu hier. Ton témoignage peut lui rappeler que Dieu est toujours à l’œuvre.',
+        ],
+      },
+      {
+        title: 'Les miracles n’appartiennent pas qu’au passé',
+        heading: 'Dieu agit encore aujourd’hui. Ton histoire peut le rappeler.',
+        paragraphs: [
+          'On entend souvent parler des miracles d’autrefois, des grandes histoires de la Bible et de ce que Dieu a accompli dans la vie de ceux qui nous ont précédés. Mais Dieu n’a pas cessé d’agir.',
+          'Il continue de restaurer, de relever, de guérir, d’ouvrir des portes et de transformer des vies. Tu as peut-être toi aussi une histoire à raconter. En la partageant, tu peux rappeler à quelqu’un que les miracles ne sont pas seulement des histoires du passé : Dieu agit encore aujourd’hui.',
+        ],
+      },
+      {
+        title: 'Ne sous-estime pas ce que Dieu a fait dans ta vie',
+        heading: 'Ce qui te semble petit peut être immense pour quelqu’un d’autre.',
+        paragraphs: [
+          'Tu n’as pas besoin d’avoir vécu un miracle spectaculaire pour partager ton témoignage. Peut-être que Dieu t’a donné la force de tenir bon, qu’il t’a aidé à traverser une épreuve, qu’il a restauré une relation ou qu’il t’a simplement accordé une paix que tu ne trouvais plus.',
+          'Ne minimise pas ce qu’il a fait pour toi. Ce témoignage qui te semble tout simple pourrait encourager quelqu’un qui en a profondément besoin.',
+        ],
+      },
+    ],
+    init() {
+      this.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+      this.reducedMotion = this.motionQuery.matches
+      this.motionHandler = (event) => {
+        this.reducedMotion = event.matches
+        if (this.reducedMotion) this.stopRotation()
+        else this.startRotation()
+      }
+      this.visibilityHandler = () => {
+        if (document.hidden) this.stopRotation()
+        else this.startRotation()
+      }
+      this.motionQuery.addEventListener('change', this.motionHandler)
+      document.addEventListener('visibilitychange', this.visibilityHandler)
+      this.startRotation()
+    },
+    destroy() {
+      this.stopRotation()
+      this.motionQuery?.removeEventListener('change', this.motionHandler)
+      document.removeEventListener('visibilitychange', this.visibilityHandler)
+    },
+    startRotation() {
+      if (this.rotationTimer || this.rotationPaused || this.reducedMotion || document.hidden) return
+      this.rotationTimer = window.setInterval(() => {
+        this.active = (this.active + 1) % this.slides.length
+      }, 18000)
+    },
+    stopRotation() {
+      if (!this.rotationTimer) return
+      window.clearInterval(this.rotationTimer)
+      this.rotationTimer = null
+    },
+    pauseRotation() {
+      this.rotationPaused = true
+      this.stopRotation()
+    },
+    resumeRotation() {
+      this.rotationPaused = false
+      this.startRotation()
+    },
+    goTo(index) {
+      this.active = index
+      this.stopRotation()
+      this.startRotation()
+    },
+    next() {
+      this.goTo((this.active + 1) % this.slides.length)
+    },
+    previous() {
+      this.goTo((this.active + this.slides.length - 1) % this.slides.length)
+    },
+  }
+})
+
 document.querySelectorAll('[data-current-year]').forEach((element) => {
   element.textContent = String(new Date().getFullYear())
 })
@@ -374,6 +463,19 @@ if (backToTopButton) {
   } else {
     backToTopButton.classList.add('is-visible')
   }
+}
+
+const testimonyDialog = document.querySelector('[data-testimony-dialog]')
+if (testimonyDialog instanceof HTMLDialogElement) {
+  document.querySelectorAll('[data-open-testimony-form]').forEach((button) => {
+    button.addEventListener('click', () => testimonyDialog.showModal())
+  })
+  testimonyDialog.querySelectorAll('[data-close-testimony-form]').forEach((button) => {
+    button.addEventListener('click', () => testimonyDialog.close())
+  })
+  testimonyDialog.addEventListener('click', (event) => {
+    if (event.target === testimonyDialog) testimonyDialog.close()
+  })
 }
 
 Alpine.start()

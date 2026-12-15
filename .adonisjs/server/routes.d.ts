@@ -10,6 +10,7 @@ export type ScannedRoutes = {
     'programme': { paramsTuple?: []; params?: {} }
     'team': { paramsTuple?: []; params?: {} }
     'testimonials': { paramsTuple?: []; params?: {} }
+    'testimonials.store': { paramsTuple?: []; params?: {} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'new_account.store': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
@@ -40,6 +41,7 @@ export type ScannedRoutes = {
     'dashboard': { paramsTuple?: []; params?: {} }
   }
   POST: {
+    'testimonials.store': { paramsTuple?: []; params?: {} }
     'new_account.store': { paramsTuple?: []; params?: {} }
     'session.store': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }

@@ -7,25 +7,115 @@
       <div class="relative mx-auto max-w-[1360px] px-5 sm:px-8 xl:px-12">
         <p class="mb-6 flex items-center gap-3 text-[.68rem] font-bold uppercase tracking-[.2em] text-white/65"><span class="h-px w-8 bg-gold"></span>DES VIES RENOUVELÉES</p>
         <h1 class="m-0 max-w-[13ch] font-display text-[clamp(3.5rem,9vw,8rem)] font-black uppercase leading-[.88] tracking-[-.05em] [text-wrap:balance] max-[640px]:text-[clamp(2.7rem,13vw,4.4rem)]">Des histoires<br /><em class="not-italic text-gold">d’espérance.</em></h1>
-        <p class="mt-7 max-w-[42rem] text-[clamp(1rem,1.7vw,1.2rem)] leading-[1.7] text-white/75">Chaque parcours est unique. Ici, des personnes pourront partager ce que Dieu a fait dans leur vie, avec leurs propres mots.</p>
+        <p class="mt-7 max-w-[42rem] text-[clamp(1rem,1.7vw,1.2rem)] leading-[1.7] text-white/75">Chaque parcours est unique. Tu peux partager ici ce que Dieu a fait dans ta vie, avec tes propres mots.</p>
       </div>
     </section>
 
-    <section aria-labelledby="testimonials-intro" class="bg-paper py-[clamp(4.5rem,10svh,8rem)] text-[#17131a]">
-      <div class="mx-auto max-w-[1100px] px-5 sm:px-8 xl:px-12">
-        <div class="grid gap-10 border-y border-[#17131a]/12 py-10 sm:py-14 lg:grid-cols-[.35fr_1fr] lg:gap-16 lg:py-20">
-          <div>
-            <p class="mb-0 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#716a70]"><span class="h-px w-7 bg-gold"></span>À VENIR</p>
+    <section aria-labelledby="testimonials-intro" class="bg-paper py-[clamp(3.5rem,8svh,6rem)] text-[#17131a]">
+      <div class="mx-auto grid max-w-[1200px] gap-8 px-5 sm:px-8 lg:grid-cols-[1.15fr_.85fr] lg:items-stretch xl:px-12">
+        <div class="flex min-h-full flex-col rounded-[1.5rem] border border-[#17131a]/10 bg-white/65 p-6 shadow-[0_18px_55px_rgb(20_16_27_/_0.06)] sm:p-9 lg:p-10" x-data="testimonialsCarousel" @mouseenter="pauseRotation()" @mouseleave="resumeRotation()" @focusin="pauseRotation()" @focusout="if (!$el.contains($event.relatedTarget)) resumeRotation()" aria-label="Témoignages" aria-roledescription="carrousel">
+          <div class="flex flex-1 flex-col justify-center" aria-live="polite" aria-atomic="true">
+            <template x-for="slide in [slides[active]]" :key="active">
+              <div x-transition:enter="transition ease-out duration-500 motion-reduce:transition-none" x-transition:enter-start="translate-y-2 opacity-0" x-transition:enter-end="translate-y-0 opacity-100">
+                <p class="mb-4 max-w-[24ch] text-[.68rem] font-bold uppercase tracking-[.19em] text-[#8b6b43]" x-text="slide.title"></p>
+                <h2 class="m-0 max-w-[22ch] font-display text-[clamp(1.8rem,4vw,3.5rem)] font-extrabold uppercase leading-[.98] tracking-[-.04em] [text-wrap:balance]" x-text="slide.heading"></h2>
+                <template x-for="paragraph in slide.paragraphs" :key="paragraph">
+                  <p class="mb-0 mt-5 max-w-[56rem] text-[.94rem] leading-[1.8] text-[#5e565d] sm:text-[1rem]" x-text="paragraph"></p>
+                </template>
+              </div>
+            </template>
           </div>
-          <div>
-            <span class="font-serif text-6xl leading-none text-gold" aria-hidden="true">“</span>
-            <h2 id="testimonials-intro" class="m-0 max-w-[19ch] font-display text-[clamp(2.2rem,5vw,4.5rem)] font-extrabold uppercase leading-[.94] tracking-[-.045em] [text-wrap:balance]">Des récits vrais, partagés avec le cœur.</h2>
-            <p class="mb-0 mt-6 max-w-[42rem] text-[.96rem] leading-[1.8] text-[#5e565d]">Nous préparons cet espace pour accueillir des témoignages authentiques de personnes qui souhaitent raconter leur cheminement et la place de Dieu dans leur histoire. Les récits seront publiés avec l’accord de leurs auteurs.</p>
-            <a class="mt-8 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-gold px-5 py-3 text-[.8rem] font-bold text-[#171018] transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171018]" href="/equipe">Partager mon témoignage <span aria-hidden="true">↗</span></a>
+          <div class="mt-8 flex items-center justify-between gap-6 border-t border-[#17131a]/10 pt-5">
+            <div class="flex items-center gap-2" aria-label="Choisir un message">
+              <template x-for="(slide, index) in slides" :key="index">
+                <button class="h-2 rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17131a]" :class="active === index ? 'w-10 bg-gold' : 'w-2 bg-[#17131a]/25 hover:bg-[#17131a]/50'" type="button" :aria-label="`Afficher le message ${index + 1}`" :aria-current="active === index ? 'true' : null" @click="goTo(index)"></button>
+              </template>
+            </div>
+            <div class="flex gap-2">
+              <button class="flex size-10 items-center justify-center rounded-full border border-[#17131a]/20 text-[#17131a] transition hover:border-gold hover:text-[#8b6b43] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17131a]" type="button" aria-label="Message précédent" @click="previous()"><span aria-hidden="true">←</span></button>
+              <button class="flex size-10 items-center justify-center rounded-full border border-[#17131a]/20 text-[#17131a] transition hover:border-gold hover:text-[#8b6b43] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17131a]" type="button" aria-label="Message suivant" @click="next()"><span aria-hidden="true">→</span></button>
+            </div>
           </div>
         </div>
+
+        <aside class="flex flex-col justify-center rounded-[1.5rem] bg-[#21192b] p-6 text-white shadow-[0_24px_70px_rgb(27_20_31_/_0.16)] sm:p-9 lg:p-10">
+          <p class="mb-4 flex items-center gap-3 text-[.64rem] font-bold uppercase tracking-[.19em] text-white/65"><span class="h-px w-7 bg-gold"></span>AUCUN TÉMOIGNAGE PUBLIÉ POUR LE MOMENT</p>
+          <h2 id="testimonials-intro" class="m-0 max-w-[19ch] font-display text-[clamp(2rem,4vw,3.3rem)] font-extrabold uppercase leading-[.94] tracking-[-.045em] [text-wrap:balance]">Dieu a accompli quelque chose de grand dans ta vie&nbsp;?</h2>
+          <p class="mb-0 mt-5 text-[.88rem] leading-[1.75] text-white/75">Sois le premier à partager ton témoignage. L’équipe le relira avant de le publier selon ton choix.</p>
+
+          @if(flashMessages?.has('success'))
+            <p class="mt-5 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-[.84rem] leading-[1.6] text-white" role="status">{{ flashMessages.get('success') }}</p>
+          @end
+          @if(flashMessages?.has('error'))
+            <p class="mt-5 rounded-xl border border-rose-300/40 bg-rose-300/10 px-4 py-3 text-[.84rem] leading-[1.6] text-white" role="alert">{{ flashMessages.get('error') }}</p>
+          @end
+
+          <button class="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-gold px-5 py-3 text-[.8rem] font-bold text-[#171018] transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" type="button" data-open-testimony-form>Envoyer un témoignage écrit <span aria-hidden="true">↗</span></button>
+
+          <div class="mt-7 border-t border-white/15 pt-6">
+            <p class="mb-2 text-[.64rem] font-bold uppercase tracking-[.17em] text-gold">EN VIDÉO · 30 S À 1 MIN</p>
+            <p class="mb-4 text-[.84rem] leading-[1.65] text-white/70">L’équipe relit chaque vidéo avant publication.</p>
+            <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-[.76rem] font-bold text-white transition hover:-translate-y-0.5 hover:border-gold hover:bg-white/15 hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="https://wa.me/243812634762?text=Bonjour%2C%20je%20souhaite%20envoyer%20un%20t%C3%A9moignage%20vid%C3%A9o%20de%2030%20secondes%20%C3%A0%201%20minute." target="_blank" rel="noopener noreferrer">Envoyer une vidéo sur WhatsApp <span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
       </div>
     </section>
+
+    <dialog class="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[42rem] overflow-y-auto rounded-[1.5rem] border border-[#17131a]/10 bg-[#fffdf9] p-0 text-[#17131a] shadow-[0_28px_100px_rgb(17_12_23_/_0.3)] backdrop:bg-[#110c17]/70 backdrop:backdrop-blur-sm" data-testimony-dialog aria-labelledby="testimony-form-title">
+      <div class="border-b border-[#17131a]/10 bg-[#f7f1e9] px-6 py-6 sm:px-8">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="mb-3 flex items-center gap-3 text-[.64rem] font-bold uppercase tracking-[.18em] text-[#806543]"><span class="h-px w-7 bg-gold"></span>PARTAGE TON HISTOIRE</p>
+            <h2 id="testimony-form-title" class="m-0 font-display text-[clamp(1.7rem,5vw,2.5rem)] font-extrabold uppercase leading-[.95] tracking-[-.04em]">Ton témoignage</h2>
+          </div>
+          <button class="flex size-10 shrink-0 items-center justify-center rounded-full border border-[#17131a]/15 text-xl text-[#17131a] transition hover:border-gold hover:text-[#8b6b43] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17131a]" type="button" aria-label="Fermer le formulaire" data-close-testimony-form>×</button>
+        </div>
+      </div>
+      <div class="px-6 py-6 sm:px-8 sm:py-8" x-data="{ publication: 'anonymous' }">
+        @form({ route: 'testimonials.store', method: 'POST', class: 'space-y-5' })
+          <div>
+            <p class="mb-2 text-[.76rem] font-bold text-[#17131a]">Comment souhaites-tu être présenté ?</p>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border border-[#17131a]/12 bg-white px-3 text-[.78rem] font-semibold has-[:checked]:border-gold has-[:checked]:bg-[#fff8e9]">
+                <input class="accent-[#f4b344]" type="radio" name="publication" value="anonymous" x-model="publication" checked /> Anonyme
+              </label>
+              <label class="flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border border-[#17131a]/12 bg-white px-3 text-[.78rem] font-semibold has-[:checked]:border-gold has-[:checked]:bg-[#fff8e9]">
+                <input class="accent-[#f4b344]" type="radio" name="publication" value="named" x-model="publication" /> Avec mon nom
+              </label>
+            </div>
+          </div>
+
+          <label class="block" x-cloak x-show="publication === 'named'">
+            <span class="mb-2 block text-[.76rem] font-semibold">Nom à afficher</span>
+            <input class="min-h-12 w-full rounded-xl border border-[#17131a]/15 bg-white px-4 text-[.88rem] outline-none transition placeholder:text-[#8c858b] focus:border-gold focus:ring-2 focus:ring-gold/20" type="text" name="name" maxlength="120" :required="publication === 'named'" :disabled="publication !== 'named'" autocomplete="name" />
+          </label>
+
+          <label class="block" x-cloak x-show="publication === 'named'">
+            <span class="mb-2 block text-[.76rem] font-semibold">Téléphone <span class="font-normal text-[#716a70]">(facultatif, non publié)</span></span>
+            <input class="min-h-12 w-full rounded-xl border border-[#17131a]/15 bg-white px-4 text-[.88rem] outline-none transition placeholder:text-[#8c858b] focus:border-gold focus:ring-2 focus:ring-gold/20" type="tel" name="phone" maxlength="32" :disabled="publication !== 'named'" autocomplete="tel" />
+          </label>
+
+          <label class="block">
+            <span class="mb-2 block text-[.76rem] font-semibold">Ton témoignage</span>
+            <textarea class="min-h-36 w-full resize-y rounded-xl border border-[#17131a]/15 bg-white px-4 py-3 text-[.88rem] leading-[1.65] outline-none transition placeholder:text-[#8c858b] focus:border-gold focus:ring-2 focus:ring-gold/20" name="message" minlength="30" maxlength="5000" required></textarea>
+          </label>
+
+          <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-[#17131a]/10 bg-[#f7f1e9] p-4 text-[.76rem] leading-[1.6] text-[#514a50]">
+            <input class="mt-1 accent-[#f4b344]" type="checkbox" name="consent" value="1" required />
+            <span>J’autorise l’équipe à relire et à publier mon témoignage selon le choix de présentation indiqué ci-dessus.</span>
+          </label>
+
+          <div class="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+            <label>Ne pas remplir ce champ<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <div class="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:justify-end">
+            <button class="inline-flex min-h-12 items-center justify-center rounded-full border border-[#17131a]/15 px-5 text-[.78rem] font-semibold text-[#17131a] transition hover:border-[#17131a]/35 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17131a]" type="button" data-close-testimony-form>Annuler</button>
+            <button class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-gold px-6 text-[.78rem] font-bold text-[#171018] transition hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17131a]" type="submit">Envoyer mon témoignage <span aria-hidden="true">↗</span></button>
+          </div>
+        @end
+      </div>
+    </dialog>
   </main>
 
   @include('partials/site_footer')
