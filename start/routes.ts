@@ -21,6 +21,8 @@ router
 router.on('/a-propos').render('pages/about').as('about')
 router.on('/enseignements').render('pages/teachings').as('teachings')
 router.on('/programme').render('pages/programme').as('programme')
+router.on('/equipe').render('pages/team').as('team')
+router.on('/temoignages').render('pages/testimonials').as('testimonials')
 
 router
   .group(() => {

@@ -1,0 +1,32 @@
+@layouts.marketing({ title: 'Témoignages — LABORNEPEV' })
+  @include('partials/site_header')
+
+  <main id="main" class="animate-[page-enter_650ms_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none">
+    <section class="relative isolate overflow-hidden bg-night pb-20 pt-36 text-warm-white max-[640px]:pb-14 max-[640px]:pt-28">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_25%,rgb(48_112_201_/_28%),transparent_38%),radial-gradient(ellipse_at_18%_90%,rgb(199_63_112_/_18%),transparent_38%)]" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-[1360px] px-5 sm:px-8 xl:px-12">
+        <p class="mb-6 flex items-center gap-3 text-[.68rem] font-bold uppercase tracking-[.2em] text-white/65"><span class="h-px w-8 bg-gold"></span>DES VIES RENOUVELÉES</p>
+        <h1 class="m-0 max-w-[13ch] font-display text-[clamp(3.5rem,9vw,8rem)] font-black uppercase leading-[.88] tracking-[-.05em] [text-wrap:balance] max-[640px]:text-[clamp(2.7rem,13vw,4.4rem)]">Des histoires<br /><em class="not-italic text-gold">d’espérance.</em></h1>
+        <p class="mt-7 max-w-[42rem] text-[clamp(1rem,1.7vw,1.2rem)] leading-[1.7] text-white/75">Chaque parcours est unique. Ici, des personnes pourront partager ce que Dieu a fait dans leur vie, avec leurs propres mots.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="testimonials-intro" class="bg-paper py-[clamp(4.5rem,10svh,8rem)] text-[#17131a]">
+      <div class="mx-auto max-w-[1100px] px-5 sm:px-8 xl:px-12">
+        <div class="grid gap-10 border-y border-[#17131a]/12 py-10 sm:py-14 lg:grid-cols-[.35fr_1fr] lg:gap-16 lg:py-20">
+          <div>
+            <p class="mb-0 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#716a70]"><span class="h-px w-7 bg-gold"></span>À VENIR</p>
+          </div>
+          <div>
+            <span class="font-serif text-6xl leading-none text-gold" aria-hidden="true">“</span>
+            <h2 id="testimonials-intro" class="m-0 max-w-[19ch] font-display text-[clamp(2.2rem,5vw,4.5rem)] font-extrabold uppercase leading-[.94] tracking-[-.045em] [text-wrap:balance]">Des récits vrais, partagés avec le cœur.</h2>
+            <p class="mb-0 mt-6 max-w-[42rem] text-[.96rem] leading-[1.8] text-[#5e565d]">Nous préparons cet espace pour accueillir des témoignages authentiques de personnes qui souhaitent raconter leur cheminement et la place de Dieu dans leur histoire. Les récits seront publiés avec l’accord de leurs auteurs.</p>
+            <a class="mt-8 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-gold px-5 py-3 text-[.8rem] font-bold text-[#171018] transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171018]" href="/equipe">Partager mon témoignage <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  @include('partials/site_footer')
+@end

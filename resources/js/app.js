@@ -35,10 +35,53 @@ Alpine.data('themeToggle', function () {
 Alpine.data('mobileNav', function () {
   return {
     open: false,
+    openDropdown: null,
+    mobileGroups: { programme: false, parole: false, aide: false },
     pathname: window.location.pathname,
+    activeHomeSection: window.location.hash.slice(1) || 'accueil',
+    sectionObserver: null,
+    hashHandler: null,
+    init() {
+      this.hashHandler = () => {
+        if (window.location.pathname === '/') this.activeHomeSection = window.location.hash.slice(1) || 'accueil'
+      }
+      window.addEventListener('hashchange', this.hashHandler)
+
+      if (this.pathname !== '/' || typeof IntersectionObserver === 'undefined') return
+      this.sectionObserver = new IntersectionObserver((entries) => {
+        const visibleSection = entries.find((entry) => entry.isIntersecting)
+        if (visibleSection) this.activeHomeSection = visibleSection.target.id
+      }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 })
+
+      const homeSectionIds = ['accueil', 'a-propos', 'rencontres', 'evenements', 'predications', 'parole', 'aide', 'contact']
+      homeSectionIds
+        .map((id) => document.getElementById(id))
+        .filter(Boolean)
+        .forEach((section) => this.sectionObserver.observe(section))
+    },
+    destroy() {
+      window.removeEventListener('hashchange', this.hashHandler)
+      this.sectionObserver?.disconnect()
+    },
     toggle() { this.open = !this.open },
-    close() { this.open = false },
-    isActive(path) { return this.pathname === path },
+    close() {
+      this.open = false
+      this.openDropdown = null
+      this.mobileGroups = { programme: false, parole: false, aide: false }
+    },
+    showDropdown(group) { this.openDropdown = group },
+    closeDropdown(group) { if (this.openDropdown === group) this.openDropdown = null },
+    closeDropdownOnFocus(event, group) {
+      if (!event.currentTarget.contains(event.relatedTarget)) this.closeDropdown(group)
+    },
+    toggleMobileGroup(group) { this.mobileGroups[group] = !this.mobileGroups[group] },
+    isActive(path) {
+      const [pathname, fragment] = path.split('#')
+      if (this.pathname !== pathname) return false
+      if (pathname === '/') return fragment ? this.activeHomeSection === fragment : this.activeHomeSection === 'accueil'
+      if (fragment) return window.location.hash === `#${fragment}`
+      return true
+    },
   }
 })
 

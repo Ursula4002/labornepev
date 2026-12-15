@@ -8,6 +8,8 @@ export type ScannedRoutes = {
     'about': { paramsTuple?: []; params?: {} }
     'teachings': { paramsTuple?: []; params?: {} }
     'programme': { paramsTuple?: []; params?: {} }
+    'team': { paramsTuple?: []; params?: {} }
+    'testimonials': { paramsTuple?: []; params?: {} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'new_account.store': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
@@ -20,6 +22,8 @@ export type ScannedRoutes = {
     'about': { paramsTuple?: []; params?: {} }
     'teachings': { paramsTuple?: []; params?: {} }
     'programme': { paramsTuple?: []; params?: {} }
+    'team': { paramsTuple?: []; params?: {} }
+    'testimonials': { paramsTuple?: []; params?: {} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
@@ -29,6 +33,8 @@ export type ScannedRoutes = {
     'about': { paramsTuple?: []; params?: {} }
     'teachings': { paramsTuple?: []; params?: {} }
     'programme': { paramsTuple?: []; params?: {} }
+    'team': { paramsTuple?: []; params?: {} }
+    'testimonials': { paramsTuple?: []; params?: {} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }

@@ -1,0 +1,46 @@
+@layouts.marketing({ title: 'Parler à l’équipe — LABORNEPEV' })
+  @include('partials/site_header')
+
+  <main id="main" class="animate-[page-enter_650ms_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none">
+    <section class="relative isolate overflow-hidden bg-night pb-20 pt-36 text-warm-white max-[640px]:pb-14 max-[640px]:pt-28">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_25%,rgb(48_112_201_/_28%),transparent_38%),radial-gradient(ellipse_at_18%_90%,rgb(199_63_112_/_18%),transparent_38%)]" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-[1360px] px-5 sm:px-8 xl:px-12">
+        <p class="mb-6 flex items-center gap-3 text-[.68rem] font-bold uppercase tracking-[.2em] text-white/65"><span class="h-px w-8 bg-gold"></span>NOUS SOMMES À TON ÉCOUTE</p>
+        <h1 class="m-0 max-w-[13ch] font-display text-[clamp(3.5rem,9vw,8rem)] font-black uppercase leading-[.88] tracking-[-.05em] [text-wrap:balance] max-[640px]:text-[clamp(2.7rem,13vw,4.4rem)]">Parlons<br /><em class="not-italic text-gold">ensemble.</em></h1>
+        <p class="mt-7 max-w-[42rem] text-[clamp(1rem,1.7vw,1.2rem)] leading-[1.7] text-white/75">Une question, un besoin de prière ou simplement l’envie de rencontrer quelqu’un de l’église ? Notre équipe est là pour t’accueillir.</p>
+      </div>
+    </section>
+
+    <section class="bg-paper py-[clamp(4rem,9svh,7rem)] text-[#17131a]">
+      <div class="mx-auto grid max-w-[1360px] gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:items-center xl:px-12">
+        <div class="max-w-[42rem]">
+          <p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#716a70]"><span class="h-px w-7 bg-gold"></span>UNE ÉQUIPE POUR T’ACCOMPAGNER</p>
+          <h2 class="m-0 font-display text-[clamp(2.8rem,5.5vw,5.6rem)] font-extrabold uppercase leading-[.92] tracking-[-.045em] [text-wrap:balance] max-[640px]:text-[clamp(2.4rem,10vw,3.3rem)]">Tu peux venir<br /><em class="not-italic text-gold">comme tu es.</em></h2>
+          <p class="mb-0 mt-6 max-w-[36rem] text-[.96rem] leading-[1.8] text-[#5e565d]">Que tu découvres l’église, que tu traverses une période difficile ou que tu souhaites en savoir plus sur la communauté, prends contact avec nous. Nous prendrons le temps de t’écouter et de t’orienter vers la bonne personne.</p>
+        </div>
+
+        <aside class="rounded-[1.5rem] bg-[#17131d] p-6 text-warm-white shadow-[0_24px_70px_rgb(20_16_27_/_0.18)] sm:p-9">
+          <p class="mb-5 text-[.62rem] font-bold uppercase tracking-[.18em] text-gold">CONTACTER L’ÉQUIPE</p>
+          <h2 class="m-0 max-w-[18ch] font-display text-[clamp(1.7rem,3.2vw,2.7rem)] font-extrabold uppercase leading-[.98] tracking-[-.035em]">Choisis la façon qui te convient.</h2>
+          <div class="mt-7 divide-y divide-white/12 border-y border-white/12">
+            <a class="group flex items-center justify-between gap-4 py-5" href="https://wa.me/243812634762?text=Bonjour%2C%20je%20souhaite%20parler%20%C3%A0%20l%E2%80%99%C3%A9quipe%20de%20l%E2%80%99%C3%A9glise." target="_blank" rel="noopener noreferrer">
+              <span><span class="block text-[.9rem] font-bold text-white transition-colors group-hover:text-gold">WhatsApp</span><span class="mt-1 block text-[.78rem] text-white/55">+243 812 634 762</span></span>
+              <svg class="size-5 shrink-0 text-gold transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10" /></svg>
+            </a>
+            <a class="group flex items-center justify-between gap-4 py-5" href="tel:+243834205433">
+              <span><span class="block text-[.9rem] font-bold text-white transition-colors group-hover:text-gold">Téléphone</span><span class="mt-1 block text-[.78rem] text-white/55">+243 834 205 433</span></span>
+              <svg class="size-5 shrink-0 text-gold transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 16.5v3a1.5 1.5 0 0 1-1.6 1.5A17.5 17.5 0 0 1 3 4.6 1.5 1.5 0 0 1 4.5 3h3a1.5 1.5 0 0 1 1.5 1.3c.1 1 .4 2 .7 2.9a1.5 1.5 0 0 1-.3 1.6L8.1 10a14 14 0 0 0 5.9 5.9l1.2-1.3a1.5 1.5 0 0 1 1.6-.3c.9.3 1.9.6 2.9.7a1.5 1.5 0 0 1 1.3 1.5Z" /></svg>
+            </a>
+            <a class="group flex items-center justify-between gap-4 py-5" href="mailto:Centreevangeliqueparoleesprite@gmail.com">
+              <span class="min-w-0"><span class="block text-[.9rem] font-bold text-white transition-colors group-hover:text-gold">Courriel</span><span class="mt-1 block break-all text-[.78rem] text-white/55">Centreevangeliqueparoleesprite@gmail.com</span></span>
+              <svg class="size-5 shrink-0 text-gold transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg>
+            </a>
+          </div>
+          <p class="mb-0 mt-5 text-[.73rem] leading-[1.7] text-white/50">Pour une demande de prière, tu peux aussi passer par la section « Besoin d’aide ».</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  @include('partials/site_footer')
+@end
