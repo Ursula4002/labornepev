@@ -158,15 +158,75 @@
       </div>
     </section>
 
-    <section id="aide" class="overflow-hidden bg-[#292039] text-warm-white">
-      <div class="relative mx-auto grid max-w-[1360px] items-center gap-10 px-5 py-16 sm:px-8 md:grid-cols-[1.05fr_.95fr] md:py-24 xl:px-12 max-[640px]:py-[4.8rem]">
-        <div class="relative z-[1] grid gap-5 rounded-[1.4rem] border border-white/20 bg-white/[.075] p-5 shadow-[0_24px_70px_rgb(0_0_0_/_0.16)] backdrop-blur-xl sm:p-8 md:contents">
-          <div class="w-full max-w-[42rem] md:col-start-1 md:row-start-1"><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-white/70"><span class="h-px w-7 bg-gold"></span>NOUS SOMMES LÀ</p><h2 class="m-0 font-display text-[clamp(3.4rem,7vw,7rem)] font-extrabold uppercase leading-[.87] tracking-[-.04em] max-[640px]:text-[clamp(2.5rem,10vw,3.8rem)]"><span class="hidden min-[641px]:inline">Tu n’as pas<br /><span class="whitespace-nowrap">à traverser</span><br />cela seul.</span><span class="min-[641px]:hidden">Tu n’as pas à<br />traverser cela seul.</span></h2><p class="mt-5 max-w-[34rem] text-[.94rem] leading-relaxed text-white/75">Besoin de prière, envie de donner ta vie à Jésus ou simplement de parler avec quelqu’un&nbsp;? Notre équipe est là pour t’écouter et prier avec toi.</p></div>
-          <aside class="relative overflow-hidden border-t border-white/15 pt-5 md:col-start-2 md:row-span-2 md:row-start-1 md:self-center md:rounded-[1.4rem] md:border md:border-white/20 md:bg-white/[.075] md:p-8 md:shadow-[0_24px_70px_rgb(0_0_0_/_0.16)] md:backdrop-blur-xl"><span class="mb-5 block text-[.6rem] font-bold uppercase tracking-[.17em] text-gold">Jacques 5:16 · BDS</span><span class="mb-2 block font-serif text-5xl leading-none text-white/35" aria-hidden="true">“</span><blockquote class="m-0 font-serif text-[clamp(1.3rem,2.2vw,1.8rem)] italic leading-[1.45] text-white/90">Confessez vos péchés les uns aux autres et priez les uns pour les autres.</blockquote><span class="mt-3 block text-right font-serif text-5xl leading-none text-white/35" aria-hidden="true">”</span><p class="mb-0 mt-4 border-t border-white/15 pt-4 text-[.78rem] leading-[1.7] text-white/65">Portons-nous dans la prière et avançons ensemble.</p></aside>
-          <div class="grid grid-cols-2 gap-2 md:col-start-1 md:row-start-2 md:flex md:flex-wrap md:gap-3"><a class="inline-flex min-h-[3.5rem] items-center justify-center gap-1 rounded-full bg-gold px-3 py-2 text-center text-[.68rem] font-bold leading-tight text-[#171018] transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:min-h-12 md:gap-2 md:px-5 md:py-3 md:text-[.8rem]" href="https://www.instagram.com/laborne.pevmbudi/" target="_blank" rel="noopener noreferrer">Parler à l’équipe <span aria-hidden="true">↗</span></a><a class="inline-flex min-h-[3.5rem] items-center justify-center gap-1 rounded-full border border-white/40 px-3 py-2 text-center text-[.68rem] font-bold leading-tight text-white transition hover:-translate-y-0.5 hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:min-h-12 md:gap-2 md:px-5 md:py-3 md:text-[.8rem]" href="https://www.instagram.com/laborne.pevmbudi/" target="_blank" rel="noopener noreferrer">Je veux donner ma vie à Jésus <span aria-hidden="true">↗</span></a></div>
+    <section id="aide" aria-labelledby="support-section-title" class="overflow-hidden bg-[#292039] text-warm-white" x-data="supportCarousel" @keydown.escape.window="closeRequest()">
+      <div class="relative mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-8 px-5 py-16 sm:px-8 md:gap-10 md:py-20 lg:mx-8 lg:grid-cols-[1.05fr_.95fr] lg:items-stretch lg:gap-0 lg:overflow-hidden lg:rounded-[1.5rem] lg:border lg:border-white/15 lg:bg-transparent lg:px-0 lg:py-12 lg:shadow-[0_28px_80px_rgb(12_8_18_/_0.18)] xl:mx-12 xl:max-w-none">
+        <figure class="relative z-0 m-0 hidden h-[27rem] overflow-hidden rounded-[1.4rem] border border-white/20 bg-[#aa9a8d] shadow-[0_24px_70px_rgb(0_0_0_/_0.2)] lg:col-start-2 lg:row-start-1 lg:block lg:h-auto lg:min-h-[36rem] lg:rounded-none lg:border-0 lg:shadow-none">
+          <template x-for="(slide, index) in slides" :key="slide.number">
+            <img class="absolute inset-0 size-full object-cover object-[50%_42%] transition-opacity duration-700" :class="slide.image.includes('thorns') || slide.image.includes('easter-postcard') ? 'object-contain mix-blend-multiply' : 'object-cover'" x-show="activeSlide === index" x-transition:enter="transition-opacity ease-out duration-700" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity ease-in duration-700" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" :src="slide.image" :alt="slide.imageAlt" loading="lazy" />
+          </template>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#292039]/20 via-[#292039]/5 to-transparent" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#15101b]/20 via-transparent to-transparent" aria-hidden="true"></div>
+        </figure>
+
+        <div class="relative z-[1] overflow-hidden rounded-[1.4rem] border border-white/35 bg-white/[.13] p-5 shadow-[0_24px_70px_rgb(0_0_0_/_0.2)] backdrop-blur-xl sm:p-7 md:p-8 lg:col-start-1 lg:row-start-1 lg:rounded-none lg:border-0 lg:border-r lg:border-white/15 lg:bg-white/[.07] lg:shadow-none lg:backdrop-blur-xl lg:p-9 xl:p-10" @mouseenter="pauseForPointer()" @mouseleave="resumeFromPointer()" @focusin="pauseForFocus()" @focusout="resumeFromFocus($event)">
+          <div class="pointer-events-none absolute inset-0 z-0 lg:hidden" aria-hidden="true">
+            <template x-for="(slide, index) in slides" :key="slide.number">
+              <img class="absolute inset-0 size-full object-cover object-[50%_42%] opacity-60 transition-opacity duration-700" :class="slide.image.includes('easter-postcard') ? 'object-contain mix-blend-multiply' : ''" x-show="activeSlide === index" x-transition:enter="transition-opacity ease-out duration-700" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-60" x-transition:leave="transition-opacity ease-in duration-700" x-transition:leave-start="opacity-60" x-transition:leave-end="opacity-0" :src="slide.image" alt="" loading="lazy" />
+            </template>
+            <div class="absolute inset-0 bg-[#21192b]/45" aria-hidden="true"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-[#21192b]/15 via-transparent to-[#21192b]/45" aria-hidden="true"></div>
+          </div>
+          <div class="relative z-10">
+          <h2 id="support-section-title" class="mb-5 mt-0 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-white/75"><span class="h-px w-7 bg-gold" aria-hidden="true"></span>Besoin d’aide</h2>
+
+          <div class="grid min-h-[26rem] content-between" aria-roledescription="carrousel" aria-label="Messages de soutien" aria-live="polite">
+            <div class="grid">
+              <template x-for="(slide, index) in slides" :key="slide.number">
+                <article class="col-start-1 row-start-1" x-show="activeSlide === index" x-transition:enter="transition ease-out duration-500" x-transition:enter-start="translate-y-0.5 opacity-0" x-transition:enter-end="translate-y-0 opacity-100" x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="-translate-y-0.5 opacity-0" :aria-hidden="(activeSlide !== index).toString()">
+                  <p class="mb-3 text-[.62rem] font-bold uppercase tracking-[.17em] text-gold" x-text="`${slide.number} · UN MOT POUR TOI`"></p>
+                  <h3 class="m-0 max-w-[20ch] font-display text-[clamp(1.7rem,3.2vw,2.7rem)] font-extrabold uppercase leading-[.96] tracking-[-.04em] max-[640px]:text-[clamp(1.65rem,7.4vw,2.2rem)]" x-text="slide.title"></h3>
+                  <p class="mb-0 mt-4 max-w-[38rem] whitespace-pre-line text-[.86rem] leading-[1.65] text-white/80" x-text="slide.message"></p>
+                  <blockquote class="mb-0 mt-4 max-w-[38rem] border-l border-gold/80 pl-3 text-[.82rem] italic leading-[1.55] text-white/90" x-text="slide.verseText"></blockquote>
+                  <p class="mb-0 mt-2 text-[.64rem] font-bold uppercase tracking-[.14em] text-white/60" x-text="slide.verse"></p>
+                  <button class="mt-5 inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full bg-gold px-4 py-2.5 text-center text-[.74rem] font-bold leading-tight text-[#171018] transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-5 sm:text-[.82rem]" type="button" @click="openRequest(slide.action)"><span x-text="slide.actionLabel"></span><span x-show="slide.actionIcon === 'cross'" x-cloak class="inline-flex shrink-0" aria-hidden="true"><svg class="size-3.5 drop-shadow-[0_0_2px_rgb(255_255_255_/_0.55)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2h4v6h5v4h-5v10h-4V12H5V8h5z" /></svg></span><svg x-show="slide.actionIcon !== 'cross'" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" /></svg></button>
+                </article>
+              </template>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between border-t border-white/15 pt-4">
+              <div class="flex items-center gap-1.5" role="group" aria-label="Choisir un message">
+                <template x-for="(slide, index) in slides" :key="slide.number"><button class="h-1.5 rounded-full transition-all duration-300" :class="activeSlide === index ? 'w-7 bg-[#f3b24a]' : 'w-2 bg-white/45 hover:bg-white/75'" type="button" :aria-label="`Afficher le message ${index + 1}`" :aria-pressed="(activeSlide === index).toString()" @click="goToSlide(index)"></button></template>
+              </div>
+              <div class="flex items-center gap-2">
+                <button class="grid size-9 place-items-center rounded-full border border-white/35 text-white/85 transition hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" type="button" aria-label="Message précédent" @click="previousSlide()"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6" /></svg></button>
+                <button class="grid size-9 place-items-center rounded-full border border-white/35 text-white/85 transition hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" type="button" aria-label="Message suivant" @click="nextSlide()"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" /></svg></button>
+              </div>
+            </div>
+          </div>
+          </div>
         </div>
-        <div class="pointer-events-none absolute -right-24 -top-56 size-[37rem] rounded-full bg-[radial-gradient(circle,rgb(210_63_143_/_42%),transparent_68%)]" aria-hidden="true"></div>
+
+        <div class="pointer-events-none absolute -right-24 -top-56 size-[37rem] rounded-full bg-[radial-gradient(circle,rgb(210_63_143_/_28%),transparent_68%)]" aria-hidden="true"></div>
       </div>
+
+      <template x-teleport="body">
+        <div class="fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-[#110d17]/65 p-4 backdrop-blur-sm" x-show="selectedAction" x-cloak @click.self="closeRequest()" role="presentation" style="display: none">
+          <div class="relative my-auto max-h-[min(90svh,48rem)] w-full max-w-[34rem] overflow-y-auto rounded-[1.5rem] border border-[#e1d8d0] bg-[#fbf8f4] p-5 text-[#17131a] shadow-[0_30px_100px_rgb(0_0_0_/_0.35)] sm:p-8" role="dialog" aria-modal="true" aria-labelledby="support-dialog-title" @click.stop>
+            <button class="absolute right-4 top-4 grid size-10 place-items-center rounded-full border border-[#d9d0c9] text-[#514750] transition hover:bg-[#eee6df] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17131a]" type="button" aria-label="Fermer" @click="closeRequest()"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18" /></svg></button>
+            <form class="grid gap-4" @submit.prevent="submitRequest($event)">
+              <p class="mb-0 text-[.62rem] font-bold uppercase tracking-[.18em] text-[#8b6b43]">NOUS SOMMES À TON ÉCOUTE</p>
+              <h3 id="support-dialog-title" class="mb-0 mt-0 pr-10 font-display text-[clamp(1.55rem,5vw,2.1rem)] font-extrabold uppercase leading-[.98] tracking-[-.03em]" x-text="selectedAction === 'salvation' ? 'Un nouveau départ avec Dieu' : selectedAction === 'prayer' ? 'Partager une demande de prière' : 'Parler à quelqu’un de l’église'"></h3>
+              <p class="m-0 text-[.82rem] leading-[1.7] text-[#5d535b]" x-text="selectedAction === 'salvation' ? 'Nous serions heureux de t’accompagner dans cette démarche et de répondre à tes questions.' : selectedAction === 'prayer' ? 'Confie-nous ce que tu traverses. Nous prendrons le temps de prier avec toi.' : 'Tu peux nous écrire simplement. Notre équipe te répondra avec bienveillance.'"></p>
+              <label class="flex items-start gap-2 text-[.76rem] leading-relaxed" x-show="selectedAction === 'prayer'"><input class="mt-1 size-4 accent-[#9a671f]" type="checkbox" x-model="anonymous" /><span>Je souhaite rester anonyme.</span></label>
+              <label class="grid gap-1.5 text-[.75rem] font-semibold" for="support-request-name">Prénom <span x-show="!anonymous" class="text-[#a9444d]">*</span><input id="support-request-name" x-ref="requestName" class="min-h-11 rounded-lg border border-[#d9d0c9] bg-white px-3 text-[.85rem] font-normal outline-none transition focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="name" autocomplete="given-name" :required="!anonymous" :disabled="anonymous" /></label>
+              <label class="grid gap-1.5 text-[.75rem] font-semibold" for="support-request-phone">Téléphone (facultatif)<input id="support-request-phone" class="min-h-11 rounded-lg border border-[#d9d0c9] bg-white px-3 text-[.85rem] font-normal outline-none transition focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" type="tel" name="phone" autocomplete="tel" /></label>
+              <label class="grid gap-1.5 text-[.75rem] font-semibold" for="support-request-message">Message (facultatif)<textarea id="support-request-message" class="min-h-28 resize-y rounded-lg border border-[#d9d0c9] bg-white px-3 py-2.5 text-[.85rem] font-normal outline-none transition focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="message"></textarea></label>
+              <p class="m-0 rounded-lg border border-[#d5e6d7] bg-[#edf7ee] p-3 text-[.75rem] leading-relaxed text-[#38583d]" role="status" x-show="requestSent" x-cloak>WhatsApp devrait s’ouvrir avec ton message. Envoie-le depuis l’application pour nous le transmettre.</p>
+              <button class="inline-flex min-h-12 items-center justify-center rounded-full bg-gold px-5 py-3 text-[.8rem] font-bold text-[#171018] transition hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171018]" type="submit">Continuer sur WhatsApp</button>
+            </form>
+          </div>
+        </div>
+      </template>
     </section>
 
     <section id="contact" class="overflow-hidden bg-[#f2ece6] text-[#17131a]" x-data="{ dialogOpen: false, selectedMethod: null, number: '+243812634762', copied: false, async copyNumber() { await navigator.clipboard.writeText(this.number); this.copied = true; setTimeout(() => this.copied = false, 1800) } }" @keydown.escape.window="dialogOpen = false">
