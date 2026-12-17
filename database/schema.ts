@@ -7,6 +7,29 @@
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
+export class TestimonialSubmissionSchema extends BaseModel {
+  static $columns = ['createdAt', 'displayName', 'id', 'isAnonymous', 'phone', 'publicationConsent', 'status', 'testimony', 'updatedAt'] as const
+  $columns = TestimonialSubmissionSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare displayName: string | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare isAnonymous: boolean
+  @column()
+  declare phone: string | null
+  @column()
+  declare publicationConsent: boolean
+  @column()
+  declare status: string
+  @column()
+  declare testimony: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
 export class UserSchema extends BaseModel {
   static $columns = ['createdAt', 'email', 'fullName', 'id', 'password', 'updatedAt'] as const
   $columns = UserSchema.$columns

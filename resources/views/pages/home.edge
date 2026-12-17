@@ -145,11 +145,20 @@
         <article class="grid gap-8 rounded-[1.5rem] border border-[#17131a]/10 bg-[#e9dfd5] p-6 shadow-[0_18px_50px_rgb(20_16_27_/_0.08)] sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12 lg:p-12">
           <div class="max-w-[52rem]">
             <p class="mb-4 flex items-center gap-3 text-[.64rem] font-bold uppercase tracking-[.19em] text-[#716a70]"><span class="h-px w-7 bg-gold"></span>TON HISTOIRE COMPTE</p>
-            <p class="mb-3 text-[.68rem] font-semibold text-[#746b72]">Pas encore de témoignage publié</p>
-            <h2 id="testimonials-invitation-title" class="m-0 max-w-[20ch] font-display text-[clamp(2rem,4.5vw,4.2rem)] font-extrabold uppercase leading-[.94] tracking-[-.045em] [text-wrap:balance]">Dieu a accompli quelque chose de grand dans ta vie&nbsp;?</h2>
-            <p class="mb-0 mt-4 max-w-[42rem] text-[.88rem] leading-[1.75] text-[#5e565d]">Sois le premier à partager ton témoignage. Chaque histoire est relue par l’équipe et publiée uniquement avec l’accord de son auteur.</p>
+            @if(featuredTestimonial)
+              <p class="mb-3 text-[.68rem] font-semibold text-[#746b72]">Une histoire d’espérance</p>
+              <h2 id="testimonials-invitation-title" class="m-0 max-w-[20ch] font-display text-[clamp(2rem,4.5vw,4.2rem)] font-extrabold uppercase leading-[.94] tracking-[-.045em] [text-wrap:balance]">Dieu agit encore.</h2>
+              <p class="mb-0 mt-4 max-w-[42rem] text-[.88rem] leading-[1.75] text-[#5e565d]">{{ featuredTestimonial.excerpt }}</p>
+              @if(!featuredTestimonial.is_anonymous && featuredTestimonial.display_name)
+                <p class="mb-0 mt-3 text-[.72rem] font-bold uppercase tracking-[.12em] text-[#806543]">{{ featuredTestimonial.display_name }}</p>
+              @end
+            @else
+              <p class="mb-3 text-[.68rem] font-semibold text-[#746b72]">Pas encore de témoignage publié</p>
+              <h2 id="testimonials-invitation-title" class="m-0 max-w-[20ch] font-display text-[clamp(2rem,4.5vw,4.2rem)] font-extrabold uppercase leading-[.94] tracking-[-.045em] [text-wrap:balance]">Dieu a accompli quelque chose de grand dans ta vie&nbsp;?</h2>
+              <p class="mb-0 mt-4 max-w-[42rem] text-[.88rem] leading-[1.75] text-[#5e565d]">Sois le premier à partager ton témoignage. Chaque histoire est relue par l’équipe et publiée uniquement avec l’accord de son auteur.</p>
+            @end
           </div>
-          <a class="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 rounded-full bg-gold px-5 py-3 text-[.8rem] font-bold text-[#171018] transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171018]" href="/temoignages">Partager mon témoignage <span aria-hidden="true">↗</span></a>
+          <a class="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 rounded-full bg-gold px-5 py-3 text-[.8rem] font-bold text-[#171018] transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171018]" href="/temoignages">{{ featuredTestimonial ? 'Lire les témoignages' : 'Partager mon témoignage' }} <span aria-hidden="true">↗</span></a>
         </article>
       </div>
     </section>

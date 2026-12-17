@@ -1,17 +1,68 @@
-@layouts.app({ title: 'Dashboard' })
-  @page()
-    <div class="empty">
-      <div class="empty__mark">
-        @svg('lucide:layout-grid', { width: 22, height: 22 })
-      </div>
-      <h1>Your dashboard is ready</h1>
-      <p>
-        It's empty on purpose. A clean starting point with nothing to undo. Add your first route and component to begin.
-      </p>
-      <p class="mono" style="font-size: 12.5px; color: var(--subtle); margin-top: 4px;">
-        Start in
-        <span class="kbd">resources/views/pages/dashboard.edge</span>
-      </p>
+@layouts.app({ title: 'Tableau de bord' })
+  <div class="mb-9 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="mb-3 flex items-center gap-3 text-[.65rem] font-bold uppercase tracking-[.19em] text-[#776d73]"><span class="h-px w-7 bg-gold"></span>ESPACE ÉQUIPE</p>
+      <h1 class="m-0 font-display text-[clamp(2.6rem,6vw,5rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em]">Vue d’ensemble.</h1>
+      <p class="mb-0 mt-4 max-w-[38rem] text-[.88rem] leading-[1.7] text-[#6e666c]">Retrouve ici les témoignages écrits envoyés par les visiteurs et à examiner.</p>
     </div>
-  @end
+    <a class="inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-full border border-[#21192b]/15 px-4 text-[.76rem] font-semibold text-[#21192b] transition hover:border-gold hover:text-[#8b6b43]" href="/temoignages">Voir la page publique <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <section class="mb-10 grid gap-4 sm:grid-cols-3" aria-label="Résumé des témoignages">
+    <article class="rounded-2xl border border-[#21192b]/8 bg-white p-5 shadow-[0_12px_34px_rgb(20_16_27_/_0.04)] sm:p-6">
+      <p class="mb-2 text-[.66rem] font-bold uppercase tracking-[.16em] text-[#776d73]">À examiner</p>
+      <p class="m-0 font-display text-4xl font-bold leading-none text-[#21192b]">{{ stats.pending }}</p>
+    </article>
+    <article class="rounded-2xl border border-[#21192b]/8 bg-white p-5 shadow-[0_12px_34px_rgb(20_16_27_/_0.04)] sm:p-6">
+      <p class="mb-2 text-[.66rem] font-bold uppercase tracking-[.16em] text-[#776d73]">Publiés</p>
+      <p class="m-0 font-display text-4xl font-bold leading-none text-[#21192b]">{{ stats.published }}</p>
+    </article>
+    <article class="rounded-2xl border border-[#21192b]/8 bg-white p-5 shadow-[0_12px_34px_rgb(20_16_27_/_0.04)] sm:p-6">
+      <p class="mb-2 text-[.66rem] font-bold uppercase tracking-[.16em] text-[#776d73]">Écartés</p>
+      <p class="m-0 font-display text-4xl font-bold leading-none text-[#21192b]">{{ stats.rejected }}</p>
+    </article>
+  </section>
+
+  <section id="submissions" aria-labelledby="submissions-title">
+    <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p class="mb-2 text-[.65rem] font-bold uppercase tracking-[.17em] text-[#8b6b43]">MODÉRATION</p>
+        <h2 id="submissions-title" class="m-0 font-display text-[clamp(1.8rem,4vw,2.8rem)] font-extrabold uppercase leading-none tracking-[-.035em]">Témoignages à examiner</h2>
+      </div>
+      <span class="rounded-full border border-[#21192b]/10 bg-white px-3 py-1.5 text-[.7rem] font-semibold text-[#6e666c]">{{ stats.pending }} en attente</span>
+    </div>
+
+    @if(pendingSubmissions.length)
+      <div class="grid gap-4">
+        @each(submission in pendingSubmissions)
+          <article class="rounded-[1.35rem] border border-[#21192b]/8 bg-white p-5 shadow-[0_12px_34px_rgb(20_16_27_/_0.04)] sm:p-7">
+            <header class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#21192b]/8 pb-4">
+              <div>
+                <p class="mb-1 text-[.92rem] font-bold text-[#21192b]">{{ submission.displayName || 'Sans nom' }}</p>
+                <p class="m-0 text-[.72rem] text-[#7c7379]">{{ submission.submittedAt }}@if(submission.phone) · {{ submission.phone }}@end</p>
+              </div>
+              <span class="rounded-full bg-[#fff5e2] px-3 py-1.5 text-[.65rem] font-bold uppercase tracking-[.1em] text-[#87602a]">À examiner</span>
+            </header>
+
+            <p class="mb-0 whitespace-pre-line break-words text-[.9rem] leading-[1.8] text-[#403940]">{{ submission.testimony }}</p>
+
+            <div class="mt-6 flex flex-col-reverse gap-3 border-t border-[#21192b]/8 pt-5 sm:flex-row sm:justify-end">
+              @form({ route: 'dashboard.testimonials.reject', routeParams: { id: submission.id }, method: 'POST' })
+                <button class="inline-flex min-h-11 items-center justify-center rounded-full border border-[#21192b]/15 px-5 text-[.74rem] font-semibold text-[#635b62] transition hover:border-rose-400 hover:text-rose-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#21192b]" type="submit">Écarter</button>
+              @end
+              @form({ route: 'dashboard.testimonials.publish', routeParams: { id: submission.id }, method: 'POST' })
+                <button class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gold px-5 text-[.74rem] font-bold text-[#171018] transition hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#21192b]" type="submit">Publier <span aria-hidden="true">↗</span></button>
+              @end
+            </div>
+          </article>
+        @end
+      </div>
+    @else
+      <div class="rounded-[1.35rem] border border-dashed border-[#21192b]/20 bg-white/70 px-6 py-14 text-center sm:py-20">
+        <span class="mx-auto mb-4 grid size-12 place-items-center rounded-full bg-[#fff5e2] text-[#8b6b43]" aria-hidden="true">✓</span>
+        <h3 class="m-0 font-display text-xl font-bold uppercase tracking-[-.02em]">Tout est à jour</h3>
+        <p class="mb-0 mt-2 text-[.82rem] text-[#746c72]">Aucun témoignage n’attend de relecture.</p>
+      </div>
+    @end
+  </section>
 @end

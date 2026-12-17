@@ -1,56 +1,35 @@
-{{--
-  Top-level app navigation. Add an entry here for every new area of your
-  app, and it shows up in the navigation bar with its active state handled.
---}}
-@let(nav = [{ label: 'Dashboard', route: 'dashboard', icon: 'lucide:house' }])
-@let(pageTitle = $props.get('title'))
+@let(pageTitle = $props.get('title', 'Administration'))
 <!DOCTYPE html>
-<html
-  lang="en-us"
-  data-theme="{{
-    request.plainCookie('app_theme', {
-      defaultValue: 'light',
-      encoded: false,
-    })
-  }}"
->
+<html lang="fr" class="min-h-full scroll-smooth">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ pageTitle ? `${pageTitle} - AdonisJS` : 'AdonisJS — Starter Kit' }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#090912" />
+    <link rel="icon" type="image/png" href="/images/logo_white.png" />
+    <link rel="apple-touch-icon" href="/images/logo_white.png" />
+    <title>{{ pageTitle }} — LABORNEPEV</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('dumper')
   </head>
-  <body>
-    <header class="header header--bar">
-      <div class="header__inner">
-        @!logo({ size: 28 })
-        <div class="header__right">
-          @!themeToggle()
+  <body class="min-h-screen bg-paper font-sans text-[#21192b] antialiased">
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-night text-warm-white shadow-[0_12px_36px_rgb(9_9_18_/_0.16)]">
+      <div class="mx-auto flex min-h-[4.5rem] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8 xl:px-12">
+        <a class="inline-flex items-center gap-3" href="/dashboard" aria-label="Tableau de bord LABORNEPEV">
+          <img class="size-10 rounded-full object-contain" src="/images/logo_white.png" alt="" />
+          <span class="flex flex-col leading-tight"><span class="text-[.68rem] font-bold uppercase tracking-[.14em] text-white/60">LABORNEPEV</span><span class="text-sm font-semibold">Administration</span></span>
+        </a>
+        <div class="flex items-center gap-3">
+          <a class="hidden rounded-full border border-white/15 px-4 py-2 text-[.76rem] font-semibold text-white/75 transition hover:border-gold hover:text-gold sm:inline-flex" href="/">Voir le site</a>
           @form({ route: 'session.destroy', method: 'POST' })
-            <button type="submit" class="btn btn--secondary btn--sm">
-              @svg('lucide:log-out', { width: 15, height: 15 })
-              Log out
-            </button>
+            <button class="inline-flex min-h-10 items-center gap-2 rounded-full bg-gold px-4 py-2 text-[.76rem] font-bold text-[#171018] transition hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" type="submit">Déconnexion</button>
           @end
         </div>
       </div>
     </header>
 
-    <nav class="subnav">
-      <div class="subnav__inner">
-        @each(item in nav)
-          @navLink({ route: item.route, class: 'subnav__item' })
-            @if(item.icon)
-              @svg(item.icon, { width: 14, height: 14 })
-            @end
-            {{ item.label }}
-          @end
-        @end
-      </div>
-    </nav>
-
-    <div class="app-main">{{{ await $slots.main() }}}</div>
+    <main class="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-8 sm:py-12 xl:px-12">
+      {{{ await $slots.main() }}}
+    </main>
     @include('partials/flash_alerts')
   </body>
 </html>

@@ -39,9 +39,22 @@
         </div>
 
         <aside class="flex flex-col justify-center rounded-[1.5rem] bg-[#21192b] p-6 text-white shadow-[0_24px_70px_rgb(27_20_31_/_0.16)] sm:p-9 lg:p-10">
-          <p class="mb-4 flex items-center gap-3 text-[.64rem] font-bold uppercase tracking-[.19em] text-white/65"><span class="h-px w-7 bg-gold"></span>AUCUN TÉMOIGNAGE PUBLIÉ POUR LE MOMENT</p>
-          <h2 id="testimonials-intro" class="m-0 max-w-[19ch] font-display text-[clamp(2rem,4vw,3.3rem)] font-extrabold uppercase leading-[.94] tracking-[-.045em] [text-wrap:balance]">Dieu a accompli quelque chose de grand dans ta vie&nbsp;?</h2>
-          <p class="mb-0 mt-5 text-[.88rem] leading-[1.75] text-white/75">Sois le premier à partager ton témoignage. L’équipe le relira avant de le publier selon ton choix.</p>
+          @if(publishedTestimonials.length)
+            <p class="mb-4 flex items-center gap-3 text-[.64rem] font-bold uppercase tracking-[.19em] text-white/65"><span class="h-px w-7 bg-gold"></span>DES VIES RENOUVELÉES</p>
+            <h2 id="testimonials-intro" class="m-0 max-w-[19ch] font-display text-[clamp(2rem,4vw,3.3rem)] font-extrabold uppercase leading-[.94] tracking-[-.045em] [text-wrap:balance]">Témoignages.</h2>
+            <div class="mt-5 max-h-[27rem] space-y-4 overflow-y-auto pr-2">
+              @each(testimony in publishedTestimonials)
+                <article class="rounded-2xl border border-white/10 bg-white/[.06] p-4 sm:p-5">
+                  <p class="mb-3 whitespace-pre-line break-words text-[.85rem] leading-[1.75] text-white/80">{{ testimony.testimony }}</p>
+                  <p class="m-0 text-[.68rem] font-bold uppercase tracking-[.12em] text-gold">{{ testimony.is_anonymous ? 'Anonyme' : testimony.display_name }}</p>
+                </article>
+              @end
+            </div>
+          @else
+            <p class="mb-4 flex items-center gap-3 text-[.64rem] font-bold uppercase tracking-[.19em] text-white/65"><span class="h-px w-7 bg-gold"></span>AUCUN TÉMOIGNAGE PUBLIÉ POUR LE MOMENT</p>
+            <h2 id="testimonials-intro" class="m-0 max-w-[19ch] font-display text-[clamp(2rem,4vw,3.3rem)] font-extrabold uppercase leading-[.94] tracking-[-.045em] [text-wrap:balance]">Dieu a accompli quelque chose de grand dans ta vie&nbsp;?</h2>
+            <p class="mb-0 mt-5 text-[.88rem] leading-[1.75] text-white/75">Sois le premier à partager ton témoignage. L’équipe le relira avant de le publier selon ton choix.</p>
+          @end
 
           @if(flashMessages?.has('success'))
             <p class="mt-5 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-[.84rem] leading-[1.6] text-white" role="status">{{ flashMessages.get('success') }}</p>

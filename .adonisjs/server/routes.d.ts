@@ -11,11 +11,13 @@ export type ScannedRoutes = {
     'team': { paramsTuple?: []; params?: {} }
     'testimonials': { paramsTuple?: []; params?: {} }
     'testimonials.store': { paramsTuple?: []; params?: {} }
-    'new_account.create': { paramsTuple?: []; params?: {} }
-    'new_account.store': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
     'session.store': { paramsTuple?: []; params?: {} }
+    'google.redirect': { paramsTuple?: []; params?: {} }
+    'google.callback': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
+    'dashboard.testimonials.publish': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'dashboard.testimonials.reject': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.destroy': { paramsTuple?: []; params?: {} }
   }
   GET: {
@@ -25,8 +27,9 @@ export type ScannedRoutes = {
     'programme': { paramsTuple?: []; params?: {} }
     'team': { paramsTuple?: []; params?: {} }
     'testimonials': { paramsTuple?: []; params?: {} }
-    'new_account.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
+    'google.redirect': { paramsTuple?: []; params?: {} }
+    'google.callback': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
@@ -36,14 +39,16 @@ export type ScannedRoutes = {
     'programme': { paramsTuple?: []; params?: {} }
     'team': { paramsTuple?: []; params?: {} }
     'testimonials': { paramsTuple?: []; params?: {} }
-    'new_account.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
+    'google.redirect': { paramsTuple?: []; params?: {} }
+    'google.callback': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'testimonials.store': { paramsTuple?: []; params?: {} }
-    'new_account.store': { paramsTuple?: []; params?: {} }
     'session.store': { paramsTuple?: []; params?: {} }
+    'dashboard.testimonials.publish': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'dashboard.testimonials.reject': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.destroy': { paramsTuple?: []; params?: {} }
   }
 }

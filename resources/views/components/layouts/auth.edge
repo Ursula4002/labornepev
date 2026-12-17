@@ -1,51 +1,36 @@
 <!DOCTYPE html>
-<html
-  lang="en-us"
-  data-theme="{{
-    request.plainCookie('app_theme', {
-      defaultValue: 'light',
-      encoded: false,
-    })
-  }}"
->
+<html lang="fr" class="min-h-full">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AdonisJS — Starter Kit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#090912" />
+    <link rel="icon" type="image/png" href="/images/logo_white.png" />
+    <link rel="apple-touch-icon" href="/images/logo_white.png" />
+    <title>Connexion — LABORNEPEV</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('dumper')
   </head>
-  <body>
-    <div class="auth">
-      <div class="auth__form-col">
-        @!logo({ size: 28 })
-        <div class="auth__form-wrap">{{{ await $slots.main() }}}</div>
-        <div style="height: 20px;"></div>
-      </div>
-
-      <aside class="auth__aside">
-        <div class="auth__aside-top">
-          @!themeToggle()
+  <body class="min-h-screen bg-night font-sans text-warm-white antialiased">
+    <main class="grid min-h-screen lg:grid-cols-[1.02fr_.98fr]">
+      <section class="relative isolate flex min-h-[15rem] flex-col justify-between overflow-hidden bg-[#21192b] px-6 py-7 sm:px-10 sm:py-9 lg:min-h-screen lg:px-14 lg:py-12">
+        <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_25%,rgb(243_178_74_/_18%),transparent_42%),radial-gradient(ellipse_at_15%_95%,rgb(199_63_112_/_16%),transparent_40%)]" aria-hidden="true"></div>
+        <a class="inline-flex w-fit items-center gap-3" href="/" aria-label="Retour au site LABORNEPEV">
+          <img class="size-14 rounded-full object-contain sm:size-[4.25rem]" src="/images/logo_white.png" alt="" />
+          <span class="max-w-[15rem] text-[.66rem] font-bold uppercase leading-[1.5] tracking-[.11em] text-white/85">Centre évangélique<br />Parole Esprit et Vie</span>
+        </a>
+        <div class="relative my-12 max-w-[37rem] lg:my-0">
+          <p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-white/65"><span class="h-px w-8 bg-gold"></span>ESPACE ÉQUIPE</p>
+          <h1 class="m-0 font-display text-[clamp(2.8rem,6vw,5.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em]">Servir avec<br /><em class="not-italic text-gold">fidélité.</em></h1>
+          <p class="mb-0 mt-6 max-w-[30rem] text-[.92rem] leading-[1.75] text-white/70">Un espace réservé à l’équipe pour accompagner la vie de l’église.</p>
         </div>
+      </section>
 
-        <p class="auth__quote">Auth, kept intentionally minimal so you can build it your way.</p>
-
-        <div>
-          <div class="pitch__t">Looking for production-ready auth?</div>
-          <p class="pitch__p">
-            Check out Feature packs, production-ready full-stack components from the creator of AdonisJS.
-          </p>
-          <a
-            class="il pitch__a"
-            href="https://plus.adonisjs.com/feature-packs"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Explore Feature packs →
-          </a>
+      <section class="flex items-center justify-center px-5 py-12 sm:px-10 lg:min-h-screen lg:px-14 lg:py-16">
+        <div class="w-full max-w-[28rem] rounded-[1.5rem] border border-white/10 bg-white/[.06] p-6 shadow-[0_28px_90px_rgb(0_0_0_/_0.22)] backdrop-blur-xl sm:p-10 lg:max-w-[30rem] lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none">
+          {{{ await $slots.main() }}}
         </div>
-      </aside>
-    </div>
+      </section>
+    </main>
     @include('partials/flash_alerts')
   </body>
 </html>

@@ -1,6 +1,7 @@
 import User from '#models/user'
 import { loginValidator } from '#validators/user'
 import type { HttpContext } from '@adonisjs/core/http'
+import env from '#start/env'
 
 /**
  * SessionController handles user authentication and session management.
@@ -18,9 +19,16 @@ export default class SessionController {
   /**
    * Authenticate user credentials and create a new session
    */
-  async store({ request, auth, response }: HttpContext) {
+  async store({ request, auth, response, session }: HttpContext) {
     const { email, password } = await request.validateUsing(loginValidator)
     const user = await User.verifyCredentials(email, password)
+    const configuredAdminEmail = env.get('ADMIN_EMAIL')?.trim().toLowerCase()
+    const isConfiguredAdmin = configuredAdminEmail === user.email.trim().toLowerCase()
+
+    if (!isConfiguredAdmin) {
+      session.flash('error', 'Cet espace est réservé à l’équipe de l’église.')
+      return response.redirect().toRoute('session.create')
+    }
 
     await auth.use('web').login(user)
     response.redirect().toRoute('dashboard')
