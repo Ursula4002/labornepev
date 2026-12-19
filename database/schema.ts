@@ -7,6 +7,45 @@
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
+export class ContentEntrySchema extends BaseModel {
+  static $columns = ['createdAt', 'description', 'displayOrder', 'endTime', 'id', 'imageUrl', 'isPublished', 'kind', 'location', 'speaker', 'startTime', 'startsAt', 'theme', 'title', 'updatedAt', 'videoUrl', 'weekday'] as const
+  $columns = ContentEntrySchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare description: string | null
+  @column()
+  declare displayOrder: number
+  @column()
+  declare endTime: string | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare imageUrl: string | null
+  @column()
+  declare isPublished: boolean
+  @column()
+  declare kind: string
+  @column()
+  declare location: string | null
+  @column()
+  declare speaker: string | null
+  @column()
+  declare startTime: string | null
+  @column.dateTime()
+  declare startsAt: DateTime | null
+  @column()
+  declare theme: string | null
+  @column()
+  declare title: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare videoUrl: string | null
+  @column()
+  declare weekday: string | null
+}
+
 export class TestimonialSubmissionSchema extends BaseModel {
   static $columns = ['createdAt', 'displayName', 'id', 'isAnonymous', 'phone', 'publicationConsent', 'status', 'testimony', 'updatedAt'] as const
   $columns = TestimonialSubmissionSchema.$columns

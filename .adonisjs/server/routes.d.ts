@@ -16,6 +16,10 @@ export type ScannedRoutes = {
     'google.redirect': { paramsTuple?: []; params?: {} }
     'google.callback': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
+    'dashboard.content.index': { paramsTuple: [ParamValue]; params: {'kind': ParamValue} }
+    'dashboard.content.store': { paramsTuple: [ParamValue]; params: {'kind': ParamValue} }
+    'dashboard.content.update': { paramsTuple: [ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue} }
+    'dashboard.content.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue} }
     'dashboard.testimonials.publish': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'dashboard.testimonials.reject': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.destroy': { paramsTuple?: []; params?: {} }
@@ -31,6 +35,7 @@ export type ScannedRoutes = {
     'google.redirect': { paramsTuple?: []; params?: {} }
     'google.callback': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
+    'dashboard.content.index': { paramsTuple: [ParamValue]; params: {'kind': ParamValue} }
   }
   HEAD: {
     'home': { paramsTuple?: []; params?: {} }
@@ -43,13 +48,21 @@ export type ScannedRoutes = {
     'google.redirect': { paramsTuple?: []; params?: {} }
     'google.callback': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
+    'dashboard.content.index': { paramsTuple: [ParamValue]; params: {'kind': ParamValue} }
   }
   POST: {
     'testimonials.store': { paramsTuple?: []; params?: {} }
     'session.store': { paramsTuple?: []; params?: {} }
+    'dashboard.content.store': { paramsTuple: [ParamValue]; params: {'kind': ParamValue} }
     'dashboard.testimonials.publish': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'dashboard.testimonials.reject': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.destroy': { paramsTuple?: []; params?: {} }
+  }
+  PUT: {
+    'dashboard.content.update': { paramsTuple: [ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue} }
+  }
+  DELETE: {
+    'dashboard.content.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

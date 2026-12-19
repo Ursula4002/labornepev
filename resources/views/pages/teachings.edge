@@ -18,15 +18,36 @@
           <p class="m-0 max-w-[22rem] text-[.9rem] leading-[1.75] text-[#625961]">Retrouve les messages de la communauté et revisite les enseignements à ton rythme.</p>
         </div>
 
+        @if(latestTeaching || !contentConfigured)
         <article class="grid overflow-hidden rounded-[1.5rem] bg-[#13111b] text-warm-white shadow-[0_24px_70px_rgb(20_16_27_/_0.16)] lg:grid-cols-[1.05fr_.95fr]">
-          <div class="group relative min-h-[22rem] overflow-hidden max-[640px]:min-h-[17rem]"><img class="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-[1.035] [object-position:50%_54%]" src="/images/worship-hero.jpg" alt="Un temps de louange pendant un enseignement" loading="lazy" /><div class="absolute inset-0 bg-gradient-to-t from-night/70 via-night/10 to-transparent"></div><span class="absolute bottom-5 left-5 grid size-14 place-items-center rounded-full border border-white/70 bg-night/40 pl-1 text-white backdrop-blur-sm" aria-hidden="true">▶</span></div>
+          <div class="group relative min-h-[22rem] overflow-hidden max-[640px]:min-h-[17rem]"><img class="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-[1.035] [object-position:50%_54%]" src="{{ latestTeaching && latestTeaching.image_url ? latestTeaching.image_url : '/images/worship-hero.jpg' }}" alt="{{ latestTeaching && latestTeaching.title ? latestTeaching.title : 'Un temps de louange pendant un enseignement' }}" loading="lazy" /><div class="absolute inset-0 bg-gradient-to-t from-night/70 via-night/10 to-transparent"></div>@if(latestTeaching && latestTeaching.video_url)<a class="absolute bottom-5 left-5 grid size-14 place-items-center rounded-full border border-white/70 bg-night/60 pl-1 text-white backdrop-blur-sm transition hover:scale-105 hover:border-gold hover:text-gold" href="{{ latestTeaching.video_url }}" target="_blank" rel="noopener noreferrer" aria-label="Regarder l’enseignement (ouvre un nouvel onglet)">▶</a>@else<span class="absolute bottom-5 left-5 grid size-14 place-items-center rounded-full border border-white/70 bg-night/40 pl-1 text-white backdrop-blur-sm" aria-hidden="true">▶</span>@end</div>
           <div class="flex flex-col items-start justify-center p-[clamp(1.75rem,4vw,3.5rem)]">
             <p class="mb-3 text-[.6rem] font-extrabold uppercase tracking-[.16em] text-gold">Dernière publication</p>
-            <h3 class="m-0 font-display text-[clamp(1.8rem,3.3vw,3.4rem)] font-bold uppercase leading-[.95] tracking-[-.03em]">La foi qui ouvre un chemin</h3>
-            <p class="my-4 max-w-[28rem] text-[.84rem] leading-[1.7] text-white/70">Un enseignement pour garder le cap dans les saisons d’attente et avancer avec confiance.</p>
-            <dl class="mb-0 grid gap-2 text-[.72rem] sm:grid-cols-2"><div><dt class="inline text-white/45">Orateur </dt><dd class="ml-1 inline font-semibold text-white/85">Pasteur LABORNEPEV</dd></div><div><dt class="inline text-white/45">Thème </dt><dd class="ml-1 inline font-semibold text-white/85">Foi & persévérance</dd></div><div><dt class="inline text-white/45">Date </dt><dd class="ml-1 inline font-semibold text-white/85">6 décembre 2026</dd></div><div class="sm:col-span-2"><dt class="inline text-white/45">Lieu </dt><dd class="ml-1 inline font-semibold text-white/85">Centre Évangélique Parole Esprit et Vie · 02 Bis, Avenue Cibimbi, Mbudi · CPA Mushie</dd></div></dl>
+            <h3 class="m-0 font-display text-[clamp(1.8rem,3.3vw,3.4rem)] font-bold uppercase leading-[.95] tracking-[-.03em]">{{ latestTeaching ? latestTeaching.title : 'La foi qui ouvre un chemin' }}</h3>
+            <p class="my-4 max-w-[28rem] text-[.84rem] leading-[1.7] text-white/70">{{ latestTeaching ? latestTeaching.description || '' : 'Un enseignement pour garder le cap dans les saisons d’attente et avancer avec confiance.' }}</p>
+            <dl class="mb-0 grid gap-2 text-[.72rem] sm:grid-cols-2"><div><dt class="inline text-white/45">Orateur </dt><dd class="ml-1 inline font-semibold text-white/85">{{ latestTeaching ? latestTeaching.speaker || 'Non précisé' : 'Pasteur LABORNEPEV' }}</dd></div><div><dt class="inline text-white/45">Thème </dt><dd class="ml-1 inline font-semibold text-white/85">{{ latestTeaching ? latestTeaching.theme || 'Non précisé' : 'Foi & persévérance' }}</dd></div><div><dt class="inline text-white/45">Date </dt><dd class="ml-1 inline font-semibold text-white/85">{{ latestTeaching ? latestTeaching.publishedDateLabel || 'Non précisée' : '6 décembre 2026' }}</dd></div><div class="sm:col-span-2"><dt class="inline text-white/45">Lieu </dt><dd class="ml-1 inline font-semibold text-white/85">{{ latestTeaching ? latestTeaching.location || 'Non précisé' : 'Centre Évangélique Parole Esprit et Vie · 02 Bis, Avenue Cibimbi, Mbudi · CPA Mushie' }}</dd></div></dl>
           </div>
         </article>
+        @else
+          <p class="rounded-2xl border border-[#17131a]/10 bg-white/60 p-6 text-[#625961]">Aucun enseignement publié pour le moment.</p>
+        @end
+        @if(teachings.length)
+          <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            @each(teaching in teachings)
+              <article class="overflow-hidden rounded-2xl bg-[#13111b] text-warm-white shadow-lg">
+                <img class="h-48 w-full object-cover" src="{{ teaching.image_url || '/images/worship-hero.jpg' }}" alt="{{ teaching.title }}" loading="lazy" />
+                <div class="p-5">
+                  <h3 class="m-0 font-display text-xl font-bold uppercase">{{ teaching.title }}</h3>
+                  <p class="text-[.84rem] leading-relaxed text-white/70">{{ teaching.description || '' }}</p>
+                  <p class="text-[.72rem] text-white/65">{{ teaching.speaker || '' }} · {{ teaching.publishedDateLabel }}</p>
+                  @if(teaching.video_url)
+                    <a class="text-[.76rem] font-semibold text-gold hover:underline" href="{{ teaching.video_url }}" target="_blank" rel="noopener noreferrer">Regarder le message ↗</a>
+                  @end
+                </div>
+              </article>
+            @end
+          </div>
+        @end
       </div>
     </section>
 

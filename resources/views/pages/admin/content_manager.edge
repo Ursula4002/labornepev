@@ -1,0 +1,132 @@
+@layouts.app({ title: label })
+  <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="mb-3 flex items-center gap-3 text-[.65rem] font-bold uppercase tracking-[.19em] text-[#776d73]"><span class="h-px w-7 bg-gold"></span>GESTION DU SITE</p>
+      <h1 class="m-0 font-display text-[clamp(2.4rem,6vw,4.5rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em]">{{ label }}.</h1>
+      <p class="mb-0 mt-4 max-w-[42rem] text-[.88rem] leading-[1.7] text-[#6e666c]">Ajoute, modifie et publie les contenus qui apparaissent dans cette rubrique du site.</p>
+    </div>
+    <a class="inline-flex min-h-11 w-fit items-center justify-center rounded-full border border-[#21192b]/15 px-4 text-[.76rem] font-semibold text-[#21192b] transition hover:border-gold hover:text-[#8b6b43]" href="/dashboard">Retour à la vue d’ensemble</a>
+  </div>
+
+  @if(!databaseReady)
+    <div class="mb-6 rounded-2xl border border-[#e7c98e] bg-[#fff8e9] p-5 text-[.84rem] leading-relaxed text-[#6d5222]">
+      La table des contenus n’existe pas encore. Exécute la migration avec <code class="rounded bg-white/70 px-1.5 py-1">node ace migration:run</code>, puis recharge cette page.
+    </div>
+  @end
+
+  <details class="mb-8 overflow-hidden rounded-[1.35rem] border border-[#21192b]/10 bg-white shadow-[0_14px_40px_rgb(20_16_27_/_0.05)]" open>
+    <summary class="cursor-pointer list-none border-b border-[#21192b]/8 px-5 py-4 font-semibold text-[#21192b] sm:px-7">Ajouter un {{ singular }}</summary>
+    <div class="p-5 sm:p-7">
+      @form({ route: 'dashboard.content.store', routeParams: { kind: page }, method: 'POST', class: 'grid gap-4 sm:grid-cols-2' })
+        <label class="grid gap-1.5 text-[.76rem] font-semibold sm:col-span-2">Titre
+          <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none transition focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="title" required minlength="3" maxlength="180" />
+        </label>
+        @if(kind !== 'program')
+          <label class="grid gap-1.5 text-[.76rem] font-semibold">Orateur
+            <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="speaker" maxlength="140" />
+          </label>
+          <label class="grid gap-1.5 text-[.76rem] font-semibold">Thème
+            <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="theme" maxlength="180" />
+          </label>
+        @end
+        @if(kind === 'program')
+          <label class="grid gap-1.5 text-[.76rem] font-semibold">Jour
+            <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="weekday" placeholder="Ex. Mercredi" maxlength="24" />
+          </label>
+          <label class="grid gap-1.5 text-[.76rem] font-semibold">Heure de début
+            <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="start_time" type="time" />
+          </label>
+          <label class="grid gap-1.5 text-[.76rem] font-semibold">Heure de fin
+            <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="end_time" type="time" />
+          </label>
+        @else
+          <label class="grid gap-1.5 text-[.76rem] font-semibold">Date et heure
+            <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="starts_at" type="datetime-local" />
+          </label>
+        @end
+        <label class="grid gap-1.5 text-[.76rem] font-semibold">Lieu
+          <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="location" maxlength="240" />
+        </label>
+        @if(kind !== 'program')
+          <label class="grid gap-1.5 text-[.76rem] font-semibold">Lien vidéo
+            <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="video_url" type="url" placeholder="https://…" />
+          </label>
+        @end
+        <label class="grid gap-1.5 text-[.76rem] font-semibold">Lien de l’image (facultatif)
+          <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="image_url" type="url" placeholder="https://…" />
+        </label>
+        <label class="grid gap-1.5 text-[.76rem] font-semibold sm:col-span-2">Description
+          <textarea class="min-h-24 resize-y rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="description" maxlength="5000"></textarea>
+        </label>
+        <label class="flex items-center gap-2 text-[.76rem] font-semibold"><input class="size-4 accent-[#9a671f]" name="is_published" type="checkbox" /> Publier sur le site</label>
+        <label class="grid gap-1.5 text-[.76rem] font-semibold sm:w-36">Ordre d’affichage
+          <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="display_order" type="number" min="0" value="0" />
+        </label>
+        <div class="sm:col-span-2">
+          <button class="inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-5 text-[.76rem] font-bold text-[#171018] transition hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-50" type="submit" @if(!databaseReady) disabled @end>Enregistrer le {{ singular }}</button>
+        </div>
+      @end
+    </div>
+  </details>
+
+  <section aria-labelledby="entries-title">
+    <div class="mb-4 flex items-end justify-between gap-3">
+      <div><p class="mb-2 text-[.65rem] font-bold uppercase tracking-[.17em] text-[#8b6b43]">CONTENU ENREGISTRÉ</p><h2 id="entries-title" class="m-0 font-display text-[clamp(1.8rem,4vw,2.8rem)] font-extrabold uppercase leading-none tracking-[-.035em]">{{ entries.length }} élément{{ entries.length === 1 ? '' : 's' }}</h2></div>
+    </div>
+
+    @if(entries.length)
+      <div class="grid gap-4">
+        @each(entry in entries)
+          <details class="overflow-hidden rounded-[1.25rem] border border-[#21192b]/10 bg-white shadow-[0_10px_30px_rgb(20_16_27_/_0.04)]">
+            <summary class="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-6">
+              <span><span class="block font-semibold text-[#21192b]">{{ entry.title }}</span><span class="mt-1 block text-[.7rem] text-[#777078]">{{ entry.is_published ? 'Publié' : 'Brouillon' }}@if(entry.weekday) · {{ entry.weekday }}@end@if(entry.starts_at) · {{ entry.starts_at }}@end</span></span>
+              <span class="rounded-full px-3 py-1 text-[.64rem] font-bold uppercase tracking-[.1em] {{ entry.is_published ? 'bg-[#eaf4eb] text-[#3c6742]' : 'bg-[#fff5e2] text-[#87602a]' }}">{{ entry.is_published ? 'En ligne' : 'Brouillon' }}</span>
+            </summary>
+            <div class="border-t border-[#21192b]/8 p-5 sm:p-6">
+              <div class="grid gap-4 sm:grid-cols-2">
+              @form({ route: 'dashboard.content.update', routeParams: { kind: page, id: entry.id }, method: 'PUT', class: 'contents' })
+                <label class="grid gap-1.5 text-[.76rem] font-semibold sm:col-span-2">Titre
+                  <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal" name="title" value="{{ entry.title }}" required minlength="3" maxlength="180" />
+                </label>
+                @if(kind !== 'program')
+                  <label class="grid gap-1.5 text-[.76rem] font-semibold">Orateur<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="speaker" value="{{ entry.speaker || '' }}" maxlength="140" /></label>
+                  <label class="grid gap-1.5 text-[.76rem] font-semibold">Thème<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="theme" value="{{ entry.theme || '' }}" maxlength="180" /></label>
+                @end
+                @if(kind === 'program')
+                  <label class="grid gap-1.5 text-[.76rem] font-semibold">Jour<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="weekday" value="{{ entry.weekday || '' }}" maxlength="24" /></label>
+                  <label class="grid gap-1.5 text-[.76rem] font-semibold">Heure de début<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="start_time" type="time" value="{{ entry.start_time || '' }}" /></label>
+                  <label class="grid gap-1.5 text-[.76rem] font-semibold">Heure de fin<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="end_time" type="time" value="{{ entry.end_time || '' }}" /></label>
+                @else
+                  <label class="grid gap-1.5 text-[.76rem] font-semibold">Date et heure<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="starts_at" type="datetime-local" value="{{ entry.startsAtInput || '' }}" /></label>
+                @end
+                <label class="grid gap-1.5 text-[.76rem] font-semibold">Lieu<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="location" value="{{ entry.location || '' }}" maxlength="240" /></label>
+                @if(kind !== 'program')
+                  <label class="grid gap-1.5 text-[.76rem] font-semibold">Lien vidéo<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="video_url" type="url" value="{{ entry.video_url || '' }}" /></label>
+                @end
+                <label class="grid gap-1.5 text-[.76rem] font-semibold">Lien de l’image<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="image_url" type="url" value="{{ entry.image_url || '' }}" /></label>
+                <label class="grid gap-1.5 text-[.76rem] font-semibold sm:col-span-2">Description<textarea class="min-h-24 resize-y rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="description" maxlength="5000">{{ entry.description || '' }}</textarea></label>
+                <label class="flex items-center gap-2 text-[.76rem] font-semibold"><input class="size-4 accent-[#9a671f]" name="is_published" type="checkbox" @if(entry.is_published) checked @end /> Publier sur le site</label>
+                <label class="grid gap-1.5 text-[.76rem] font-semibold sm:w-36">Ordre d’affichage<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="display_order" type="number" min="0" value="{{ entry.display_order }}" /></label>
+                <div class="sm:col-span-2">
+                  <button class="inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-5 text-[.76rem] font-bold text-[#171018] transition hover:bg-amber-300" type="submit">Enregistrer les modifications</button>
+                </div>
+              @end
+              <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:justify-end">
+                @form({ route: 'dashboard.content.destroy', routeParams: { kind: page, id: entry.id }, method: 'DELETE' })
+                  <button class="inline-flex min-h-11 items-center justify-center rounded-full border border-red-300 px-5 text-[.76rem] font-semibold text-red-700 transition hover:bg-red-50" type="submit">Supprimer</button>
+                @end
+              </div>
+              </div>
+            </div>
+          </details>
+        @end
+      </div>
+    @else
+      <div class="rounded-[1.35rem] border border-dashed border-[#21192b]/20 bg-white/70 px-6 py-14 text-center">
+        <span class="mx-auto mb-4 grid size-12 place-items-center rounded-full bg-[#fff5e2] text-[#8b6b43]" aria-hidden="true">＋</span>
+        <h3 class="m-0 font-display text-xl font-bold uppercase tracking-[-.02em]">Aucun contenu pour l’instant</h3>
+        <p class="mb-0 mt-2 text-[.82rem] text-[#746c72]">Ajoute un premier {{ singular }} avec le formulaire ci-dessus.</p>
+      </div>
+    @end
+  </section>
+@end

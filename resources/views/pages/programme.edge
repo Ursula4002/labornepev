@@ -26,6 +26,18 @@
     <section id="evenements" class="bg-paper py-[clamp(4rem,9svh,7rem)] text-[#17131a]">
       <div class="mx-auto max-w-[1360px] px-5 sm:px-8 xl:px-12">
         <div class="mb-10"><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#6f6870]"><span class="h-px w-7 bg-gold"></span>À NE PAS MANQUER</p><h2 class="m-0 font-display text-[clamp(2.8rem,6vw,5.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em]">Prochain rendez-vous</h2></div>
+        @if(events.length)
+        @let(event = events[0])
+        <article class="grid overflow-hidden rounded-[1.5rem] bg-[#13111b] text-warm-white shadow-[0_24px_70px_rgb(20_16_27_/_0.16)] lg:grid-cols-[.9fr_1.1fr]">
+          <div class="relative min-h-[21rem] overflow-hidden"><img class="absolute inset-0 size-full object-cover [object-position:50%_56%]" src="{{ event.image_url || '/images/worship-crowd.jpg' }}" alt="{{ event.title }}" loading="lazy" /><div class="absolute inset-0 bg-gradient-to-t from-night/75 via-night/10 to-transparent"></div>@if(event.eventDate)<div class="absolute bottom-6 left-6 grid size-[5.5rem] content-center justify-items-center rounded-2xl border border-white/30 bg-night/55 text-center shadow-xl backdrop-blur-lg"><span class="text-[.55rem] font-bold uppercase tracking-[.14em] text-gold">{{ event.eventMonth }}</span><span class="font-display text-[2rem] font-bold leading-none text-white">{{ event.eventDay }}</span><span class="mt-1 text-[.52rem] font-semibold uppercase tracking-[.1em] text-white/75">{{ event.eventDate.slice(0, 4) }}</span></div>@end</div>
+          <div class="flex flex-col items-start justify-center p-[clamp(1.8rem,4vw,3.5rem)]">
+            <p class="mb-4 flex items-center gap-2 text-[.6rem] font-bold uppercase tracking-[.15em] text-gold">{{ event.eventDate || 'À venir' }}@if(event.eventTime) · {{ event.eventTime }}@end</p>
+            <h3 class="m-0 font-display text-[clamp(2rem,3.4vw,3.5rem)] font-bold uppercase leading-[.95] tracking-[-.03em]">{{ event.title }}</h3>
+            <p class="my-4 max-w-[25rem] text-[.85rem] leading-[1.7] text-white/70">{{ event.description || '' }}</p>
+            <dl class="grid gap-2 text-[.75rem] text-white/65"><div><dt class="inline text-white/40">Orateur</dt><dd class="ml-2 inline font-medium">{{ event.speaker || 'Non précisé' }}</dd></div><div><dt class="inline text-white/40">Thème</dt><dd class="ml-2 inline font-medium">{{ event.theme || 'Non précisé' }}</dd></div><div><dt class="inline text-white/40">Lieu</dt><dd class="ml-2 inline font-medium">{{ event.location || 'Non précisé' }}</dd></div></dl>
+          </div>
+        </article>
+        @elseif(!contentConfigured)
         <article class="grid overflow-hidden rounded-[1.5rem] bg-[#13111b] text-warm-white shadow-[0_24px_70px_rgb(20_16_27_/_0.16)] lg:grid-cols-[.9fr_1.1fr]">
           <div class="relative min-h-[21rem] overflow-hidden"><img class="absolute inset-0 size-full object-cover [object-position:50%_56%]" src="/images/worship-crowd.jpg" alt="La communauté réunie pour un temps de célébration" loading="lazy" /><div class="absolute inset-0 bg-gradient-to-t from-night/75 via-night/10 to-transparent"></div><div class="absolute bottom-6 left-6 grid size-[5.5rem] content-center justify-items-center rounded-2xl border border-white/30 bg-night/55 text-center shadow-xl backdrop-blur-lg"><span class="text-[.55rem] font-bold uppercase tracking-[.14em] text-gold">JAN</span><span class="font-display text-[2rem] font-bold leading-none text-white">17</span><span class="mt-1 text-[.52rem] font-semibold uppercase tracking-[.1em] text-white/75">2027</span></div></div>
           <div class="flex flex-col items-start justify-center p-[clamp(1.8rem,4vw,3.5rem)]">
@@ -35,6 +47,9 @@
             <dl class="grid gap-2 text-[.75rem] text-white/65"><div><dt class="inline text-white/40">Orateur</dt><dd class="ml-2 inline font-medium">Pasteur LABORNEPEV</dd></div><div><dt class="inline text-white/40">Thème</dt><dd class="ml-2 inline font-medium">Raviver la foi</dd></div><div><dt class="inline text-white/40">Lieu</dt><dd class="ml-2 inline font-medium">02 Bis, Avenue Cibimbi, Mbudi · CPA Mushie</dd></div></dl>
           </div>
         </article>
+        @else
+          <p class="text-[#625961]">Aucun événement à venir pour le moment.</p>
+        @end
       </div>
     </section>
   </main>

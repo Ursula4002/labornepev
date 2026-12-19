@@ -4,6 +4,7 @@
  */
 
 export const controllers = {
+  AdminContent: () => import('#controllers/admin_content_controller'),
   AdminDashboard: () => import('#controllers/admin_dashboard_controller'),
   GoogleAuth: () => import('#controllers/google_auth_controller'),
   Session: () => import('#controllers/session_controller'),
