@@ -1,6 +1,6 @@
 @let(pageTitle = $props.get('title', 'Administration'))
 <!DOCTYPE html>
-<html lang="fr" class="min-h-full scroll-smooth">
+<html lang="fr" class="min-h-full">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -12,30 +12,45 @@
     @stack('dumper')
   </head>
   <body class="min-h-screen bg-paper font-sans text-[#21192b] antialiased">
-    <header class="sticky top-0 z-40 border-b border-white/10 bg-night text-warm-white shadow-[0_12px_36px_rgb(9_9_18_/_0.16)]">
-      <div class="mx-auto grid min-h-[4.5rem] max-w-[1440px] grid-cols-[1fr_auto] items-center gap-x-4 px-4 sm:px-8 lg:grid-cols-[1fr_auto_1fr] xl:px-12">
-        <a class="inline-flex w-fit items-center gap-3" href="/dashboard" aria-label="Tableau de bord LABORNEPEV">
+    <div class="min-h-screen lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)]">
+      <aside class="sticky top-0 hidden h-screen flex-col border-r border-white/10 bg-night px-5 py-7 text-warm-white lg:flex">
+        <a class="mb-10 inline-flex items-center gap-3" href="/dashboard">
           <img class="size-12 shrink-0 rounded-full object-contain" src="/images/logo_white.png" alt="" />
-          <span class="flex flex-col leading-tight"><span class="text-[.68rem] font-bold uppercase tracking-[.14em] text-white/60">LABORNEPEV</span><span class="text-sm font-semibold">Administration</span></span>
+          <span class="flex flex-col leading-tight"><span class="text-[.68rem] font-bold uppercase tracking-[.14em] text-white/60">LABORNEPEV</span><span class="text-base font-semibold">Administration</span></span>
         </a>
-        <nav class="col-span-2 row-start-2 flex gap-2 overflow-x-auto border-t border-white/10 py-2 text-[.72rem] font-semibold text-white/65 sm:gap-4 sm:text-[.76rem] lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:border-0" aria-label="Gestion des contenus">
-          <a class="shrink-0 px-2 py-1.5 transition-colors hover:text-gold" href="/dashboard">Vue d’ensemble</a>
-          <a class="shrink-0 px-2 py-1.5 transition-colors hover:text-gold" href="/dashboard/content/teachings">Enseignements</a>
-          <a class="shrink-0 px-2 py-1.5 transition-colors hover:text-gold" href="/dashboard/content/events">Programmes particuliers</a>
-          <a class="shrink-0 px-2 py-1.5 transition-colors hover:text-gold" href="/dashboard#submissions">Témoignages</a>
-        </nav>
-        <div class="col-start-2 row-start-1 flex items-center gap-3 lg:col-start-3 lg:justify-self-end">
-          <a class="hidden rounded-full border border-white/15 px-4 py-2 text-[.76rem] font-semibold text-white/75 transition hover:border-gold hover:text-gold sm:inline-flex" href="/" target="_blank" rel="noopener noreferrer">Voir le site</a>
+        <p class="mb-3 px-3.5 text-[.65rem] font-bold uppercase tracking-[.17em] text-white/45">Gestion du site</p>
+        @include('partials/admin_navigation')
+        <div class="mt-auto grid gap-3 border-t border-white/10 pt-5">
+          <a class="flex min-h-10 items-center gap-2 rounded-xl px-3.5 text-sm font-semibold text-white/75 transition hover:bg-white/5 hover:text-gold" href="/" target="_blank" rel="noopener noreferrer">Voir le site <span aria-hidden="true">↗</span></a>
           @form({ route: 'session.destroy', method: 'POST' })
-            <button class="inline-flex min-h-10 items-center gap-2 rounded-full bg-gold px-4 py-2 text-[.76rem] font-bold text-[#171018] transition hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" type="submit">Déconnexion</button>
+            <button class="flex min-h-10 w-full items-center rounded-xl px-3.5 text-left text-sm font-semibold text-white/75 transition hover:bg-white/5 hover:text-gold" type="submit">Déconnexion</button>
           @end
         </div>
+      </aside>
+      <div class="min-w-0">
+        <header class="border-b border-[#21192b]/10 bg-paper lg:hidden">
+          <div class="flex min-h-16 items-center justify-between gap-3 px-4 sm:px-6">
+            <a class="inline-flex items-center gap-2.5" href="/dashboard">
+              <img class="size-10 rounded-full object-contain" src="/images/logo_white.png" alt="" />
+              <span class="text-sm font-bold">Administration</span>
+            </a>
+            <a class="text-sm font-semibold underline decoration-gold underline-offset-4" href="/" target="_blank" rel="noopener noreferrer">Voir le site ↗</a>
+          </div>
+          <details class="border-t border-[#21192b]/10 bg-night px-4 py-2 text-warm-white sm:px-6">
+            <summary class="cursor-pointer py-2 text-sm font-semibold">Menu d’administration</summary>
+            <div class="grid gap-4 py-3">
+              @include('partials/admin_navigation')
+              @form({ route: 'session.destroy', method: 'POST' })
+                <button class="min-h-10 px-3.5 text-sm font-semibold text-white/75" type="submit">Déconnexion</button>
+              @end
+            </div>
+          </details>
+        </header>
+        <main class="mx-auto w-full max-w-[1500px] px-4 py-7 sm:px-8 sm:py-10 xl:px-12">
+          {{{ await $slots.main() }}}
+        </main>
       </div>
-    </header>
-
-    <main class="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-8 sm:py-12 xl:px-12">
-      {{{ await $slots.main() }}}
-    </main>
+    </div>
     @include('partials/flash_alerts')
   </body>
 </html>

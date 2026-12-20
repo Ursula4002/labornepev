@@ -1,9 +1,11 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
 import vine from '@vinejs/vine'
+import { DateTime } from 'luxon'
 
 const kinds = {
   teachings: { kind: 'teaching', label: 'Enseignements', singular: 'enseignement' },
+  programs: { kind: 'program', label: 'Programmes', singular: 'programme' },
   events: { kind: 'event', label: 'Événements', singular: 'événement' },
 } as const
 
@@ -21,7 +23,6 @@ const entryValidator = vine.create({
   weekday: vine.string().trim().maxLength(24).optional(),
   start_time: vine.string().trim().maxLength(8).optional(),
   end_time: vine.string().trim().maxLength(8).optional(),
-  display_order: vine.number().min(0).optional(),
 })
 
 function getPage(value: unknown): { page: ContentPage; kind: string; label: string; singular: string } | null {
@@ -54,29 +55,60 @@ function formatDateTimeLocal(value: unknown): string {
 }
 
 export default class AdminContentController {
-  async index({ params, view, response }: HttpContext) {
+  async index({ params, request, view, response }: HttpContext) {
     const page = getPage(params.kind)
     if (!page) return response.notFound()
 
     const hasTable = await db.connection().schema.hasTable('content_entries')
+    const search = String(request.qs().q || '').trim().slice(0, 180)
+    const status = String(request.qs().status || 'all')
+    const period = String(request.qs().period || 'all')
     const entries = hasTable
       ? await db
           .from('content_entries')
           .where('kind', page.kind)
-          .orderBy('display_order', 'asc')
+          .if(search, (query) => query.where((group) => group
+            .whereRaw('(LOWER(title) LIKE ? OR LOWER(speaker) LIKE ? OR LOWER(theme) LIKE ?)', Array(3).fill(`%${search.toLowerCase()}%`))))
+          .if(status === 'archived', (query) => query.where('is_archived', true))
+          .if(status === 'published', (query) => query.where('is_archived', false).where('is_published', true))
+          .if(status === 'draft', (query) => query.where('is_archived', false).where('is_published', false))
+          .if(period === 'upcoming' && page.kind === 'event', (query) => query.where('starts_at', '>=', new Date()))
+          .if(period === 'past' && page.kind === 'event', (query) => query.where('starts_at', '<', new Date()))
           .orderBy('created_at', 'desc')
+          .orderBy('id', 'desc')
       : []
 
     return view.render('pages/admin/content_manager', {
       ...page,
       entries: entries.map((entry) => ({
         ...entry,
+        startsAtLabel: entry.starts_at
+          ? DateTime.fromJSDate(new Date(entry.starts_at)).setLocale('fr').toFormat('dd LLL yyyy · HH:mm')
+          : '',
         startsAtInput: formatDateTimeLocal(entry.starts_at),
         start_time: entry.start_time ? String(entry.start_time).slice(0, 5) : '',
         end_time: entry.end_time ? String(entry.end_time).slice(0, 5) : '',
       })),
       databaseReady: hasTable,
+      filters: { search, status, period },
     })
+  }
+
+  async workflow({ params, request, response, session }: HttpContext) {
+    const page = getPage(params.kind)
+    const id = Number(params.id)
+    if (!page || !Number.isSafeInteger(id) || id < 1) return response.notFound()
+    const action = request.input('action')
+    const updates = action === 'publish' ? { is_published: true, is_archived: false }
+      : action === 'unpublish' ? { is_published: false, is_archived: false }
+      : action === 'archive' ? { is_published: false, is_archived: true }
+      : action === 'restore' ? { is_published: false, is_archived: false }
+      : null
+    if (!updates) return response.badRequest()
+    const changed = await db.from('content_entries').where('kind', page.kind).where('id', id)
+      .update({ ...updates, updated_at: new Date() })
+    session.flash(changed ? 'success' : 'error', changed ? 'Statut mis à jour.' : 'Contenu introuvable.')
+    return response.redirect().toRoute('dashboard.content.index', { kind: page.page })
   }
 
   async store({ params, request, response, session }: HttpContext) {
@@ -108,12 +140,12 @@ export default class AdminContentController {
       weekday: nullable(data.weekday),
       start_time: nullable(data.start_time),
       end_time: nullable(data.end_time),
-      display_order: data.display_order ?? 0,
-      is_published: request.input('is_published') === 'on',
+      display_order: 0,
+      is_published: request.input('intent') === 'publish',
       created_at: new Date(),
     })
 
-    session.flash('success', `${page.singular} ajouté${page.kind === 'event' ? '' : ''}.`)
+    session.flash('success', request.input('intent') === 'publish' ? 'Contenu publié sur le site.' : 'Brouillon enregistré.')
     return response.redirect().toRoute('dashboard.content.index', { kind: page.page })
   }
 
@@ -148,8 +180,8 @@ export default class AdminContentController {
         weekday: nullable(data.weekday),
         start_time: nullable(data.start_time),
         end_time: nullable(data.end_time),
-        display_order: data.display_order ?? 0,
         is_published: request.input('is_published') === 'on',
+        is_archived: false,
         updated_at: new Date(),
       })
 

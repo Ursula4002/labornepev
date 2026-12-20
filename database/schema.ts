@@ -8,7 +8,7 @@ import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
 export class ContentEntrySchema extends BaseModel {
-  static $columns = ['createdAt', 'description', 'displayOrder', 'endTime', 'id', 'imageUrl', 'isPublished', 'kind', 'location', 'speaker', 'startTime', 'startsAt', 'theme', 'title', 'updatedAt', 'videoUrl', 'weekday'] as const
+  static $columns = ['createdAt', 'description', 'displayOrder', 'endTime', 'id', 'imageUrl', 'isArchived', 'isPublished', 'kind', 'location', 'speaker', 'startTime', 'startsAt', 'theme', 'title', 'updatedAt', 'videoUrl', 'weekday'] as const
   $columns = ContentEntrySchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
@@ -22,6 +22,8 @@ export class ContentEntrySchema extends BaseModel {
   declare id: number
   @column()
   declare imageUrl: string | null
+  @column()
+  declare isArchived: boolean
   @column()
   declare isPublished: boolean
   @column()

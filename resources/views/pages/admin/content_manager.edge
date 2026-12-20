@@ -14,8 +14,15 @@
     </div>
   @end
 
-  <details class="mb-8 overflow-hidden rounded-[1.35rem] border border-[#21192b]/10 bg-white shadow-[0_14px_40px_rgb(20_16_27_/_0.05)]" open>
-    <summary class="cursor-pointer list-none border-b border-[#21192b]/8 px-5 py-4 font-semibold text-[#21192b] sm:px-7">Ajouter un {{ singular }}</summary>
+  <details class="group mb-8">
+    <summary class="inline-flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 rounded-full bg-gold px-5 text-sm font-bold text-[#21192b] transition hover:bg-amber-300">
+      <span aria-hidden="true">＋</span> Ajouter un {{ singular }}
+    </summary>
+    <div class="mt-4 overflow-hidden rounded-[1.35rem] border border-[#21192b]/10 bg-white shadow-[0_14px_40px_rgb(20_16_27_/_0.05)]">
+    <div class="flex items-center justify-between border-b border-[#21192b]/8 px-5 py-3 sm:px-7">
+      <h2 class="m-0 text-base font-semibold">Ajouter un {{ singular }}</h2>
+      <button type="button" aria-label="Fermer le formulaire" class="grid size-9 place-items-center rounded-full text-xl text-[#6e666c] hover:bg-paper" onclick="this.closest('details').open = false">×</button>
+    </div>
     <div class="p-5 sm:p-7">
       @form({ route: 'dashboard.content.store', routeParams: { kind: page }, method: 'POST', class: 'grid gap-4 sm:grid-cols-2' })
         <label class="grid gap-1.5 text-[.76rem] font-semibold sm:col-span-2">Titre
@@ -30,6 +37,9 @@
           </label>
         @end
         @if(kind === 'program')
+          <label class="grid gap-1.5 text-[.76rem] font-semibold">Date du prochain programme
+            <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal" name="starts_at" type="datetime-local" />
+          </label>
           <label class="grid gap-1.5 text-[.76rem] font-semibold">Jour
             <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="weekday" placeholder="Ex. Mercredi" maxlength="24" />
           </label>
@@ -58,18 +68,41 @@
         <label class="grid gap-1.5 text-[.76rem] font-semibold sm:col-span-2">Description
           <textarea class="min-h-24 resize-y rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="description" maxlength="5000"></textarea>
         </label>
-        <label class="flex items-center gap-2 text-[.76rem] font-semibold"><input class="size-4 accent-[#9a671f]" name="is_published" type="checkbox" /> Publier sur le site</label>
-        <label class="grid gap-1.5 text-[.76rem] font-semibold sm:w-36">Ordre d’affichage
-          <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="display_order" type="number" min="0" value="0" />
-        </label>
-        <div class="sm:col-span-2">
-          <button class="inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-5 text-[.76rem] font-bold text-[#171018] transition hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-50" type="submit" @if(!databaseReady) disabled @end>Enregistrer le {{ singular }}</button>
+        <div class="flex flex-wrap gap-3 sm:col-span-2">
+          <button class="inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-bold text-[#171018] transition hover:bg-amber-300" type="submit" name="intent" value="publish">Publier sur le site</button>
+          <button class="inline-flex min-h-11 items-center justify-center rounded-full border border-[#21192b]/15 px-5 text-sm font-semibold" type="submit" name="intent" value="draft">Enregistrer en brouillon</button>
         </div>
       @end
+    </div>
     </div>
   </details>
 
   <section aria-labelledby="entries-title">
+    <form method="GET" class="mb-5 flex flex-wrap items-end gap-3">
+      <label class="grid flex-1 gap-1 text-sm font-semibold">Rechercher
+        <input name="q" value="{{ filters.search }}" placeholder="Titre, orateur, thème" class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3" />
+      </label>
+      <label class="grid gap-1 text-sm font-semibold">Statut
+        <select name="status" class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3">
+          @let(statusOptions = [{value:'all',label:'Tous'}, {value:'published',label:'Publié'}, {value:'draft',label:'Brouillon'}, {value:'archived',label:'Archivé'}])
+          @each(option in statusOptions)
+            <option value="{{ option.value }}" {{ filters.status === option.value ? 'selected' : '' }}>{{ option.label }}</option>
+          @end
+        </select>
+      </label>
+      @if(kind === 'event')
+        <label class="grid gap-1 text-sm font-semibold">Période
+          <select name="period" class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3">
+            @let(periodOptions = [{value:'all',label:'Toutes'}, {value:'upcoming',label:'À venir'}, {value:'past',label:'Passés'}])
+            @each(option in periodOptions)
+              <option value="{{ option.value }}" {{ filters.period === option.value ? 'selected' : '' }}>{{ option.label }}</option>
+            @end
+          </select>
+        </label>
+      @end
+      <button class="min-h-11 rounded-full bg-gold px-5 text-sm font-bold" type="submit">Filtrer</button>
+      <a class="min-h-11 px-2 py-3 text-sm" href="/dashboard/content/{{ page }}">Effacer</a>
+    </form>
     <div class="mb-4 flex items-end justify-between gap-3">
       <div><p class="mb-2 text-[.65rem] font-bold uppercase tracking-[.17em] text-[#8b6b43]">CONTENU ENREGISTRÉ</p><h2 id="entries-title" class="m-0 font-display text-[clamp(1.8rem,4vw,2.8rem)] font-extrabold uppercase leading-none tracking-[-.035em]">{{ entries.length }} élément{{ entries.length === 1 ? '' : 's' }}</h2></div>
     </div>
@@ -79,8 +112,16 @@
         @each(entry in entries)
           <details class="overflow-hidden rounded-[1.25rem] border border-[#21192b]/10 bg-white shadow-[0_10px_30px_rgb(20_16_27_/_0.04)]">
             <summary class="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-6">
-              <span><span class="block font-semibold text-[#21192b]">{{ entry.title }}</span><span class="mt-1 block text-[.7rem] text-[#777078]">{{ entry.is_published ? 'Publié' : 'Brouillon' }}@if(entry.weekday) · {{ entry.weekday }}@end@if(entry.starts_at) · {{ entry.starts_at }}@end</span></span>
-              <span class="rounded-full px-3 py-1 text-[.64rem] font-bold uppercase tracking-[.1em] {{ entry.is_published ? 'bg-[#eaf4eb] text-[#3c6742]' : 'bg-[#fff5e2] text-[#87602a]' }}">{{ entry.is_published ? 'En ligne' : 'Brouillon' }}</span>
+              <span><span class="block font-semibold text-[#21192b]">{{ entry.title }}</span><span class="mt-1 block text-[.7rem] text-[#777078]">
+                {{ entry.is_published ? 'Publié' : 'Brouillon' }}
+                @if(entry.weekday)
+                  · {{ entry.weekday }}
+                @end
+                @if(entry.startsAtLabel)
+                  · {{ entry.startsAtLabel }}
+                @end
+              </span></span>
+              <span class="rounded-full px-3 py-1 text-[.64rem] font-bold uppercase tracking-[.1em] {{ entry.is_published ? 'bg-[#eaf4eb] text-[#3c6742]' : 'bg-[#fff5e2] text-[#87602a]' }}">{{ entry.is_archived ? 'Archivé' : entry.is_published ? 'En ligne' : 'Brouillon' }}</span>
             </summary>
             <div class="border-t border-[#21192b]/8 p-5 sm:p-6">
               <div class="grid gap-4 sm:grid-cols-2">
@@ -93,6 +134,7 @@
                   <label class="grid gap-1.5 text-[.76rem] font-semibold">Thème<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="theme" value="{{ entry.theme || '' }}" maxlength="180" /></label>
                 @end
                 @if(kind === 'program')
+                  <label class="grid gap-1.5 text-[.76rem] font-semibold">Date du prochain programme<input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal" name="starts_at" type="datetime-local" value="{{ entry.startsAtInput || '' }}" /></label>
                   <label class="grid gap-1.5 text-[.76rem] font-semibold">Jour<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="weekday" value="{{ entry.weekday || '' }}" maxlength="24" /></label>
                   <label class="grid gap-1.5 text-[.76rem] font-semibold">Heure de début<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="start_time" type="time" value="{{ entry.start_time || '' }}" /></label>
                   <label class="grid gap-1.5 text-[.76rem] font-semibold">Heure de fin<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="end_time" type="time" value="{{ entry.end_time || '' }}" /></label>
@@ -105,13 +147,24 @@
                 @end
                 <label class="grid gap-1.5 text-[.76rem] font-semibold">Lien de l’image<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="image_url" type="url" value="{{ entry.image_url || '' }}" /></label>
                 <label class="grid gap-1.5 text-[.76rem] font-semibold sm:col-span-2">Description<textarea class="min-h-24 resize-y rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="description" maxlength="5000">{{ entry.description || '' }}</textarea></label>
-                <label class="flex items-center gap-2 text-[.76rem] font-semibold"><input class="size-4 accent-[#9a671f]" name="is_published" type="checkbox" @if(entry.is_published) checked @end /> Publier sur le site</label>
-                <label class="grid gap-1.5 text-[.76rem] font-semibold sm:w-36">Ordre d’affichage<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="display_order" type="number" min="0" value="{{ entry.display_order }}" /></label>
+                <label class="flex items-center gap-2 text-[.76rem] font-semibold"><input class="size-4 accent-[#9a671f]" name="is_published" type="checkbox" {{ entry.is_published ? 'checked' : '' }} /> Publier sur le site</label>
                 <div class="sm:col-span-2">
                   <button class="inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-5 text-[.76rem] font-bold text-[#171018] transition hover:bg-amber-300" type="submit">Enregistrer les modifications</button>
                 </div>
               @end
               <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:justify-end">
+                @if(entry.is_archived)
+                  @form({ route: 'dashboard.content.workflow', routeParams: {kind: page, id: entry.id}, method: 'POST' })
+                    <button name="action" value="restore" class="min-h-11 rounded-full border border-[#21192b]/15 px-4 text-sm font-semibold" type="submit">Restaurer en brouillon</button>
+                  @end
+                @else
+                  @form({ route: 'dashboard.content.workflow', routeParams: {kind: page, id: entry.id}, method: 'POST' })
+                    <button name="action" value="{{ entry.is_published ? 'unpublish' : 'publish' }}" class="min-h-11 rounded-full border border-[#21192b]/15 px-4 text-sm font-semibold" type="submit">{{ entry.is_published ? 'Dépublier' : 'Publier' }}</button>
+                  @end
+                  @form({ route: 'dashboard.content.workflow', routeParams: {kind: page, id: entry.id}, method: 'POST' })
+                    <button name="action" value="archive" class="min-h-11 rounded-full border border-[#21192b]/15 px-4 text-sm font-semibold" type="submit">Archiver</button>
+                  @end
+                @end
                 @form({ route: 'dashboard.content.destroy', routeParams: { kind: page, id: entry.id }, method: 'DELETE' })
                   <button class="inline-flex min-h-11 items-center justify-center rounded-full border border-red-300 px-5 text-[.76rem] font-semibold text-red-700 transition hover:bg-red-50" type="submit">Supprimer</button>
                 @end

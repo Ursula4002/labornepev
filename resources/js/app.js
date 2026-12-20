@@ -1,5 +1,37 @@
 import Alpine from 'alpinejs'
 
+document.querySelectorAll('[data-video-cover]').forEach((image) => {
+  image.addEventListener('error', () => { image.hidden = true })
+  if (image.complete && !image.naturalWidth) image.hidden = true
+})
+
+const teachingVideoDialog = document.querySelector('#teaching-video-dialog')
+if (teachingVideoDialog) {
+  const player = teachingVideoDialog.querySelector('[data-video-player]')
+  document.querySelectorAll('[data-embed-video]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const frame = document.createElement('iframe')
+      frame.src = button.dataset.embedVideo
+      frame.title = 'Lecteur de la prédication'
+      frame.className = 'size-full border-0'
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+      frame.allowFullscreen = true
+      player.replaceChildren(frame)
+      const source = teachingVideoDialog.querySelector('[data-video-source]')
+      source.href = button.dataset.videoSource
+      source.textContent = button.dataset.videoSource.includes('facebook.com')
+        ? 'Voir sur Facebook ↗'
+        : 'Ouvrir la vidéo d’origine ↗'
+      teachingVideoDialog.showModal()
+    })
+  })
+  teachingVideoDialog.querySelector('[data-close-video]').addEventListener('click', () => teachingVideoDialog.close())
+  teachingVideoDialog.addEventListener('click', (event) => {
+    if (event.target === teachingVideoDialog) teachingVideoDialog.close()
+  })
+  teachingVideoDialog.addEventListener('close', () => player.replaceChildren())
+}
+
 Alpine.data('alert', function () {
   return {
     isVisible: false,
