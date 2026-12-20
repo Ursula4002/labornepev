@@ -28,11 +28,13 @@
           @let(actions = submission.status === 'pending' ? [{value:'hold',label:'Conserver'},{value:'approve',label:'Approuver'},{value:'reject',label:'Rejeter'}] : submission.status === 'held' ? [{value:'approve',label:'Approuver'},{value:'reject',label:'Rejeter'}] : submission.status === 'approved' ? [{value:'publish',label:'Publier'},{value:'reject',label:'Rejeter'}] : submission.status === 'published' ? [{value:'unpublish',label:'Dépublier'}] : [])
           @each(action in actions)
             @form({route:'dashboard.testimonials.workflow', routeParams:{id:submission.id}, method:'POST'})
+              <input type="hidden" name="return_status" value="{{ selectedStatus }}" />
               <button class="min-h-10 rounded-full border border-[#21192b]/15 px-4 text-sm font-semibold hover:border-gold" name="action" value="{{ action.value }}" type="submit">{{ action.label }}</button>
             @end
           @end
           @if(submission.publication_consent)
             @form({route:'dashboard.testimonials.workflow', routeParams:{id:submission.id}, method:'POST'})
+              <input type="hidden" name="return_status" value="{{ selectedStatus }}" />
               <button class="min-h-10 rounded-full px-4 text-sm font-semibold text-[#76565c] hover:underline" name="action" value="withdraw" type="submit">Retirer le consentement</button>
             @end
           @end

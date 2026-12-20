@@ -181,6 +181,7 @@
               @if(!featuredTestimonial.is_anonymous && featuredTestimonial.display_name)
                 <p class="mb-0 mt-3 text-[.72rem] font-bold uppercase tracking-[.12em] text-[#806543]">{{ featuredTestimonial.display_name }}</p>
               @end
+              <a class="mt-3 inline-block text-sm font-semibold text-[#806543] underline underline-offset-4" href="/temoignages#temoignage-{{ featuredTestimonial.id }}">Lire le témoignage complet</a>
             @else
               <p class="mb-3 text-[.68rem] font-semibold text-[#746b72]">Pas encore de témoignage publié</p>
               <h2 id="testimonials-invitation-title" class="m-0 max-w-[20ch] font-display text-[clamp(2rem,4.5vw,4.2rem)] font-extrabold uppercase leading-[.94] tracking-[-.045em] [text-wrap:balance]">Dieu a accompli quelque chose de grand dans ta vie&nbsp;?</h2>

@@ -1,5 +1,27 @@
 import Alpine from 'alpinejs'
 
+const testimonyList = document.querySelector('#histoires')
+if (testimonyList) {
+  const mobile = window.matchMedia('(max-width: 767px)')
+  const syncTestimonyPageSize = () => {
+    const url = new URL(window.location.href)
+    const size = mobile.matches ? '2' : '4'
+    if ((url.searchParams.get('size') || '4') !== size) {
+      url.searchParams.set('size', size)
+      url.searchParams.delete('page')
+      window.location.replace(url)
+    }
+  }
+  syncTestimonyPageSize()
+  mobile.addEventListener('change', syncTestimonyPageSize)
+}
+
+document.querySelectorAll('[data-success-toast]').forEach((toast) => {
+  const dismiss = () => toast.remove()
+  toast.querySelector('[data-dismiss-toast]')?.addEventListener('click', dismiss)
+  window.setTimeout(dismiss, 12000)
+})
+
 document.querySelectorAll('[data-video-cover]').forEach((image) => {
   image.addEventListener('error', () => { image.hidden = true })
   if (image.complete && !image.naturalWidth) image.hidden = true
@@ -423,7 +445,7 @@ Alpine.data('testimonialsCarousel', function () {
         heading: 'Ce qui te semble petit peut être immense pour quelqu’un d’autre.',
         paragraphs: [
           'Tu n’as pas besoin d’avoir vécu un miracle spectaculaire pour partager ton témoignage. Peut-être que Dieu t’a donné la force de tenir bon, qu’il t’a aidé à traverser une épreuve, qu’il a restauré une relation ou qu’il t’a simplement accordé une paix que tu ne trouvais plus.',
-          'Ne minimise pas ce qu’il a fait pour toi. Ce témoignage qui te semble tout simple pourrait encourager quelqu’un qui en a profondément besoin.',
+          'Ne minimise pas ce qu’il a fait pour toi. Ce témoignage qui te semble tout simple pourrait encourager quelqu’un qui en a profondément besoin. Ce n\'est pas l\'ampleur du miracle qui révèle sa grandeur, mais la grandeur de Celui qui l\'accomplit.',
         ],
       },
     ],

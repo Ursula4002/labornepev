@@ -4,17 +4,45 @@ import { DateTime } from 'luxon'
 import { testimonialSubmissionValidator } from '#validators/testimonial'
 
 export default class TestimonialSubmissionsController {
-  async index({ view }: HttpContext) {
+  async index({ view, request }: HttpContext) {
     const tableExists = await db.connection().schema.hasTable('testimonial_submissions')
+    const page = Math.max(1, Math.min(100000, Math.floor(Number(request.qs().page) || 1)))
+    const pageSize = String(request.qs().size) === '2' ? 2 : 4
+    const base = () => db.from('testimonial_submissions')
+      .where('status', 'published')
+      .where('publication_consent', true)
+    const featuredTestimonial = tableExists
+      ? await base().select('id', 'display_name', 'testimony', 'is_anonymous')
+          .orderBy('created_at', 'asc').orderBy('id', 'asc').first()
+      : null
+    const total = tableExists ? Number((await base().count('* as total').first())?.total || 0) : 0
     const publishedTestimonials = tableExists
-      ? await db
-          .from('testimonial_submissions')
+      ? await base()
           .select('id', 'display_name', 'testimony', 'is_anonymous', 'created_at')
-          .where('status', 'published')
-          .orderBy('created_at', 'desc')
+          .orderBy('created_at', 'asc')
+          .orderBy('id', 'asc')
+          .limit(pageSize)
+          .offset((page - 1) * pageSize)
       : []
 
-    return view.render('pages/testimonials', { publishedTestimonials })
+    const featuredWords = featuredTestimonial?.testimony.trim().split(/\s+/u) || []
+    const featuredIsLong = featuredWords.length > 45
+    const sentences = featuredTestimonial?.testimony.match(/[^.!?…]+[.!?…]+(?:[»”"']|\s|$)*/gu) || []
+    let featuredExcerpt = ''
+    if (featuredIsLong) {
+      for (const sentence of sentences) {
+        if ((featuredExcerpt + sentence).trim().split(/\s+/u).length > 45) break
+        featuredExcerpt += sentence
+      }
+      featuredExcerpt = featuredExcerpt.trim() || featuredWords.slice(0, 45).join(' ') + '…'
+    } else {
+      featuredExcerpt = featuredTestimonial?.testimony || ''
+    }
+    return view.render('pages/testimonials', {
+      publishedTestimonials, featuredTestimonial, featuredExcerpt, featuredIsLong, page, pageSize,
+      totalPages: Math.max(1, Math.ceil(total / pageSize)),
+      pageNumbers: Array.from({ length: Math.max(1, Math.ceil(total / pageSize)) }, (_, index) => index + 1),
+    })
   }
 
   async store({ request, response, session }: HttpContext) {

@@ -20,7 +20,10 @@ export default class TestimonialModerationController {
       .update({ status: transition.status, updated_at: new Date(),
         ...(action === 'withdraw' ? { publication_consent: false } : {}) })
     session.flash(changed ? 'success' : 'error', changed ? 'Témoignage mis à jour.' : 'Action indisponible pour ce statut.')
-    return response.redirect().toRoute('dashboard.testimonials.index')
+    const requestedStatus = String(request.input('return_status') || 'pending')
+    const allowedStatuses = ['pending', 'held', 'approved', 'published', 'rejected', 'withdrawn', 'all']
+    const status = allowedStatuses.includes(requestedStatus) ? requestedStatus : 'pending'
+    return response.redirect().toRoute('dashboard.testimonials.index', {}, { qs: { status } })
   }
   async publish({ params, response, session }: HttpContext) {
     const id = Number(params.id)

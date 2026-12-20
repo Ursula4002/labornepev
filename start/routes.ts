@@ -33,9 +33,10 @@ router
       testimonialsTableExists
         ? db
             .from('testimonial_submissions')
-            .select('display_name', 'testimony', 'is_anonymous')
+            .select('id', 'display_name', 'testimony', 'is_anonymous')
             .where('status', 'published')
-            .orderBy('created_at', 'desc')
+            .orderBy('created_at', 'asc')
+            .orderBy('id', 'asc')
             .first()
         : null,
       contentTableExists
