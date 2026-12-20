@@ -21,7 +21,7 @@ export type DailyVerse = {
 }
 
 let versionRequest: Promise<BibleVersion | null> | null = null
-let dailyVerseRequest: { date: string; request: Promise<DailyVerse | null> } | null = null
+let dailyVerseRequest: { date: string; request: Promise<DailyVerse | null>; retryAfter: number } | null = null
 
 async function youVersionRequest<T>(path: string): Promise<T> {
   const appKey = env.get('YVP_APP_KEY')
@@ -59,7 +59,10 @@ async function getSemeurVersion(): Promise<BibleVersion | null> {
       } while (pageToken)
 
       return null
-    })().catch(() => null)
+    })().catch(() => null).then((version) => {
+      if (!version) versionRequest = null
+      return version
+    })
   }
 
   return versionRequest
@@ -101,8 +104,13 @@ async function loadDailyVerse(): Promise<DailyVerse | null> {
 export function getDailyVerse(): Promise<DailyVerse | null> {
   const today = DateTime.now().setZone('Africa/Lagos').toISODate()!
 
-  if (!dailyVerseRequest || dailyVerseRequest.date !== today) {
-    dailyVerseRequest = { date: today, request: loadDailyVerse() }
+  if (!dailyVerseRequest || dailyVerseRequest.date !== today || Date.now() >= dailyVerseRequest.retryAfter) {
+    const entry = { date: today, request: loadDailyVerse(), retryAfter: Number.POSITIVE_INFINITY }
+    entry.request = entry.request.then((verse) => {
+      if (!verse) entry.retryAfter = Date.now() + 60_000
+      return verse
+    })
+    dailyVerseRequest = entry
   }
 
   return dailyVerseRequest.request
