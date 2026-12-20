@@ -28,7 +28,7 @@ router
       .connection()
       .schema.hasTable('testimonial_submissions')
     const contentTableExists = await db.connection().schema.hasTable('content_entries')
-    const [dailyVerse, testimony, latestTeaching, upcomingEvent, upcomingPrograms] = await Promise.all([
+    const [dailyVerse, testimony, latestTeaching, nextScheduledAppointment, upcomingPrograms, upcomingEvent] = await Promise.all([
       getDailyVerse(),
       testimonialsTableExists
         ? db
@@ -56,6 +56,7 @@ router
             .whereNotNull('starts_at')
             .where('starts_at', '>=', new Date())
             .orderBy('starts_at', 'asc')
+            .orderBy('id', 'asc')
             .first()
         : null,
       contentTableExists
@@ -66,9 +67,19 @@ router
             .where('starts_at', '>=', new Date())
             .orderBy('starts_at', 'asc')
         : [],
+      contentTableExists
+        ? db.from('content_entries')
+            .where('kind', 'event')
+            .where('is_published', true)
+            .whereNotNull('starts_at')
+            .where('starts_at', '>=', new Date())
+            .orderBy('starts_at', 'asc')
+            .orderBy('id', 'asc')
+            .first()
+        : null,
     ])
     const weekly = nextWeeklyMeeting()
-    const scheduled = upcomingEvent
+    const scheduled = nextScheduledAppointment
     const nextAppointment = scheduled && new Date(scheduled.starts_at).getTime() <= weekly.startsAtMillis
       ? {
           title: scheduled.title,
