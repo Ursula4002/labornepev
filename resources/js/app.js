@@ -1,5 +1,24 @@
 import Alpine from 'alpinejs'
 
+document.querySelectorAll('[data-cover-input]').forEach((field) => {
+  const input = field.querySelector('input[type="file"]')
+  const preview = field.querySelector('[data-cover-preview]')
+  const placeholder = field.querySelector('[data-cover-placeholder]')
+  const name = field.querySelector('[data-cover-name]')
+  let objectUrl = ''
+  input?.addEventListener('change', () => {
+    const file = input.files?.[0]
+    if (objectUrl) URL.revokeObjectURL(objectUrl)
+    if (!file || !preview || !placeholder || !name) return
+    objectUrl = URL.createObjectURL(file)
+    preview.src = objectUrl
+    preview.classList.remove('hidden')
+    placeholder.classList.add('hidden')
+    placeholder.classList.remove('grid')
+    name.textContent = file.name
+  })
+})
+
 const testimonyList = document.querySelector('#histoires')
 if (testimonyList) {
   const mobile = window.matchMedia('(max-width: 767px)')

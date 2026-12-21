@@ -2,6 +2,9 @@ import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
 import vine from '@vinejs/vine'
 import { DateTime } from 'luxon'
+import app from '@adonisjs/core/services/app'
+import { mkdir } from 'node:fs/promises'
+import { randomUUID } from 'node:crypto'
 
 const kinds = {
   teachings: { kind: 'teaching', label: 'Enseignements', singular: 'enseignement' },
@@ -39,12 +42,24 @@ function nullable(value: string | undefined) {
 function validateOptionalUrl(value: string | undefined) {
   const url = nullable(value)
   if (!url) return { value: null, valid: true }
+  if (/^\/images\/content\/[\w-]+\.(jpg|jpeg|png|webp)$/i.test(url)) return { value: url, valid: true }
   try {
     const parsed = new URL(url)
     return { value: url, valid: parsed.protocol === 'http:' || parsed.protocol === 'https:' }
   } catch {
     return { value: url, valid: false }
   }
+}
+
+async function saveCover(request: HttpContext['request']): Promise<string | null> {
+  const file = request.file('cover', { size: '5mb', extnames: ['jpg', 'jpeg', 'png', 'webp'] })
+  if (!file) return null
+  if (!file.isValid) throw new Error('Choisis une image JPG, PNG ou WebP de 5 Mo maximum.')
+  const directory = app.publicPath('images', 'content')
+  await mkdir(directory, { recursive: true })
+  const name = `${randomUUID()}.${file.extname}`
+  await file.move(directory, { name })
+  return `/images/content/${name}`
 }
 
 function formatDateTimeLocal(value: unknown): string {
@@ -127,6 +142,14 @@ export default class AdminContentController {
       return response.redirect().back()
     }
 
+    let cover: string | null
+    try {
+      cover = await saveCover(request)
+    } catch {
+      session.flash('error', 'Impossible d’importer l’image. Choisis un fichier JPG, PNG ou WebP de 5 Mo maximum.')
+      return response.redirect().back()
+    }
+
     await db.table('content_entries').insert({
       kind: page.kind,
       title: data.title,
@@ -135,7 +158,7 @@ export default class AdminContentController {
       theme: nullable(data.theme),
       location: nullable(data.location),
       video_url: video.value,
-      image_url: image.value,
+      image_url: cover || image.value,
       starts_at: nullable(data.starts_at),
       weekday: nullable(data.weekday),
       start_time: nullable(data.start_time),
@@ -164,6 +187,14 @@ export default class AdminContentController {
       return response.redirect().back()
     }
 
+    let cover: string | null
+    try {
+      cover = await saveCover(request)
+    } catch {
+      session.flash('error', 'Impossible d’importer l’image. Choisis un fichier JPG, PNG ou WebP de 5 Mo maximum.')
+      return response.redirect().back()
+    }
+
     const changed = await db
       .from('content_entries')
       .where('id', id)
@@ -175,7 +206,7 @@ export default class AdminContentController {
         theme: nullable(data.theme),
         location: nullable(data.location),
         video_url: video.value,
-        image_url: image.value,
+        image_url: cover || image.value,
         starts_at: nullable(data.starts_at),
         weekday: nullable(data.weekday),
         start_time: nullable(data.start_time),
