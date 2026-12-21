@@ -51,18 +51,28 @@ if (teachingVideoDialog) {
   const player = teachingVideoDialog.querySelector('[data-video-player]')
   document.querySelectorAll('[data-embed-video]').forEach((button) => {
     button.addEventListener('click', () => {
+      const source = teachingVideoDialog.querySelector('[data-video-source]')
+      const videoSource = button.dataset.videoSource || ''
+      let isFacebook = false
+      try {
+        isFacebook = /(^|\.)facebook\.com$/i.test(new URL(videoSource).hostname)
+      } catch {}
+      source.href = videoSource
+      source.textContent = isFacebook
+        ? 'Voir sur Facebook ↗'
+        : 'Ouvrir la vidéo d’origine ↗'
+      teachingVideoDialog.querySelector('[data-video-help]').textContent = isFacebook
+        ? 'Cette vidéo est hébergée sur Facebook.'
+        : 'Si la vidéo ne se lance pas, ouvre-la sur sa plateforme d’origine.'
       const frame = document.createElement('iframe')
-      frame.src = button.dataset.embedVideo
+      const embedUrl = new URL(button.dataset.embedVideo, window.location.href)
+      if (isFacebook) embedUrl.searchParams.set('locale', 'fr_FR')
+      frame.src = embedUrl.href
       frame.title = 'Lecteur de la prédication'
       frame.className = 'size-full border-0'
       frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
       frame.allowFullscreen = true
       player.replaceChildren(frame)
-      const source = teachingVideoDialog.querySelector('[data-video-source]')
-      source.href = button.dataset.videoSource
-      source.textContent = button.dataset.videoSource.includes('facebook.com')
-        ? 'Voir sur Facebook ↗'
-        : 'Ouvrir la vidéo d’origine ↗'
       teachingVideoDialog.showModal()
     })
   })

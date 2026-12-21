@@ -28,23 +28,26 @@
         </div>
       </aside>
       <div class="min-w-0">
-        <header class="border-b border-[#21192b]/10 bg-paper lg:hidden">
+        <header class="relative z-20 border-b border-[#21192b]/10 bg-night text-warm-white lg:hidden">
           <div class="flex min-h-16 items-center justify-between gap-3 px-4 sm:px-6">
             <a class="inline-flex items-center gap-2.5" href="/dashboard">
               <img class="size-10 rounded-full object-contain" src="/images/logo_white.png" alt="" />
-              <span class="text-sm font-bold">Administration</span>
+              <span class="flex flex-col leading-tight"><span class="text-[.65rem] font-bold tracking-[.14em] text-white/60">LABORNEPEV</span><span class="text-sm font-bold">Administration</span></span>
             </a>
-            <a class="text-sm font-semibold underline decoration-gold underline-offset-4" href="/" target="_blank" rel="noopener noreferrer">Voir le site ↗</a>
-          </div>
-          <details class="border-t border-[#21192b]/10 bg-night px-4 py-2 text-warm-white sm:px-6">
-            <summary class="cursor-pointer py-2 text-sm font-semibold">Menu d’administration</summary>
-            <div class="grid gap-4 py-3">
+            <details class="group">
+              <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-xl border border-white/20 text-white [&::-webkit-details-marker]:hidden" aria-label="Menu d’administration">
+                <svg class="size-5 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <svg class="hidden size-5 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></svg>
+              </summary>
+            <div class="absolute inset-x-0 top-full grid gap-4 border-t border-white/10 bg-night px-4 py-4 shadow-xl sm:px-6">
               @include('partials/admin_navigation')
+              <a class="min-h-10 px-3.5 py-2 text-sm font-semibold text-gold" href="/" target="_blank" rel="noopener noreferrer">Voir le site ↗</a>
               @form({ route: 'session.destroy', method: 'POST' })
                 <button class="min-h-10 px-3.5 text-sm font-semibold text-white/75" type="submit">Déconnexion</button>
               @end
             </div>
-          </details>
+            </details>
+          </div>
         </header>
         <main class="mx-auto w-full max-w-[1500px] px-4 py-7 sm:px-8 sm:py-10 xl:px-12">
           {{{ await $slots.main() }}}
