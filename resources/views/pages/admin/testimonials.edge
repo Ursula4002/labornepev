@@ -5,17 +5,24 @@
     <p class="mt-4 text-sm text-[#6e666c]">Lis les témoignages reçus et choisis leur prochaine étape.</p>
   </header>
   <details class="mb-6 rounded-2xl border border-[#21192b]/10 bg-white p-5">
-    <summary class="cursor-pointer text-sm font-bold">Ajouter un témoignage vidéo</summary>
-    <p class="text-sm text-[#6e666c]">Importe la vidéo reçue par l’équipe. Elle suivra le même parcours de validation.</p>
-    <form action="/dashboard/temoignages/video" method="POST" enctype="multipart/form-data" class="grid gap-4 sm:grid-cols-2">
+    <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full bg-gold px-5 text-sm font-bold text-[#21192b] transition hover:bg-amber-300 [&::-webkit-details-marker]:hidden"><span aria-hidden="true">＋</span> Ajouter un témoignage vidéo</summary>
+    <p class="mb-5 mt-4 text-sm text-[#6e666c]">Importe la vidéo reçue par l’équipe pour la soumettre à validation.</p>
+    <form action="/dashboard/temoignages/video" method="POST" enctype="multipart/form-data" class="grid items-start gap-5 sm:grid-cols-2">
       {{ csrfField() }}
       <label class="grid gap-1 text-sm font-semibold">Nom à afficher
         <input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3" name="display_name" maxlength="120" required />
       </label>
-      <label class="grid gap-1 text-sm font-semibold">Choisir une vidéo
-        <input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2" name="video" type="file" accept="video/mp4,video/quicktime,video/webm" required />
-        <span class="text-xs font-normal text-[#6e666c]">MP4, MOV ou WebM · 20 Mo maximum</span>
-      </label>
+      <div class="grid min-w-0 gap-1" data-testimony-file>
+        <label class="text-sm font-semibold" for="testimony-video">Choisir une vidéo <span class="text-xs font-normal text-[#6e666c]">(MP4, MOV ou WebM · 20 Mo maximum)</span></label>
+        <input class="peer sr-only" id="testimony-video" name="video" type="file" accept="video/mp4,video/quicktime,video/webm" required />
+        <label for="testimony-video" class="flex min-h-11 min-w-0 cursor-pointer items-center gap-3 rounded-lg border border-dashed border-[#9b7234]/45 bg-[#fffaf1] px-3 text-sm transition hover:border-[#9b7234] peer-focus-visible:ring-2 peer-focus-visible:ring-gold">
+          <span class="grid size-7 shrink-0 place-items-center rounded-md bg-[#f1e6d4] text-[#87602a]" aria-hidden="true">
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>
+          </span>
+          <span class="min-w-0 flex-1 truncate text-[#6e666c]" data-file-name>Aucune vidéo sélectionnée</span>
+          <span class="shrink-0 text-xs font-semibold text-[#87602a]">Choisir</span>
+        </label>
+      </div>
       <label class="grid gap-1 text-sm font-semibold sm:col-span-2">Description courte
         <textarea class="rounded-lg border border-[#21192b]/15 p-3" name="testimony" maxlength="5000"></textarea>
       </label>
@@ -39,7 +46,7 @@
               · {{ submission.phone }}
             @end
           </p></div>
-          <span class="rounded-full bg-[#fff5e2] px-3 py-1 text-xs font-bold text-[#87602a]">{{ submission.status }}</span>
+          <span class="inline-flex min-h-8 items-center justify-center whitespace-nowrap rounded-full bg-[#fff5e2] px-3 py-1 text-xs font-bold leading-none text-[#87602a]">{{ submission.status === 'pending' ? 'À examiner' : submission.status === 'held' ? 'À conserver' : submission.status === 'approved' ? 'Approuvé' : submission.status === 'published' ? 'Publié' : submission.status === 'rejected' ? 'Rejeté' : 'Consentement retiré' }}</span>
         </header>
         <p class="whitespace-pre-line break-words text-sm leading-relaxed">{{ submission.testimony }}</p>
         @if(submission.video_url)

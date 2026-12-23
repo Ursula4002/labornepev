@@ -1,5 +1,13 @@
 import Alpine from 'alpinejs'
 
+document.querySelectorAll('[data-testimony-file]').forEach((field) => {
+  const input = field.querySelector('input[type="file"]')
+  const name = field.querySelector('[data-file-name]')
+  input?.addEventListener('change', () => {
+    if (name) name.textContent = input.files?.[0]?.name || 'Aucune vidéo sélectionnée'
+  })
+})
+
 document.querySelectorAll('[data-cover-input]').forEach((field) => {
   const input = field.querySelector('input[type="file"]')
   const preview = field.querySelector('[data-cover-preview]')
