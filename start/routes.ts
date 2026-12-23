@@ -9,12 +9,7 @@
 
 import { middleware } from '#start/kernel'
 import router from '@adonisjs/core/services/router'
-import {
-  videoCover,
-  videoEmbed,
-  publicAppointment,
-  nextWeeklyMeeting,
-} from '#services/public_content'
+import { videoCover, videoEmbed, publicAppointment, nextWeeklyMeeting } from '#services/public_content'
 import { DateTime } from 'luxon'
 import { getDailyVerse } from '#services/youversion_service'
 const SessionController = () => import('#controllers/session_controller')
@@ -29,16 +24,11 @@ import db from '@adonisjs/lucid/services/db'
 
 router
   .get('/', async ({ view }) => {
-    const testimonialsTableExists = await db.connection().schema.hasTable('testimonial_submissions')
+    const testimonialsTableExists = await db
+      .connection()
+      .schema.hasTable('testimonial_submissions')
     const contentTableExists = await db.connection().schema.hasTable('content_entries')
-    const [
-      dailyVerse,
-      testimony,
-      latestTeaching,
-      nextScheduledAppointment,
-      upcomingPrograms,
-      upcomingEvent,
-    ] = await Promise.all([
+    const [dailyVerse, testimony, latestTeaching, nextScheduledAppointment, upcomingPrograms, upcomingEvent] = await Promise.all([
       getDailyVerse(),
       testimonialsTableExists
         ? db
@@ -70,8 +60,7 @@ router
             .first()
         : null,
       contentTableExists
-        ? db
-            .from('content_entries')
+        ? db.from('content_entries')
             .where('kind', 'program')
             .where('is_published', true)
             .whereNotNull('starts_at')
@@ -79,8 +68,7 @@ router
             .orderBy('starts_at', 'asc')
         : [],
       contentTableExists
-        ? db
-            .from('content_entries')
+        ? db.from('content_entries')
             .where('kind', 'event')
             .where('is_published', true)
             .whereNotNull('starts_at')
@@ -92,24 +80,14 @@ router
     ])
     const weekly = nextWeeklyMeeting()
     const scheduled = nextScheduledAppointment
-    const nextAppointment =
-      scheduled && new Date(scheduled.starts_at).getTime() <= weekly.startsAtMillis
-        ? {
-            title: scheduled.title,
-            dateLabel: DateTime.fromJSDate(new Date(scheduled.starts_at))
-              .setZone('Africa/Kinshasa')
-              .setLocale('fr')
-              .toFormat('cccc d LLLL'),
-            timeLabel: DateTime.fromJSDate(new Date(scheduled.starts_at))
-              .setZone('Africa/Kinshasa')
-              .toFormat('HH:mm')
-              .replace(':', 'h'),
-            href:
-              scheduled.kind === 'event'
-                ? '/programme#evenements'
-                : '/programme#programmes-a-venir',
-          }
-        : { ...weekly, href: '/programme#rencontres' }
+    const nextAppointment = scheduled && new Date(scheduled.starts_at).getTime() <= weekly.startsAtMillis
+      ? {
+          title: scheduled.title,
+          dateLabel: DateTime.fromJSDate(new Date(scheduled.starts_at)).setZone('Africa/Kinshasa').setLocale('fr').toFormat('cccc d LLLL'),
+          timeLabel: DateTime.fromJSDate(new Date(scheduled.starts_at)).setZone('Africa/Kinshasa').toFormat('HH:mm').replace(':', 'h'),
+          href: scheduled.kind === 'event' ? '/programme#evenements' : '/programme#programmes-a-venir',
+        }
+      : { ...weekly, href: '/programme#rencontres' }
     const featuredTestimonial = testimony
       ? {
           ...testimony,
@@ -133,14 +111,8 @@ router
               ? new Date(latestTeaching.starts_at).toISOString().slice(0, 10)
               : '',
             publishedDateLabel: latestTeaching.starts_at
-              ? new Date(
-                  new Date(latestTeaching.starts_at).toISOString().slice(0, 10)
-                ).toLocaleDateString('fr-FR', {
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric',
-                  timeZone: 'UTC',
-                })
+              ? new Date(new Date(latestTeaching.starts_at).toISOString().slice(0, 10))
+                  .toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
               : '',
           }
         : null,
@@ -164,21 +136,16 @@ router
     const latestTeaching = teachings[0] || null
     return view.render('pages/teachings', {
       contentConfigured: tableExists,
-      teachings: await Promise.all(
-        teachings.slice(1).map(async (teaching) => ({
-          ...teaching,
-          coverUrl: await videoCover(teaching.image_url, teaching.video_url),
-          embedUrl: videoEmbed(teaching.video_url),
-          publishedDateLabel: teaching.starts_at
-            ? new Date(teaching.starts_at).toLocaleDateString('fr-FR', {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric',
-                timeZone: 'UTC',
-              })
-            : '',
-        }))
-      ),
+      teachings: await Promise.all(teachings.slice(1).map(async (teaching) => ({
+        ...teaching,
+        coverUrl: await videoCover(teaching.image_url, teaching.video_url),
+        embedUrl: videoEmbed(teaching.video_url),
+        publishedDateLabel: teaching.starts_at
+          ? new Date(teaching.starts_at).toLocaleDateString('fr-FR', {
+              day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+            })
+          : '',
+      }))),
       latestTeaching: latestTeaching
         ? {
             ...latestTeaching,
@@ -188,14 +155,8 @@ router
               ? new Date(latestTeaching.starts_at).toISOString().slice(0, 10)
               : '',
             publishedDateLabel: latestTeaching.starts_at
-              ? new Date(
-                  new Date(latestTeaching.starts_at).toISOString().slice(0, 10)
-                ).toLocaleDateString('fr-FR', {
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric',
-                  timeZone: 'UTC',
-                })
+              ? new Date(new Date(latestTeaching.starts_at).toISOString().slice(0, 10))
+                  .toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
               : '',
           }
         : null,
@@ -206,8 +167,7 @@ router
   .get('/programme', async ({ view }) => {
     const tableExists = await db.connection().schema.hasTable('content_entries')
     const entries = tableExists
-      ? await db
-          .from('content_entries')
+      ? await db.from('content_entries')
           .whereIn('kind', ['event', 'program'])
           .where('is_published', true)
           .whereNotNull('starts_at')
@@ -238,11 +198,8 @@ router
 router
   .group(() => {
     router.get('/dashboard', [AdminDashboardController, 'index']).as('dashboard')
-    router
-      .get('/dashboard/temoignages', [AdminDashboardController, 'testimonials'])
-      .as('dashboard.testimonials.index')
-    router
-      .post('/dashboard/temoignages/video', [TestimonialModerationController, 'storeVideo'])
+    router.get('/dashboard/temoignages', [AdminDashboardController, 'testimonials']).as('dashboard.testimonials.index')
+    router.post('/dashboard/temoignages/video', [TestimonialModerationController, 'storeVideo'])
       .as('dashboard.testimonials.video')
     router
       .get('/dashboard/content/:kind', [AdminContentController, 'index'])
@@ -256,11 +213,9 @@ router
     router
       .delete('/dashboard/content/:kind/:id', [AdminContentController, 'destroy'])
       .as('dashboard.content.destroy')
-    router
-      .post('/dashboard/content/:kind/:id/workflow', [AdminContentController, 'workflow'])
+    router.post('/dashboard/content/:kind/:id/workflow', [AdminContentController, 'workflow'])
       .as('dashboard.content.workflow')
-    router
-      .post('/dashboard/testimonials/:id/workflow', [TestimonialModerationController, 'workflow'])
+    router.post('/dashboard/testimonials/:id/workflow', [TestimonialModerationController, 'workflow'])
       .as('dashboard.testimonials.workflow')
     router
       .post('/dashboard/testimonials/:id/publish', [TestimonialModerationController, 'publish'])
