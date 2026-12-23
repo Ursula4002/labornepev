@@ -21,6 +21,7 @@ export type ScannedRoutes = {
     'dashboard.content.index': { paramsTuple: [ParamValue]; params: {'kind': ParamValue} }
     'dashboard.content.store': { paramsTuple: [ParamValue]; params: {'kind': ParamValue} }
     'dashboard.content.update': { paramsTuple: [ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue} }
+    'dashboard.content.edit': { paramsTuple: [ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue} }
     'dashboard.content.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue} }
     'dashboard.content.workflow': { paramsTuple: [ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue} }
     'dashboard.testimonials.workflow': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -61,6 +62,7 @@ export type ScannedRoutes = {
     'session.store': { paramsTuple?: []; params?: {} }
     'dashboard.testimonials.video': { paramsTuple?: []; params?: {} }
     'dashboard.content.store': { paramsTuple: [ParamValue]; params: {'kind': ParamValue} }
+    'dashboard.content.edit': { paramsTuple: [ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue} }
     'dashboard.content.workflow': { paramsTuple: [ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue} }
     'dashboard.testimonials.workflow': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'dashboard.testimonials.publish': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

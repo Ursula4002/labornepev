@@ -605,4 +605,23 @@ if (testimonyDialog instanceof HTMLDialogElement) {
   })
 }
 
+const flyerDialog = document.querySelector('[data-flyer-dialog]')
+if (flyerDialog instanceof HTMLDialogElement) {
+  const image = flyerDialog.querySelector('[data-flyer-image]')
+  const caption = flyerDialog.querySelector('[data-flyer-caption]')
+  document.querySelectorAll('[data-open-flyer]').forEach((button) => {
+    button.addEventListener('click', () => {
+      image.src = button.dataset.openFlyer
+      image.alt = `Affiche de ${button.dataset.flyerTitle}`
+      caption.textContent = button.dataset.flyerTitle
+      flyerDialog.showModal()
+    })
+  })
+  flyerDialog.querySelector('[data-close-flyer]')?.addEventListener('click', () => flyerDialog.close())
+  flyerDialog.addEventListener('click', (event) => {
+    if (event.target === flyerDialog) flyerDialog.close()
+  })
+  flyerDialog.addEventListener('close', () => image.removeAttribute('src'))
+}
+
 Alpine.start()

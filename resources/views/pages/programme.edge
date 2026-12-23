@@ -28,11 +28,16 @@
         <p class="mb-4 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-white/65"><span class="h-px w-7 bg-gold"></span>À L’AGENDA</p>
         <h2 class="mb-7 font-display text-[clamp(2rem,5vw,4rem)] font-extrabold uppercase leading-tight">Programmes à venir</h2>
         @if(programs.length)
-          <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             @each(program in programs)
               <article class="overflow-hidden rounded-2xl border border-white/15 bg-white/5">
                 @if(program.image_url)
-                  <img class="h-40 w-full object-cover" src="{{ program.image_url }}" alt="" loading="lazy" />
+                  <button type="button" class="group relative block w-full cursor-zoom-in bg-[#17131e] text-left" data-open-flyer="{{ program.image_url }}" data-flyer-title="{{ program.title }}" aria-label="Ouvrir l’affiche de {{ program.title }}">
+                    <span class="block overflow-hidden">
+                      <img class="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105 group-active:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none sm:h-56 xl:h-64" src="{{ program.image_url }}" alt="Affiche de {{ program.title }}" loading="lazy" />
+                    </span>
+                    <span class="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/70 px-3 py-1.5 text-xs font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:hidden motion-reduce:transition-none">Agrandir ↗</span>
+                  </button>
                 @end
                 <div class="p-5">
                   <p class="mb-2 text-xs font-bold text-gold">{{ program.eventDate }} · {{ program.eventTime }}</p>
@@ -89,6 +94,16 @@
         @end
       </div>
     </section>
+
+    <dialog class="m-auto max-h-[94dvh] w-[min(94vw,70rem)] overflow-auto rounded-2xl bg-[#17131e] p-3 text-white shadow-2xl backdrop:bg-black/80" data-flyer-dialog aria-label="Affiche agrandie">
+      <div class="mb-2 flex items-center justify-between gap-3">
+        <p class="m-0 truncate text-sm font-semibold" data-flyer-caption></p>
+        <button type="button" class="grid size-10 shrink-0 place-items-center rounded-full border border-white/30" data-close-flyer aria-label="Fermer l’affiche">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <img class="mx-auto max-h-[80dvh] max-w-full object-contain" data-flyer-image alt="" />
+    </dialog>
   </main>
 
   @include('partials/site_footer')

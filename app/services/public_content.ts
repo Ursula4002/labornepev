@@ -62,7 +62,7 @@ export function teachingCover(image: string | null, video: string | null): strin
 }
 
 export function publicAppointment(entry: Record<string, any>) {
-  const date = entry.starts_at ? DateTime.fromJSDate(new Date(entry.starts_at)).toUTC() : null
+  const date = entry.starts_at ? DateTime.fromJSDate(new Date(entry.starts_at)).setZone('Africa/Kinshasa') : null
   return {
     ...entry,
     eventDate: date?.isValid ? date.toFormat('yyyy-MM-dd') : '',
@@ -70,6 +70,20 @@ export function publicAppointment(entry: Record<string, any>) {
     eventMonth: date?.isValid ? date.setLocale('fr').toFormat('LLL').replace('.', '').toUpperCase() : '',
     eventTime: date?.isValid ? date.toFormat('HH:mm') : '',
   }
+}
+
+export function appointmentEnd(entry: Record<string, any>) {
+  let end = DateTime.fromJSDate(new Date(entry.starts_at)).setZone('Africa/Kinshasa')
+  const time = String(entry.end_time || '').match(/^(\d{2}):(\d{2})/)
+  if (time && Number(time[1]) < 24 && Number(time[2]) < 60) {
+    end = end.set({ hour: Number(time[1]), minute: Number(time[2]), second: 0, millisecond: 0 })
+    if (end.toMillis() < new Date(entry.starts_at).getTime()) end = end.plus({ days: 1 })
+  }
+  return end
+}
+
+export function isCurrentAppointment(entry: Record<string, any>, now = DateTime.now()) {
+  return !!entry.starts_at && appointmentEnd(entry).toMillis() >= now.toMillis()
 }
 
 // Weekly meetings are fixed. Only their next occurrence is calculated here.

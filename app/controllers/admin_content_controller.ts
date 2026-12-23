@@ -37,6 +37,17 @@ function nullable(value: string | undefined) {
   return trimmed ? trimmed : null
 }
 
+function programStart(date: string | undefined, time: string | undefined) {
+  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null
+  if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return null
+  const parsed = DateTime.fromISO(`${date}T${time || '00:00'}`, { zone: 'Africa/Kinshasa' })
+  return parsed.isValid ? parsed.toJSDate() : null
+}
+
+function validProgramTimes(start?: string, end?: string) {
+  return [start, end].every((time) => !time || /^([01]\d|2[0-3]):[0-5]\d$/.test(time))
+}
+
 function validateOptionalUrl(value: string | undefined) {
   const url = nullable(value)
   if (!url) return { value: null, valid: true }
@@ -96,7 +107,9 @@ export default class AdminContentController {
         startsAtLabel: entry.starts_at
           ? DateTime.fromJSDate(new Date(entry.starts_at)).setLocale('fr').toFormat('dd LLL yyyy · HH:mm')
           : '',
-        startsAtInput: formatDateTimeLocal(entry.starts_at),
+        startsAtInput: page.kind === 'program' && entry.starts_at
+          ? DateTime.fromJSDate(new Date(entry.starts_at)).setZone('Africa/Kinshasa').toFormat('yyyy-MM-dd')
+          : formatDateTimeLocal(entry.starts_at),
         start_time: entry.start_time ? String(entry.start_time).slice(0, 5) : '',
         end_time: entry.end_time ? String(entry.end_time).slice(0, 5) : '',
       })),
@@ -131,6 +144,11 @@ export default class AdminContentController {
     }
 
     const data = await request.validateUsing(entryValidator)
+    const startsAt = page.kind === 'program' ? programStart(data.starts_at, data.start_time) : nullable(data.starts_at)
+    if (page.kind === 'program' && (!startsAt || !validProgramTimes(data.start_time, data.end_time))) {
+      session.flash('error', 'Indique une date valide et des heures au format 00:00 à 23:59.')
+      return response.redirect().back()
+    }
     const video = validateOptionalUrl(data.video_url)
     const image = validateOptionalUrl(data.image_url)
     if (!video.valid || !image.valid) {
@@ -155,7 +173,7 @@ export default class AdminContentController {
       location: nullable(data.location),
       video_url: video.value,
       image_url: cover || image.value,
-      starts_at: nullable(data.starts_at),
+      starts_at: startsAt,
       weekday: nullable(data.weekday),
       start_time: nullable(data.start_time),
       end_time: nullable(data.end_time),
@@ -176,6 +194,11 @@ export default class AdminContentController {
     if (!(await db.connection().schema.hasTable('content_entries'))) return response.notFound()
 
     const data = await request.validateUsing(entryValidator)
+    const startsAt = page.kind === 'program' ? programStart(data.starts_at, data.start_time) : nullable(data.starts_at)
+    if (page.kind === 'program' && (!startsAt || !validProgramTimes(data.start_time, data.end_time))) {
+      session.flash('error', 'Indique une date valide et des heures au format 00:00 à 23:59.')
+      return response.redirect().back()
+    }
     const video = validateOptionalUrl(data.video_url)
     const image = validateOptionalUrl(data.image_url)
     if (!video.valid || !image.valid) {
@@ -203,7 +226,7 @@ export default class AdminContentController {
         location: nullable(data.location),
         video_url: video.value,
         image_url: cover || image.value,
-        starts_at: nullable(data.starts_at),
+        starts_at: startsAt,
         weekday: nullable(data.weekday),
         start_time: nullable(data.start_time),
         end_time: nullable(data.end_time),

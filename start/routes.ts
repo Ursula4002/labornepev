@@ -14,6 +14,7 @@ import {
   videoEmbed,
   publicAppointment,
   nextWeeklyMeeting,
+  isCurrentAppointment,
 } from '#services/public_content'
 import { DateTime } from 'luxon'
 import { getDailyVerse } from '#services/youversion_service'
@@ -64,10 +65,10 @@ router
             .whereIn('kind', ['event', 'program'])
             .where('is_published', true)
             .whereNotNull('starts_at')
-            .where('starts_at', '>=', new Date())
+            .where('starts_at', '>=', DateTime.now().minus({ days: 2 }).toJSDate())
             .orderBy('starts_at', 'asc')
             .orderBy('id', 'asc')
-            .first()
+            .then((rows) => rows.find((entry) => isCurrentAppointment(entry)) || null)
         : null,
       contentTableExists
         ? db
@@ -75,8 +76,9 @@ router
             .where('kind', 'program')
             .where('is_published', true)
             .whereNotNull('starts_at')
-            .where('starts_at', '>=', new Date())
+            .where('starts_at', '>=', DateTime.now().minus({ days: 2 }).toJSDate())
             .orderBy('starts_at', 'asc')
+            .then((rows) => rows.filter((entry) => isCurrentAppointment(entry)))
         : [],
       contentTableExists
         ? db
@@ -84,10 +86,10 @@ router
             .where('kind', 'event')
             .where('is_published', true)
             .whereNotNull('starts_at')
-            .where('starts_at', '>=', new Date())
+            .where('starts_at', '>=', DateTime.now().minus({ days: 2 }).toJSDate())
             .orderBy('starts_at', 'asc')
             .orderBy('id', 'asc')
-            .first()
+            .then((rows) => rows.find((entry) => isCurrentAppointment(entry)) || null)
         : null,
     ])
     const weekly = nextWeeklyMeeting()
@@ -144,7 +146,7 @@ router
               : '',
           }
         : null,
-      upcomingEvent: upcomingEvent ? publicAppointment(upcomingEvent) : null,
+      upcomingEvent: scheduled ? publicAppointment(scheduled) : null,
       upcomingPrograms: upcomingPrograms.map(publicAppointment),
     })
   })
@@ -211,9 +213,10 @@ router
           .whereIn('kind', ['event', 'program'])
           .where('is_published', true)
           .whereNotNull('starts_at')
-          .where('starts_at', '>=', new Date())
+          .where('starts_at', '>=', DateTime.now().minus({ days: 2 }).toJSDate())
           .orderBy('starts_at', 'asc')
           .orderBy('id', 'asc')
+          .then((rows) => rows.filter((entry) => isCurrentAppointment(entry)))
       : []
     return view.render('pages/programme', {
       contentConfigured: tableExists,
@@ -253,6 +256,9 @@ router
     router
       .put('/dashboard/content/:kind/:id', [AdminContentController, 'update'])
       .as('dashboard.content.update')
+    router
+      .post('/dashboard/content/:kind/:id/edit', [AdminContentController, 'update'])
+      .as('dashboard.content.edit')
     router
       .delete('/dashboard/content/:kind/:id', [AdminContentController, 'destroy'])
       .as('dashboard.content.destroy')

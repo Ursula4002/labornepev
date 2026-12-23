@@ -39,7 +39,7 @@
         @end
         @if(kind === 'program')
           <label class="grid gap-1.5 text-[.76rem] font-semibold">Date du prochain programme
-            <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal" name="starts_at" type="datetime-local" />
+            <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal" name="starts_at" type="date" required />
           </label>
           <label class="grid gap-1.5 text-[.76rem] font-semibold">Heure de début
             <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="start_time" type="time" />
@@ -118,9 +118,8 @@
             </summary>
             <div class="border-t border-[#21192b]/8 p-5 sm:p-6">
               <div class="grid gap-4 sm:grid-cols-2">
-              <form action="/dashboard/content/{{ page }}/{{ entry.id }}" method="POST" enctype="multipart/form-data" class="contents">
+              <form action="/dashboard/content/{{ page }}/{{ entry.id }}/edit" method="POST" enctype="multipart/form-data" class="contents">
                 {{ csrfField() }}
-                <input type="hidden" name="_method" value="PUT" />
                 <label class="-order-2 grid gap-1.5 text-[.76rem] font-semibold {{ kind === 'program' ? 'sm:col-span-2' : '' }}">Titre
                   <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal" name="title" value="{{ entry.title }}" required minlength="3" maxlength="180" />
                 </label>
@@ -129,7 +128,7 @@
                   <label class="grid gap-1.5 text-[.76rem] font-semibold">Thème<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="theme" value="{{ entry.theme || '' }}" maxlength="180" /></label>
                 @end
                 @if(kind === 'program')
-                  <label class="grid gap-1.5 text-[.76rem] font-semibold">Date du prochain programme<input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal" name="starts_at" type="datetime-local" value="{{ entry.startsAtInput || '' }}" /></label>
+                  <label class="grid gap-1.5 text-[.76rem] font-semibold">Date du prochain programme<input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal" name="starts_at" type="date" value="{{ (entry.startsAtInput || '').slice(0, 10) }}" required /></label>
                   <label class="grid gap-1.5 text-[.76rem] font-semibold">Heure de début<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="start_time" type="time" value="{{ entry.start_time || '' }}" /></label>
                   <label class="grid gap-1.5 text-[.76rem] font-semibold">Heure de fin<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="end_time" type="time" value="{{ entry.end_time || '' }}" /></label>
                 @else
