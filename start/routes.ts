@@ -33,7 +33,7 @@ router
       testimonialsTableExists
         ? db
             .from('testimonial_submissions')
-            .select('id', 'display_name', 'testimony', 'is_anonymous')
+            .select('id', 'display_name', 'testimony', 'is_anonymous', 'video_url')
             .where('status', 'published')
             .orderBy('created_at', 'asc')
             .orderBy('id', 'asc')
@@ -199,6 +199,8 @@ router
   .group(() => {
     router.get('/dashboard', [AdminDashboardController, 'index']).as('dashboard')
     router.get('/dashboard/temoignages', [AdminDashboardController, 'testimonials']).as('dashboard.testimonials.index')
+    router.post('/dashboard/temoignages/video', [TestimonialModerationController, 'storeVideo'])
+      .as('dashboard.testimonials.video')
     router
       .get('/dashboard/content/:kind', [AdminContentController, 'index'])
       .as('dashboard.content.index')

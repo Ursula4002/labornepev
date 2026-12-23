@@ -49,7 +49,7 @@ export class ContentEntrySchema extends BaseModel {
 }
 
 export class TestimonialSubmissionSchema extends BaseModel {
-  static $columns = ['createdAt', 'displayName', 'id', 'isAnonymous', 'phone', 'publicationConsent', 'status', 'testimony', 'updatedAt'] as const
+  static $columns = ['createdAt', 'displayName', 'id', 'isAnonymous', 'phone', 'publicationConsent', 'status', 'testimony', 'updatedAt', 'videoUrl'] as const
   $columns = TestimonialSubmissionSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
@@ -69,6 +69,8 @@ export class TestimonialSubmissionSchema extends BaseModel {
   declare testimony: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
+  @column()
+  declare videoUrl: string | null
 }
 
 export class UserSchema extends BaseModel {

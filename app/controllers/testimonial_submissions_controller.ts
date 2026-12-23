@@ -12,13 +12,13 @@ export default class TestimonialSubmissionsController {
       .where('status', 'published')
       .where('publication_consent', true)
     const featuredTestimonial = tableExists
-      ? await base().select('id', 'display_name', 'testimony', 'is_anonymous')
+      ? await base().select('id', 'display_name', 'testimony', 'is_anonymous', 'video_url')
           .orderBy('created_at', 'asc').orderBy('id', 'asc').first()
       : null
     const total = tableExists ? Number((await base().count('* as total').first())?.total || 0) : 0
     const publishedTestimonials = tableExists
       ? await base()
-          .select('id', 'display_name', 'testimony', 'is_anonymous', 'created_at')
+          .select('id', 'display_name', 'testimony', 'is_anonymous', 'created_at', 'video_url')
           .orderBy('created_at', 'asc')
           .orderBy('id', 'asc')
           .limit(pageSize)

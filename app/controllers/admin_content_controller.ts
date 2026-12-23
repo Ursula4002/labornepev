@@ -2,9 +2,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
 import vine from '@vinejs/vine'
 import { DateTime } from 'luxon'
-import app from '@adonisjs/core/services/app'
-import { mkdir } from 'node:fs/promises'
-import { randomUUID } from 'node:crypto'
+import { uploadMedia } from '#services/cloudinary_media'
 
 const kinds = {
   teachings: { kind: 'teaching', label: 'Enseignements', singular: 'enseignement' },
@@ -55,11 +53,9 @@ async function saveCover(request: HttpContext['request']): Promise<string | null
   const file = request.file('cover', { size: '5mb', extnames: ['jpg', 'jpeg', 'png', 'webp'] })
   if (!file) return null
   if (!file.isValid) throw new Error('Choisis une image JPG, PNG ou WebP de 5 Mo maximum.')
-  const directory = app.publicPath('images', 'content')
-  await mkdir(directory, { recursive: true })
-  const name = `${randomUUID()}.${file.extname}`
-  await file.move(directory, { name })
-  return `/images/content/${name}`
+  if (!file.tmpPath) throw new Error('Fichier indisponible')
+  const result = await uploadMedia(file.tmpPath, 'image')
+  return result.secure_url
 }
 
 function formatDateTimeLocal(value: unknown): string {

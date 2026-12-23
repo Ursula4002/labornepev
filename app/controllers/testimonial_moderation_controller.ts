@@ -1,7 +1,37 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
+import { authenticatedVideoUrl, uploadMedia } from '#services/cloudinary_media'
 
 export default class TestimonialModerationController {
+  async storeVideo({ request, response, session }: HttpContext) {
+    const name = String(request.input('display_name') || '').trim().slice(0, 120)
+    const testimony = String(request.input('testimony') || '').trim().slice(0, 5000)
+    const file = request.file('video', { size: '20mb', extnames: ['mp4', 'mov', 'webm'] })
+    if (!file?.isValid || !file.tmpPath || !name || !request.input('consent')) {
+      session.flash('error', 'Indique un nom, une vidéo valide et confirme le consentement.')
+      return response.redirect().toRoute('dashboard.testimonials.index')
+    }
+    let videoUrl: string
+    try {
+      const result = await uploadMedia(file.tmpPath, 'video')
+      videoUrl = authenticatedVideoUrl(result.public_id, result.format)
+    } catch {
+      session.flash('error', 'Import impossible. Vérifie Cloudinary et la taille du fichier.')
+      return response.redirect().toRoute('dashboard.testimonials.index')
+    }
+    await db.table('testimonial_submissions').insert({
+      display_name: name,
+      testimony: testimony || 'Témoignage vidéo',
+      video_url: videoUrl,
+      is_anonymous: false,
+      publication_consent: true,
+      status: 'pending',
+      created_at: new Date(),
+    })
+    session.flash('success', 'Témoignage vidéo ajouté, en attente de validation.')
+    return response.redirect().toRoute('dashboard.testimonials.index')
+  }
+
   async workflow({ params, request, response, session }: HttpContext) {
     const id = Number(params.id)
     if (!Number.isSafeInteger(id) || id < 1) return response.notFound()

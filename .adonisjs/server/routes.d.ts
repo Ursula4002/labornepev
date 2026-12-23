@@ -17,6 +17,7 @@ export type ScannedRoutes = {
     'google.callback': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
     'dashboard.testimonials.index': { paramsTuple?: []; params?: {} }
+    'dashboard.testimonials.video': { paramsTuple?: []; params?: {} }
     'dashboard.content.index': { paramsTuple: [ParamValue]; params: {'kind': ParamValue} }
     'dashboard.content.store': { paramsTuple: [ParamValue]; params: {'kind': ParamValue} }
     'dashboard.content.update': { paramsTuple: [ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue} }
@@ -58,6 +59,7 @@ export type ScannedRoutes = {
   POST: {
     'testimonials.store': { paramsTuple?: []; params?: {} }
     'session.store': { paramsTuple?: []; params?: {} }
+    'dashboard.testimonials.video': { paramsTuple?: []; params?: {} }
     'dashboard.content.store': { paramsTuple: [ParamValue]; params: {'kind': ParamValue} }
     'dashboard.content.workflow': { paramsTuple: [ParamValue,ParamValue]; params: {'kind': ParamValue,'id': ParamValue} }
     'dashboard.testimonials.workflow': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
