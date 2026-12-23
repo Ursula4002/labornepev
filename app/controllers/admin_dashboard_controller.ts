@@ -21,10 +21,12 @@ export default class AdminDashboardController {
           .orderBy('created_at', 'desc')
       : []
     const selectedStatus = String(request.qs().status || 'pending')
+    const selectedType = request.qs().type === 'video' ? 'video' : 'all'
     const statuses = ['pending', 'held', 'approved', 'published', 'rejected', 'withdrawn']
     const submissions = showTestimonials && tableExists
       ? await db.from('testimonial_submissions').select('*')
           .if(statuses.includes(selectedStatus), (query) => query.where('status', selectedStatus))
+          .if(selectedType === 'video', (query) => query.whereNotNull('video_url'))
           .orderBy('created_at', 'desc')
       : []
 
@@ -77,6 +79,7 @@ export default class AdminDashboardController {
           .setLocale('fr').toFormat('dd LLL yyyy · HH:mm'),
       })),
       selectedStatus,
+      selectedType,
       submissions: submissions.map((entry) => ({
         ...entry,
         displayName: entry.is_anonymous ? 'Anonyme' : entry.display_name || 'Sans nom',

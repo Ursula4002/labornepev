@@ -11,13 +11,20 @@ export default class TestimonialSubmissionsController {
     const base = () => db.from('testimonial_submissions')
       .where('status', 'published')
       .where('publication_consent', true)
+    const written = () => base().whereNull('video_url')
+    const videoRows = tableExists
+      ? await base().whereNotNull('video_url')
+          .select('id', 'display_name', 'testimony', 'is_anonymous', 'video_url')
+          .orderBy('created_at', 'desc').orderBy('id', 'desc')
+      : []
+    const videos = videoRows.map((video, index) => ({ ...video, index }))
     const featuredTestimonial = tableExists
-      ? await base().select('id', 'display_name', 'testimony', 'is_anonymous', 'video_url')
+      ? await written().select('id', 'display_name', 'testimony', 'is_anonymous', 'video_url')
           .orderBy('created_at', 'asc').orderBy('id', 'asc').first()
       : null
-    const total = tableExists ? Number((await base().count('* as total').first())?.total || 0) : 0
+    const total = tableExists ? Number((await written().count('* as total').first())?.total || 0) : 0
     const publishedTestimonials = tableExists
-      ? await base()
+      ? await written()
           .select('id', 'display_name', 'testimony', 'is_anonymous', 'created_at', 'video_url')
           .orderBy('created_at', 'asc')
           .orderBy('id', 'asc')
@@ -39,7 +46,7 @@ export default class TestimonialSubmissionsController {
       featuredExcerpt = featuredTestimonial?.testimony || ''
     }
     return view.render('pages/testimonials', {
-      publishedTestimonials, featuredTestimonial, featuredExcerpt, featuredIsLong, page, pageSize,
+      publishedTestimonials, videos, featuredTestimonial, featuredExcerpt, featuredIsLong, page, pageSize,
       totalPages: Math.max(1, Math.ceil(total / pageSize)),
       pageNumbers: Array.from({ length: Math.max(1, Math.ceil(total / pageSize)) }, (_, index) => index + 1),
     })

@@ -28,7 +28,7 @@ export default class TestimonialModerationController {
       status: 'pending',
       created_at: new Date(),
     })
-    session.flash('success', 'Témoignage vidéo ajouté, en attente de validation.')
+    session.flash('video_uploaded', 'Le fichier vidéo a bien été importé.')
     return response.redirect().toRoute('dashboard.testimonials.index')
   }
 
@@ -53,7 +53,8 @@ export default class TestimonialModerationController {
     const requestedStatus = String(request.input('return_status') || 'pending')
     const allowedStatuses = ['pending', 'held', 'approved', 'published', 'rejected', 'withdrawn', 'all']
     const status = allowedStatuses.includes(requestedStatus) ? requestedStatus : 'pending'
-    return response.redirect().toRoute('dashboard.testimonials.index', {}, { qs: { status } })
+    const type = request.input('return_type') === 'video' ? 'video' : 'all'
+    return response.redirect().toRoute('dashboard.testimonials.index', {}, { qs: { status, type } })
   }
   async publish({ params, response, session }: HttpContext) {
     const id = Number(params.id)

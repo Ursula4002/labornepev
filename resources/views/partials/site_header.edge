@@ -31,7 +31,16 @@
         </div>
       </div>
 
-      <a class="relative whitespace-nowrap py-2 text-[.8rem] transition-colors" :class="isActive('/temoignages') ? 'font-semibold text-gold!' : 'text-white/80 hover:text-white'" :aria-current="isActive('/temoignages') ? 'page' : null" href="/temoignages">Témoignages<span class="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-gold" x-show="isActive('/temoignages')" x-cloak></span></a>
+      <div class="relative" @mouseenter="showDropdown('temoignages')" @mouseleave="closeDropdown('temoignages')" @focusin="showDropdown('temoignages')" @focusout="closeDropdownOnFocus($event, 'temoignages')">
+        <a class="inline-flex items-center gap-1 whitespace-nowrap py-2 text-[.8rem] text-white/80 transition-colors hover:text-white" :class="isActive('/temoignages') ? 'font-semibold text-gold!' : ''" :aria-current="isActive('/temoignages') ? 'page' : null" :aria-expanded="(openDropdown === 'temoignages').toString()" aria-controls="temoignages-submenu" href="/temoignages">Témoignages<svg class="size-3.5 transition-transform duration-200" :class="openDropdown === 'temoignages' ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg></a>
+        <div id="temoignages-submenu" class="absolute left-0 top-full z-30 w-56 pt-2" x-show="openDropdown === 'temoignages'" x-cloak x-transition.opacity>
+          <div class="grid rounded-xl border border-white/15 bg-night/95 p-2 shadow-2xl backdrop-blur-xl">
+            <a class="rounded-lg px-3 py-2.5 text-[.78rem] text-white/80 hover:bg-white/10 hover:text-gold" href="/temoignages" @click="closeDropdown('temoignages')">Tous les témoignages</a>
+            <a class="rounded-lg px-3 py-2.5 text-[.78rem] text-white/80 hover:bg-white/10 hover:text-gold" href="/temoignages#histoires" @click="closeDropdown('temoignages')">Témoignages écrits</a>
+            <a class="rounded-lg px-3 py-2.5 text-[.78rem] text-white/80 hover:bg-white/10 hover:text-gold" href="/temoignages#temoignages-video" @click="closeDropdown('temoignages')">Témoignages vidéo</a>
+          </div>
+        </div>
+      </div>
 
       <div class="relative" @mouseenter="showDropdown('aide')" @mouseleave="closeDropdown('aide')" @focusin="showDropdown('aide')" @focusout="closeDropdownOnFocus($event, 'aide')">
         <button class="inline-flex items-center gap-1 whitespace-nowrap py-2 text-[.8rem] text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" :class="isActive('/#aide') ? 'font-semibold text-gold!' : ''" type="button" :aria-expanded="(openDropdown === 'aide').toString()" aria-controls="aide-submenu" @click="showDropdown('aide')">Besoin d’aide<svg class="size-3.5 transition-transform duration-200" :class="openDropdown === 'aide' ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg></button>
@@ -76,7 +85,17 @@
       </div>
     </div>
 
-    <a class="rounded-md px-3 py-2.5 text-[.92rem] text-white/85 transition-colors hover:bg-white/10 hover:text-white" :class="isActive('/temoignages') ? 'font-semibold text-gold!' : ''" :aria-current="isActive('/temoignages') ? 'page' : null" href="/temoignages" @click="close()">Témoignages</a>
+    <div>
+      <div class="flex items-center rounded-md pr-2 hover:bg-white/10">
+        <a class="flex-1 px-3 py-2.5 text-[.92rem] text-white/85" :class="isActive('/temoignages') ? 'font-semibold text-gold!' : ''" href="/temoignages" @click="close()">Témoignages</a>
+        <button class="grid size-9 place-items-center rounded-md text-white/70" type="button" :aria-label="mobileGroups.temoignages ? 'Fermer le sous-menu Témoignages' : 'Ouvrir le sous-menu Témoignages'" :aria-expanded="mobileGroups.temoignages.toString()" @click="toggleMobileGroup('temoignages')"><svg class="size-4 transition-transform duration-200" :class="mobileGroups.temoignages ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg></button>
+      </div>
+      <div class="ml-3 grid border-l border-white/15 pl-3" x-show="mobileGroups.temoignages" x-cloak x-transition.opacity>
+        <a class="rounded-md px-3 py-2.5 text-[.82rem] text-white/70 hover:bg-white/10 hover:text-white" href="/temoignages" @click="close()">Tous les témoignages</a>
+        <a class="rounded-md px-3 py-2.5 text-[.82rem] text-white/70 hover:bg-white/10 hover:text-white" href="/temoignages#histoires" @click="close()">Témoignages écrits</a>
+        <a class="rounded-md px-3 py-2.5 text-[.82rem] text-white/70 hover:bg-white/10 hover:text-white" href="/temoignages#temoignages-video" @click="close()">Témoignages vidéo</a>
+      </div>
+    </div>
 
     <div>
       <button class="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-[.92rem] text-white/85 transition-colors hover:bg-white/10 hover:text-white" :class="isActive('/#aide') ? 'font-semibold text-gold!' : ''" type="button" :aria-controls="'mobile-aide-submenu'" :aria-expanded="mobileGroups.aide.toString()" @click="toggleMobileGroup('aide')">Besoin d’aide<svg class="size-4 transition-transform duration-200" :class="mobileGroups.aide ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" /></svg></button>

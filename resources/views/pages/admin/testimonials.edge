@@ -1,4 +1,18 @@
 @layouts.app({ title: 'Témoignages' })
+  @if(flashMessages?.has('video_uploaded'))
+    <div class="fixed right-4 top-4 z-50 flex max-w-[calc(100vw-2rem)] items-start gap-3 rounded-2xl border border-emerald-300 bg-white p-4 text-emerald-950 shadow-xl sm:right-6 sm:max-w-sm" role="status" data-success-toast>
+      <span class="grid size-8 shrink-0 place-items-center rounded-full bg-emerald-100 text-emerald-700" aria-hidden="true">
+        <svg class="block size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>
+      </span>
+      <div>
+        <p class="text-sm font-bold">Vidéo importée</p>
+        <p class="mt-1 text-sm">{{ flashMessages.get('video_uploaded') }}</p>
+      </div>
+      <button type="button" data-dismiss-toast class="grid size-8 shrink-0 place-items-center rounded-full text-emerald-700 hover:bg-emerald-100" aria-label="Fermer la notification">
+        <svg class="block size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  @end
   <header class="mb-8">
     <p class="mb-3 flex items-center gap-3 text-[.65rem] font-bold uppercase tracking-[.19em] text-[#776d73]"><span class="h-px w-7 bg-gold"></span>ESPACE ÉQUIPE</p>
     <h1 class="m-0 font-display text-[clamp(2.6rem,6vw,5rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em]">Témoignages.</h1>
@@ -30,10 +44,14 @@
       <button class="min-h-11 rounded-full bg-gold px-5 text-sm font-bold" type="submit">Ajouter pour validation</button>
     </form>
   </details>
+  <nav class="mb-4 flex flex-wrap gap-2" aria-label="Type de témoignage">
+    <a class="rounded-full border border-[#21192b]/15 px-4 py-2 text-sm font-semibold {{ selectedType === 'all' ? 'bg-gold text-[#21192b]' : 'bg-white' }}" href="?status={{ selectedStatus }}&amp;type=all">Tous les formats</a>
+    <a class="rounded-full border border-[#21192b]/15 px-4 py-2 text-sm font-semibold {{ selectedType === 'video' ? 'bg-gold text-[#21192b]' : 'bg-white' }}" href="?status=all&amp;type=video">Témoignages vidéo</a>
+  </nav>
   <nav class="mb-6 flex flex-wrap gap-2" aria-label="Statut des témoignages">
     @let(filters = [{value:'pending',label:'À examiner'},{value:'held',label:'À conserver'},{value:'approved',label:'Approuvés'},{value:'published',label:'Publiés'},{value:'rejected',label:'Rejetés'},{value:'withdrawn',label:'Consentement retiré'},{value:'all',label:'Tous'}])
     @each(filter in filters)
-      <a class="rounded-full border border-[#21192b]/15 px-4 py-2 text-sm font-semibold {{ selectedStatus === filter.value ? 'bg-gold text-[#21192b]' : 'bg-white' }}" href="?status={{ filter.value }}" aria-current="{{ selectedStatus === filter.value ? 'page' : 'false' }}">{{ filter.label }}</a>
+      <a class="rounded-full border border-[#21192b]/15 px-4 py-2 text-sm font-semibold {{ selectedStatus === filter.value ? 'bg-gold text-[#21192b]' : 'bg-white' }}" href="?status={{ filter.value }}&amp;type={{ selectedType }}" aria-current="{{ selectedStatus === filter.value ? 'page' : 'false' }}">{{ filter.label }}</a>
     @end
   </nav>
   <section class="grid gap-4" aria-label="Témoignages">
@@ -58,12 +76,14 @@
           @each(action in actions)
             @form({route:'dashboard.testimonials.workflow', routeParams:{id:submission.id}, method:'POST'})
               <input type="hidden" name="return_status" value="{{ selectedStatus }}" />
+              <input type="hidden" name="return_type" value="{{ selectedType }}" />
               <button class="min-h-10 rounded-full border border-[#21192b]/15 px-4 text-sm font-semibold hover:border-gold" name="action" value="{{ action.value }}" type="submit">{{ action.label }}</button>
             @end
           @end
           @if(submission.publication_consent)
             @form({route:'dashboard.testimonials.workflow', routeParams:{id:submission.id}, method:'POST'})
               <input type="hidden" name="return_status" value="{{ selectedStatus }}" />
+              <input type="hidden" name="return_type" value="{{ selectedType }}" />
               <button class="min-h-10 rounded-full px-4 text-sm font-semibold text-[#76565c] hover:underline" name="action" value="withdraw" type="submit">Retirer le consentement</button>
             @end
           @end

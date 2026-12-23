@@ -1,10 +1,46 @@
 import Alpine from 'alpinejs'
 
+function showVideoSizeToast() {
+  document.querySelector('[data-video-size-toast]')?.remove()
+  const toast = document.createElement('div')
+  toast.dataset.videoSizeToast = ''
+  toast.className = 'fixed right-4 top-4 z-50 flex max-w-[calc(100vw-2rem)] items-start gap-3 rounded-2xl border border-rose-300 bg-white p-4 text-[#44232a] shadow-xl sm:right-6 sm:max-w-sm'
+  toast.setAttribute('role', 'alert')
+  const icon = document.createElement('span')
+  icon.className = 'flex size-8 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-700'
+  icon.innerHTML = '<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>'
+  icon.setAttribute('aria-hidden', 'true')
+  const message = document.createElement('div')
+  const title = document.createElement('p')
+  title.className = 'm-0 text-sm font-bold'
+  title.textContent = 'Vidéo trop volumineuse'
+  const detail = document.createElement('p')
+  detail.className = 'mb-0 mt-1 text-sm text-[#6e424a]'
+  detail.textContent = 'Aucune vidéo n’a été importée. Choisis un fichier de 20 Mo maximum.'
+  message.append(title, detail)
+  const close = document.createElement('button')
+  close.type = 'button'
+  close.className = 'flex size-8 shrink-0 items-center justify-center rounded-full text-rose-700 hover:bg-rose-100'
+  close.setAttribute('aria-label', 'Fermer la notification')
+  close.innerHTML = '<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>'
+  close.addEventListener('click', () => toast.remove())
+  toast.append(icon, message, close)
+  document.body.append(toast)
+  window.setTimeout(() => toast.remove(), 12000)
+}
+
 document.querySelectorAll('[data-testimony-file]').forEach((field) => {
   const input = field.querySelector('input[type="file"]')
   const name = field.querySelector('[data-file-name]')
   input?.addEventListener('change', () => {
-    if (name) name.textContent = input.files?.[0]?.name || 'Aucune vidéo sélectionnée'
+    const file = input.files?.[0]
+    if (file && file.size > 20 * 1024 * 1024) {
+      input.value = ''
+      if (name) name.textContent = 'Aucune vidéo sélectionnée'
+      showVideoSizeToast()
+      return
+    }
+    if (name) name.textContent = file?.name || 'Aucune vidéo sélectionnée'
   })
 })
 
@@ -127,7 +163,7 @@ Alpine.data('mobileNav', function () {
   return {
     open: false,
     openDropdown: null,
-    mobileGroups: { programme: false, parole: false, aide: false },
+    mobileGroups: { programme: false, parole: false, temoignages: false, aide: false },
     pathname: window.location.pathname,
     activeHomeSection: window.location.hash.slice(1) || 'accueil',
     sectionObserver: null,
@@ -158,7 +194,7 @@ Alpine.data('mobileNav', function () {
     close() {
       this.open = false
       this.openDropdown = null
-      this.mobileGroups = { programme: false, parole: false, aide: false }
+      this.mobileGroups = { programme: false, parole: false, temoignages: false, aide: false }
     },
     showDropdown(group) { this.openDropdown = group },
     closeDropdown(group) { if (this.openDropdown === group) this.openDropdown = null },
