@@ -14,11 +14,24 @@
     <section id="rencontres" class="bg-[#101019] py-[clamp(4rem,9svh,7rem)] text-warm-white">
       <div class="mx-auto w-full max-w-[1360px] px-5 sm:px-8 xl:px-12">
         <div class="mb-10"><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#b5aeb2]"><span class="h-px w-7 bg-gold"></span>CHAQUE SEMAINE</p><h2 class="m-0 font-display text-[clamp(2.8rem,6vw,5.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em]">Nos rendez-vous</h2></div>
-        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <article class="rounded-2xl border border-white/12 bg-white/[.045] p-6 shadow-[0_18px_48px_rgb(0_0_0_/_0.18)]"><p class="mb-3 text-[.65rem] font-bold uppercase tracking-[.16em] text-gold">Mercredi · 17h30–19h30</p><h3 class="m-0 font-display text-[1.35rem] font-bold uppercase">Étude biblique</h3><p class="mb-0 mt-3 text-[.82rem] leading-[1.7] text-white/65">Un temps pour découvrir les Écritures et avancer ensemble dans la foi.</p></article>
-          <article class="rounded-2xl border border-white/12 bg-white/[.045] p-6 shadow-[0_18px_48px_rgb(0_0_0_/_0.18)]"><p class="mb-3 text-[.65rem] font-bold uppercase tracking-[.16em] text-gold">Vendredi · 17h30–19h30</p><h3 class="m-0 font-display text-[1.35rem] font-bold uppercase">Culte d’intercession</h3><p class="mb-0 mt-3 text-[.82rem] leading-[1.7] text-white/65">Un rendez-vous de prière pour les familles et la communauté.</p></article>
-          <article class="rounded-2xl border border-white/12 bg-white/[.045] p-6 shadow-[0_18px_48px_rgb(0_0_0_/_0.18)]"><p class="mb-3 text-[.65rem] font-bold uppercase tracking-[.16em] text-gold">Samedi · 17h–19h</p><h3 class="m-0 font-display text-[1.35rem] font-bold uppercase">Rencontre jeunesse</h3><p class="mb-0 mt-3 text-[.82rem] leading-[1.7] text-white/65">Un espace pour se retrouver, grandir dans la foi et avancer ensemble.</p></article>
-          <article class="rounded-2xl border border-white/12 bg-white/[.045] p-6 shadow-[0_18px_48px_rgb(0_0_0_/_0.18)]"><p class="mb-3 text-[.65rem] font-bold uppercase tracking-[.16em] text-gold">Dimanche · 08h–10h30</p><h3 class="m-0 font-display text-[1.35rem] font-bold uppercase">Célébration & Ecodim</h3><p class="mb-0 mt-3 text-[.82rem] leading-[1.7] text-white/65">Un culte pour toute la famille, avec un temps adapté aux enfants.</p></article>
+        @let(weeklyMeetings = [
+          { title: 'Étude biblique', schedule: 'Mercredi · 17h30–19h30', image: '/images/etude-biblique.jpg', description: 'Un temps pour découvrir les Écritures et avancer ensemble dans la foi.' },
+          { title: 'Culte d’intercession', schedule: 'Vendredi · 17h30–19h30', image: '/images/intercession.jpg', description: 'Un rendez-vous de prière pour les familles et la communauté.' },
+          { title: 'Rencontre jeunesse', schedule: 'Samedi · 17h–19h', image: '/images/jeunesse.jpg', description: 'Un espace pour se retrouver, grandir dans la foi et avancer ensemble.' },
+          { title: 'Culte dominical', schedule: 'Dimanche · 08h–10h30', image: '/images/culte-dominical.jpg', description: 'Un culte de célébration pour toute la communauté.' },
+          { title: 'Ecodim', schedule: 'Dimanche', image: '/images/ecodim.jpg', description: 'Un temps de découverte et de transmission adapté aux enfants.' }
+        ])
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          @each(meeting in weeklyMeetings)
+            <article class="overflow-hidden rounded-2xl border border-white/12 bg-white/[.045] shadow-[0_18px_48px_rgb(0_0_0_/_0.18)]">
+              <div class="h-48 overflow-hidden sm:h-56"><img class="size-full object-cover" src="{{ meeting.image }}" alt="{{ meeting.title }}" loading="lazy" /></div>
+              <div class="p-6">
+                <p class="mb-3 text-[.65rem] font-bold uppercase tracking-[.16em] text-gold">{{ meeting.schedule }}</p>
+                <h3 class="m-0 font-display text-[1.35rem] font-bold uppercase">{{ meeting.title }}</h3>
+                <p class="mb-0 mt-3 text-[.82rem] leading-[1.7] text-white/65">{{ meeting.description }}</p>
+              </div>
+            </article>
+          @end
         </div>
       </div>
     </section>
