@@ -93,7 +93,8 @@ export function nextWeeklyMeeting(now = DateTime.now()) {
     { weekday: 3, title: 'Étude biblique', start: '17:30', end: '19:30' },
     { weekday: 5, title: 'Culte d’intercession', start: '17:30', end: '19:30' },
     { weekday: 6, title: 'Rencontre jeunesse', start: '17:00', end: '19:00' },
-    { weekday: 7, title: 'Célébration & Ecodim', start: '08:00', end: '10:30' },
+    { weekday: 7, title: 'Culte dominical', start: '08:00', end: '10:30' },
+    { weekday: 7, title: 'Ecodim', start: '08:00', end: '10:30' },
   ]
   return meetings.map((meeting) => {
     const [hour, minute] = meeting.start.split(':').map(Number)
