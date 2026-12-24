@@ -15,16 +15,16 @@
       <div class="mx-auto w-full max-w-[1360px] px-5 sm:px-8 xl:px-12">
         <div class="mb-10"><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#b5aeb2]"><span class="h-px w-7 bg-gold"></span>CHAQUE SEMAINE</p><h2 class="m-0 font-display text-[clamp(2.8rem,6vw,5.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em]">Nos rendez-vous</h2></div>
         @let(weeklyMeetings = [
-          { title: 'Étude biblique', schedule: 'Mercredi · 17h30–19h30', image: '/images/etude-biblique.jpg', description: 'Un temps pour découvrir les Écritures et avancer ensemble dans la foi.' },
-          { title: 'Culte d’intercession', schedule: 'Vendredi · 17h30–19h30', image: '/images/intercession.jpg', description: 'Un rendez-vous de prière pour les familles et la communauté.' },
-          { title: 'Rencontre jeunesse', schedule: 'Samedi · 17h–19h', image: '/images/jeunesse.jpg', description: 'Un espace pour se retrouver, grandir dans la foi et avancer ensemble.' },
-          { title: 'Culte dominical', schedule: 'Dimanche · 08h–10h30', image: '/images/culte-dominical.jpg', description: 'Un culte de célébration pour toute la communauté.' },
-          { title: 'Ecodim', schedule: 'Dimanche', image: '/images/ecodim.jpg', description: 'Un temps de découverte et de transmission adapté aux enfants.' }
+          { title: 'Étude biblique', schedule: 'Mercredi · 17h30–19h30', image: '/images/etude-biblique.jpg', description: 'Approfondissons ensemble la Parole de Dieu, posons nos questions et découvrons comment vivre les enseignements des Écritures au quotidien.' },
+          { title: 'Culte d’intercession', schedule: 'Vendredi · 17h30–19h30', image: '/images/intercession.jpg', description: "Unissons nos voix dans la prière pour nos familles, notre église, notre nation et tous ceux qui ont besoin de l'intervention de Dieu." },
+          { title: 'Rencontre jeunesse', schedule: 'Samedi · 17h–19h', image: '/images/jeunesse.jpg', description: 'Un rendez-vous pour une jeunesse qui désire connaître Dieu, affermir sa foi, partager ses expériences et grandir ensemble dans sa marche avec Christ.' },
+          { title: 'Culte dominical', schedule: 'Dimanche · 08h–10h30', image: '/images/culte-dominical.jpg', description: "Retrouvons-nous pour célébrer Dieu, recevoir sa Parole, l'adorer et partager un moment de communion fraternelle." },
+          { title: 'Ecodim', schedule: 'Dimanche · 08h–10h30', image: '/images/ecodim.jpg', description: "Parce que les enfants aussi ont leur place dans la maison de Dieu, l'Ecodim leur permet de découvrir la Bible, d'apprendre à connaître Jésus et de grandir dans la foi à travers des enseignements adaptés à leur âge." }
         ])
         <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           @each(meeting in weeklyMeetings)
-            <article class="overflow-hidden rounded-2xl border border-white/12 bg-white/[.045] shadow-[0_18px_48px_rgb(0_0_0_/_0.18)]">
-              <div class="h-48 overflow-hidden sm:h-56"><img class="size-full object-cover" src="{{ meeting.image }}" alt="{{ meeting.title }}" loading="lazy" /></div>
+            <article class="group overflow-hidden rounded-2xl border border-white/12 bg-white/[.045] shadow-[0_18px_48px_rgb(0_0_0_/_0.18)] transition duration-300 hover:-translate-y-1 hover:border-gold/45 hover:bg-white/[.07] motion-reduce:transform-none motion-reduce:transition-none">
+              <div class="h-48 overflow-hidden sm:h-56"><img class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none" src="{{ meeting.image }}" alt="{{ meeting.title }}" loading="lazy" /></div>
               <div class="p-6">
                 <p class="mb-3 text-[.65rem] font-bold uppercase tracking-[.16em] text-gold">{{ meeting.schedule }}</p>
                 <h3 class="m-0 font-display text-[1.35rem] font-bold uppercase">{{ meeting.title }}</h3>
