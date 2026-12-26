@@ -1,19 +1,13 @@
-@layouts.marketing()
-  <div class="home">
-    <article class="prose-card">
-      <div class="pc-top">
-        <span class="pc-status mono tag" style="color: #c0392b;">
-          <span class="dot"></span>
-          {{ error.code || 500 }}
-        </span>
+@layouts.marketing({ title: 'Erreur temporaire — LABORNEPEV' })
+  <main id="main" class="flex min-h-[100svh] items-center bg-night py-14 text-warm-white">
+    <section class="mx-auto w-full max-w-[1360px] px-5 sm:px-8 xl:px-12">
+      <p class="mb-5 flex items-center gap-3 text-[.68rem] font-bold uppercase tracking-[.2em] text-white/65"><span class="h-px w-8 bg-gold"></span>ERREUR {{ error.code || 500 }}</p>
+      <h1 class="m-0 max-w-[14ch] font-display text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold uppercase leading-[.94] tracking-[-.045em] [text-wrap:balance]">Un souci est survenu.</h1>
+      <p class="mb-0 mt-5 max-w-[38rem] text-[1rem] leading-[1.75] text-white/70">Nous n’avons pas pu afficher cette page pour le moment. Réessaie dans quelques instants.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-[.82rem] font-bold text-[#171018] transition hover:-translate-y-0.5 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="/">Retour à l’accueil <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="pc-lead">
-        <span>Something broke.</span>
-        <em>The server hit an unexpected error.</em>
-      </div>
-      <p class="pc-para">
-        Try again in a moment. If the problem persists, check the server logs for the underlying exception.
-      </p>
-    </article>
-  </div>
+    </section>
+  </main>
+
 @end
