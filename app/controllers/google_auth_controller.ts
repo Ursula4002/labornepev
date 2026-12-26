@@ -14,9 +14,7 @@ export default class GoogleAuthController {
     }
 
     session.put('redirect.previousUrl', '/login')
-    return ally.use('google').redirect((request) => {
-      request.param('prompt', 'select_account')
-    })
+    return ally.use('google').redirect()
   }
 
   async callback({ ally, auth, response, session }: HttpContext) {
