@@ -1,0 +1,179 @@
+@layouts.app({ title: label })
+  <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="mb-3 flex items-center gap-3 text-[.65rem] font-bold uppercase tracking-[.19em] text-[#776d73]"><span class="h-px w-7 bg-gold"></span>GESTION DU SITE</p>
+      <h1 class="m-0 font-display text-[clamp(2.4rem,6vw,4.5rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em]">{{ label }}.</h1>
+      <p class="mb-0 mt-4 max-w-[42rem] text-[.88rem] leading-[1.7] text-[#6e666c]">Ajoute, modifie et publie les contenus qui apparaissent dans cette rubrique du site.</p>
+    </div>
+    <a class="inline-flex min-h-11 w-fit items-center justify-center rounded-full border border-[#21192b]/15 px-4 text-[.76rem] font-semibold text-[#21192b] transition hover:border-gold hover:text-[#8b6b43]" href="/dashboard">Retour à la vue d’ensemble</a>
+  </div>
+
+  @if(!databaseReady)
+    <div class="mb-6 rounded-2xl border border-[#e7c98e] bg-[#fff8e9] p-5 text-[.84rem] leading-relaxed text-[#6d5222]">
+      La table des contenus n’existe pas encore. Exécute la migration avec <code class="rounded bg-white/70 px-1.5 py-1">node ace migration:run</code>, puis recharge cette page.
+    </div>
+  @end
+
+  <details class="group mb-8">
+    <summary class="inline-flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 rounded-full bg-gold px-5 text-sm font-bold text-[#21192b] transition hover:bg-amber-300">
+      <span aria-hidden="true">＋</span> Ajouter un {{ singular }}
+    </summary>
+    <div class="mt-4 overflow-hidden rounded-[1.35rem] border border-[#21192b]/10 bg-white shadow-[0_14px_40px_rgb(20_16_27_/_0.05)]">
+    <div class="flex items-center justify-between border-b border-[#21192b]/8 px-5 py-3 sm:px-7">
+      <h2 class="m-0 text-base font-semibold">Ajouter un {{ singular }}</h2>
+      <button type="button" aria-label="Fermer le formulaire" class="grid size-9 place-items-center rounded-full text-xl text-[#6e666c] hover:bg-paper" onclick="this.closest('details').open = false">×</button>
+    </div>
+    <div class="p-5 sm:p-7">
+      <form action="/dashboard/content/{{ page }}" method="POST" enctype="multipart/form-data" class="grid gap-4 sm:grid-cols-2">
+        {{ csrfField() }}
+        <label class="-order-2 grid gap-1.5 text-[.76rem] font-semibold {{ kind === 'program' ? 'sm:col-span-2' : '' }}">Titre
+          <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none transition focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="title" required minlength="3" maxlength="180" />
+        </label>
+        @if(kind !== 'program')
+          <label class="grid gap-1.5 text-[.76rem] font-semibold">Orateur
+            <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="speaker" maxlength="140" />
+          </label>
+          <label class="grid gap-1.5 text-[.76rem] font-semibold">Thème
+            <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="theme" maxlength="180" />
+          </label>
+        @end
+        @if(kind === 'program')
+          <label class="grid gap-1.5 text-[.76rem] font-semibold">Date du prochain programme
+            <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal" name="starts_at" type="date" required />
+          </label>
+          <label class="grid gap-1.5 text-[.76rem] font-semibold">Heure de début
+            <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="start_time" type="time" />
+          </label>
+          <label class="grid gap-1.5 text-[.76rem] font-semibold">Heure de fin
+            <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="end_time" type="time" />
+          </label>
+        @else
+          <label class="grid gap-1.5 text-[.76rem] font-semibold">Date et heure
+            <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="starts_at" type="datetime-local" />
+          </label>
+        @end
+        <label class="grid gap-1.5 text-[.76rem] font-semibold">Lieu
+          <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="location" maxlength="240" />
+        </label>
+        @if(kind !== 'program')
+          <label class="-order-1 grid gap-1.5 text-[.76rem] font-semibold">Lien vidéo
+            <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="video_url" type="url" placeholder="https://…" />
+          </label>
+        @end
+        @let(coverUrl = '')
+        @include('partials/admin_cover_input')
+        <label class="grid gap-1.5 text-[.76rem] font-semibold sm:col-span-2">Description
+          <textarea class="min-h-24 resize-y rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal outline-none focus:border-[#9a671f] focus:ring-2 focus:ring-[#9a671f]/20" name="description" maxlength="5000"></textarea>
+        </label>
+        <div class="flex flex-wrap gap-3 sm:col-span-2">
+          <button class="inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-bold text-[#171018] transition hover:bg-amber-300" type="submit" name="intent" value="publish">Publier sur le site</button>
+          <button class="inline-flex min-h-11 items-center justify-center rounded-full border border-[#21192b]/15 px-5 text-sm font-semibold" type="submit" name="intent" value="draft">Enregistrer en brouillon</button>
+        </div>
+      </form>
+    </div>
+    </div>
+  </details>
+
+  <section aria-labelledby="entries-title">
+    <form method="GET" class="mb-5 flex flex-wrap items-end gap-3">
+      <label class="grid flex-1 gap-1 text-sm font-semibold">Rechercher
+        <input name="q" value="{{ filters.search }}" placeholder="Titre, orateur, thème" class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3" />
+      </label>
+      <label class="grid gap-1 text-sm font-semibold">Statut
+        <select name="status" class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3">
+          <option value="all" {{ filters.status === 'all' ? 'selected' : '' }}>Tous</option>
+          <option value="published" {{ filters.status === 'published' ? 'selected' : '' }}>Publié</option>
+          <option value="draft" {{ filters.status === 'draft' ? 'selected' : '' }}>Brouillon</option>
+          <option value="archived" {{ filters.status === 'archived' ? 'selected' : '' }}>Archivé</option>
+        </select>
+      </label>
+      @if(kind === 'event')
+        <label class="grid gap-1 text-sm font-semibold">Période
+          <select name="period" class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3">
+            <option value="all" {{ filters.period === 'all' ? 'selected' : '' }}>Toutes</option>
+            <option value="upcoming" {{ filters.period === 'upcoming' ? 'selected' : '' }}>À venir</option>
+            <option value="past" {{ filters.period === 'past' ? 'selected' : '' }}>Passés</option>
+          </select>
+        </label>
+      @end
+      <button class="min-h-11 rounded-full bg-gold px-5 text-sm font-bold" type="submit">Filtrer</button>
+      <a class="min-h-11 px-2 py-3 text-sm" href="/dashboard/content/{{ page }}">Effacer</a>
+    </form>
+    <div class="mb-4 flex items-end justify-between gap-3">
+      <div><p class="mb-2 text-[.65rem] font-bold uppercase tracking-[.17em] text-[#8b6b43]">CONTENU ENREGISTRÉ</p><h2 id="entries-title" class="m-0 font-display text-[clamp(1.8rem,4vw,2.8rem)] font-extrabold uppercase leading-none tracking-[-.035em]">{{ entries.length }} élément{{ entries.length === 1 ? '' : 's' }}</h2></div>
+    </div>
+
+    @if(entries.length)
+      <div class="grid gap-4">
+        @each(entry in entries)
+          <details class="overflow-hidden rounded-[1.25rem] border border-[#21192b]/10 bg-white shadow-[0_10px_30px_rgb(20_16_27_/_0.04)]">
+            <summary class="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-6">
+              <span><span class="block font-semibold text-[#21192b]">{{ entry.title }}</span><span class="mt-1 block text-[.7rem] text-[#777078]">
+                {{ entry.is_published ? 'Publié' : 'Brouillon' }}
+                @if(entry.startsAtLabel)
+                  · {{ entry.startsAtLabel }}
+                @end
+              </span></span>
+              <span class="rounded-full px-3 py-1 text-[.64rem] font-bold uppercase tracking-[.1em] {{ entry.is_published ? 'bg-[#eaf4eb] text-[#3c6742]' : 'bg-[#fff5e2] text-[#87602a]' }}">{{ entry.is_archived ? 'Archivé' : entry.is_published ? 'En ligne' : 'Brouillon' }}</span>
+            </summary>
+            <div class="border-t border-[#21192b]/8 p-5 sm:p-6">
+              <div class="grid gap-4 sm:grid-cols-2">
+              <form action="/dashboard/content/{{ page }}/{{ entry.id }}/edit" method="POST" enctype="multipart/form-data" class="contents">
+                {{ csrfField() }}
+                <label class="-order-2 grid gap-1.5 text-[.76rem] font-semibold {{ kind === 'program' ? 'sm:col-span-2' : '' }}">Titre
+                  <input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal" name="title" value="{{ entry.title }}" required minlength="3" maxlength="180" />
+                </label>
+                @if(kind !== 'program')
+                  <label class="grid gap-1.5 text-[.76rem] font-semibold">Orateur<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="speaker" value="{{ entry.speaker || '' }}" maxlength="140" /></label>
+                  <label class="grid gap-1.5 text-[.76rem] font-semibold">Thème<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="theme" value="{{ entry.theme || '' }}" maxlength="180" /></label>
+                @end
+                @if(kind === 'program')
+                  <label class="grid gap-1.5 text-[.76rem] font-semibold">Date du prochain programme<input class="min-h-11 rounded-lg border border-[#21192b]/15 bg-white px-3 py-2 text-[.86rem] font-normal" name="starts_at" type="date" value="{{ (entry.startsAtInput || '').slice(0, 10) }}" required /></label>
+                  <label class="grid gap-1.5 text-[.76rem] font-semibold">Heure de début<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="start_time" type="time" value="{{ entry.start_time || '' }}" /></label>
+                  <label class="grid gap-1.5 text-[.76rem] font-semibold">Heure de fin<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="end_time" type="time" value="{{ entry.end_time || '' }}" /></label>
+                @else
+                  <label class="grid gap-1.5 text-[.76rem] font-semibold">Date et heure<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="starts_at" type="datetime-local" value="{{ entry.startsAtInput || '' }}" /></label>
+                @end
+                <label class="grid gap-1.5 text-[.76rem] font-semibold">Lieu<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="location" value="{{ entry.location || '' }}" maxlength="240" /></label>
+                @if(kind !== 'program')
+                  <label class="-order-1 grid gap-1.5 text-[.76rem] font-semibold">Lien vidéo<input class="min-h-11 rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="video_url" type="url" value="{{ entry.video_url || '' }}" /></label>
+                @end
+                @let(coverUrl = entry.image_url || '')
+                @include('partials/admin_cover_input')
+                <label class="grid gap-1.5 text-[.76rem] font-semibold sm:col-span-2">Description<textarea class="min-h-24 resize-y rounded-lg border border-[#21192b]/15 px-3 py-2 text-[.86rem] font-normal" name="description" maxlength="5000">{{ entry.description || '' }}</textarea></label>
+                <label class="flex items-center gap-2 text-[.76rem] font-semibold"><input class="size-4 accent-[#9a671f]" name="is_published" type="checkbox" {{ entry.is_published ? 'checked' : '' }} /> Publier sur le site</label>
+                <div class="sm:col-span-2">
+                  <button class="inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-5 text-[.76rem] font-bold text-[#171018] transition hover:bg-amber-300" type="submit">Enregistrer les modifications</button>
+                </div>
+              </form>
+              <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:justify-end">
+                @if(entry.is_archived)
+                  @form({ route: 'dashboard.content.workflow', routeParams: {kind: page, id: entry.id}, method: 'POST' })
+                    <button name="action" value="restore" class="min-h-11 rounded-full border border-[#21192b]/15 px-4 text-sm font-semibold" type="submit">Restaurer en brouillon</button>
+                  @end
+                @else
+                  @form({ route: 'dashboard.content.workflow', routeParams: {kind: page, id: entry.id}, method: 'POST' })
+                    <button name="action" value="{{ entry.is_published ? 'unpublish' : 'publish' }}" class="min-h-11 rounded-full border border-[#21192b]/15 px-4 text-sm font-semibold" type="submit">{{ entry.is_published ? 'Dépublier' : 'Publier' }}</button>
+                  @end
+                  @form({ route: 'dashboard.content.workflow', routeParams: {kind: page, id: entry.id}, method: 'POST' })
+                    <button name="action" value="archive" class="min-h-11 rounded-full border border-[#21192b]/15 px-4 text-sm font-semibold" type="submit">Archiver</button>
+                  @end
+                @end
+                @form({ route: 'dashboard.content.destroy', routeParams: { kind: page, id: entry.id }, method: 'DELETE' })
+                  <button class="inline-flex min-h-11 items-center justify-center rounded-full border border-red-300 px-5 text-[.76rem] font-semibold text-red-700 transition hover:bg-red-50" type="submit">Supprimer</button>
+                @end
+              </div>
+              </div>
+            </div>
+          </details>
+        @end
+      </div>
+    @else
+      <div class="rounded-[1.35rem] border border-dashed border-[#21192b]/20 bg-white/70 px-6 py-14 text-center">
+        <span class="mx-auto mb-4 grid size-12 place-items-center rounded-full bg-[#fff5e2] text-[#8b6b43]" aria-hidden="true">＋</span>
+        <h3 class="m-0 font-display text-xl font-bold uppercase tracking-[-.02em]">Aucun contenu pour l’instant</h3>
+        <p class="mb-0 mt-2 text-[.82rem] text-[#746c72]">Ajoute un premier {{ singular }} avec le formulaire ci-dessus.</p>
+      </div>
+    @end
+  </section>
+@end

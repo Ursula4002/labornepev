@@ -1,0 +1,15 @@
+<dialog id="teaching-video-dialog" class="m-0 h-dvh max-h-none w-screen max-w-none overflow-auto bg-[#0b0a12] p-0 text-white backdrop:bg-black">
+  <div class="flex min-h-dvh flex-col">
+    <header class="flex items-center justify-between gap-4 px-4 py-3 sm:px-8">
+      <p class="m-0 text-sm font-semibold sm:text-base">Regarder la prédication</p>
+      <button type="button" data-close-video class="grid size-11 shrink-0 place-items-center rounded-full border border-white/25 text-2xl hover:border-gold" aria-label="Fermer la vidéo">×</button>
+    </header>
+    <div class="flex flex-1 items-center justify-center px-0 sm:px-6">
+      <div class="aspect-video w-full max-w-[1600px] overflow-hidden bg-black sm:rounded-xl" data-video-player></div>
+    </div>
+    <footer class="flex flex-wrap items-center justify-center gap-3 px-4 py-4 text-center">
+      <span class="text-sm text-white/70" data-video-help>Si la vidéo ne se lance pas, ouvre-la sur sa plateforme d’origine.</span>
+      <a data-video-source target="_blank" rel="noopener noreferrer" class="rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-[#171018]">Ouvrir la vidéo d’origine ↗</a>
+    </footer>
+  </div>
+</dialog>

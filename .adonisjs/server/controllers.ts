@@ -4,6 +4,10 @@
  */
 
 export const controllers = {
-  NewAccount: () => import('#controllers/new_account_controller'),
+  AdminContent: () => import('#controllers/admin_content_controller'),
+  AdminDashboard: () => import('#controllers/admin_dashboard_controller'),
+  GoogleAuth: () => import('#controllers/google_auth_controller'),
   Session: () => import('#controllers/session_controller'),
+  TestimonialModeration: () => import('#controllers/testimonial_moderation_controller'),
+  TestimonialSubmissions: () => import('#controllers/testimonial_submissions_controller'),
 }

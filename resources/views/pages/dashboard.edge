@@ -1,17 +1,35 @@
-@layouts.app({ title: 'Dashboard' })
-  @page()
-    <div class="empty">
-      <div class="empty__mark">
-        @svg('lucide:layout-grid', { width: 22, height: 22 })
-      </div>
-      <h1>Your dashboard is ready</h1>
-      <p>
-        It's empty on purpose. A clean starting point with nothing to undo. Add your first route and component to begin.
-      </p>
-      <p class="mono" style="font-size: 12.5px; color: var(--subtle); margin-top: 4px;">
-        Start in
-        <span class="kbd">resources/views/pages/dashboard.edge</span>
-      </p>
+@layouts.app({ title: 'Vue d’ensemble' })
+  <header class="mb-9">
+    <p class="mb-3 flex items-center gap-3 text-[.65rem] font-bold uppercase tracking-[.19em] text-[#776d73]"><span class="h-px w-7 bg-gold"></span>ESPACE ÉQUIPE</p>
+    <h1 class="m-0 font-display text-[clamp(2.6rem,5vw,4.5rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em]">Vue d’ensemble.</h1>
+    <p class="mb-0 mt-4 text-sm leading-relaxed text-[#6e666c]">Retrouve les contenus du site et les prochains éléments à suivre.</p>
+  </header>
+  <section class="mb-10 grid gap-4 sm:grid-cols-2" aria-label="Résumé du site">
+    <a href="/dashboard/content/teachings" class="rounded-2xl border border-[#21192b]/8 bg-white p-5 transition-colors hover:border-gold">
+      <p class="mb-2 text-xs font-bold uppercase tracking-[.14em] text-[#776d73]">Contenus publiés</p>
+      <p class="m-0 font-display text-4xl font-bold leading-none">{{ stats.content }}</p>
+    </a>
+    <a href="/dashboard/temoignages" class="rounded-2xl border border-[#21192b]/8 bg-white p-5 transition-colors hover:border-gold">
+      <p class="mb-2 text-xs font-bold uppercase tracking-[.14em] text-[#776d73]">Témoignages à examiner</p>
+      <p class="m-0 font-display text-4xl font-bold leading-none">{{ stats.pending }}</p>
+    </a>
+  </section>
+  <section class="rounded-2xl border border-[#21192b]/10 bg-white p-5 sm:p-7" aria-labelledby="upcoming-title">
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <h2 id="upcoming-title" class="m-0 font-display text-2xl font-bold uppercase tracking-[-.03em]">Prochains rendez-vous</h2>
+      <a href="/dashboard/content/events" class="text-sm font-semibold text-[#8b6b43] hover:underline">Gérer les événements →</a>
     </div>
-  @end
+    @if(upcoming.length)
+      <ul class="m-0 grid list-none divide-y divide-[#21192b]/10 p-0">
+        @each(entry in upcoming)
+          <li class="flex flex-wrap items-center justify-between gap-2 py-4">
+            <span class="font-semibold">{{ entry.title }}</span>
+            <span class="text-sm text-[#6e666c]">{{ entry.dateLabel }}</span>
+          </li>
+        @end
+      </ul>
+    @else
+      <p class="m-0 text-sm text-[#6e666c]">Aucun rendez-vous daté à venir pour le moment.</p>
+    @end
+  </section>
 @end

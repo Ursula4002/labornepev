@@ -1,0 +1,130 @@
+@layouts.marketing({ title: 'Programmes & événements — LABORNEPEV' })
+  @include('partials/site_header')
+
+  <main id="main" class="animate-[page-enter_650ms_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none">
+    <section class="relative isolate overflow-hidden bg-night pb-20 pt-36 text-warm-white max-[640px]:pb-14 max-[640px]:pt-28">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_25%,rgb(48_112_201_/_28%),transparent_38%),radial-gradient(ellipse_at_18%_90%,rgb(199_63_112_/_18%),transparent_38%)]" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-[1360px] px-5 sm:px-8 xl:px-12">
+        <p class="mb-6 flex items-center gap-3 text-[.68rem] font-bold uppercase tracking-[.2em] text-white/65"><span class="h-px w-8 bg-gold"></span>LA VIE DE L’ÉGLISE</p>
+        <h1 class="m-0 max-w-[15ch] font-display text-[clamp(3.5rem,9vw,8rem)] font-black uppercase leading-[.88] tracking-[-.05em] [text-wrap:balance] max-[640px]:max-w-full max-[640px]:text-[clamp(1.8rem,10.4vw,3.8rem)] max-[640px]:leading-[.98]">Nos programmes<br /><em class="not-italic text-gold"> & événements.</em></h1>
+        <p class="mt-7 max-w-[42rem] text-[clamp(1rem,1.7vw,1.2rem)] leading-[1.7] text-white/75">Retrouve les rendez-vous réguliers et les prochains temps forts de la communauté.</p>
+      </div>
+    </section>
+
+    <section id="rencontres" class="bg-[#101019] py-[clamp(4rem,9svh,7rem)] text-warm-white">
+      <div class="mx-auto w-full max-w-[1360px] px-5 sm:px-8 xl:px-12">
+        <div class="mb-10"><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#b5aeb2]"><span class="h-px w-7 bg-gold"></span>CHAQUE SEMAINE</p><h2 class="m-0 font-display text-[clamp(2.8rem,6vw,5.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em] max-[640px]:text-[clamp(1.8rem,9vw,3.4rem)] max-[640px]:leading-[1]">Nos rendez-vous</h2></div>
+        @let(weeklyMeetings = [
+          { title: 'Étude biblique', schedule: 'Mercredi · 17h30–19h30', image: '/images/etude-biblique.jpg', description: 'Approfondissons ensemble la Parole de Dieu, posons nos questions et découvrons comment vivre les enseignements des Écritures au quotidien.' },
+          { title: 'Culte d’intercession', schedule: 'Vendredi · 17h30–19h30', image: '/images/intercession.jpg', description: "Unissons nos voix dans la prière pour nos familles, notre église, notre nation et tous ceux qui ont besoin de l'intervention de Dieu." },
+          { title: 'Rencontre jeunesse', schedule: 'Samedi · 17h–19h', image: '/images/jeunesse.jpg', description: 'Un rendez-vous pour une jeunesse qui désire connaître Dieu, affermir sa foi, partager ses expériences et grandir ensemble dans sa marche avec Christ.' },
+          { title: 'Culte dominical', schedule: 'Dimanche · 08h–10h30', image: '/images/culte-dominical.jpg', description: "Retrouvons-nous pour célébrer Dieu, recevoir sa Parole, l'adorer et partager un moment de communion fraternelle." },
+          { title: 'Ecodim', schedule: 'Dimanche · 08h–10h30', image: '/images/ecodim.jpg', description: "Parce que les enfants aussi ont leur place dans la maison de Dieu, l'Ecodim leur permet de découvrir la Bible, d'apprendre à connaître Jésus et de grandir dans la foi à travers des enseignements adaptés à leur âge." }
+        ])
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          @each(meeting in weeklyMeetings)
+            <article class="group overflow-hidden rounded-2xl border border-white/12 bg-white/[.045] shadow-[0_18px_48px_rgb(0_0_0_/_0.18)] transition duration-300 hover:-translate-y-1 hover:border-gold/45 hover:bg-white/[.07] motion-reduce:transform-none motion-reduce:transition-none">
+              <div class="h-48 overflow-hidden sm:h-56"><img class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none" src="{{ meeting.image }}" alt="{{ meeting.title }}" loading="lazy" /></div>
+              <div class="p-6">
+                <p class="mb-3 text-[.65rem] font-bold uppercase tracking-[.16em] text-gold">{{ meeting.schedule }}</p>
+                <h3 class="m-0 font-display text-[1.35rem] font-bold uppercase">{{ meeting.title }}</h3>
+                <p class="mb-0 mt-3 text-[.82rem] leading-[1.7] text-white/65">{{ meeting.description }}</p>
+              </div>
+            </article>
+          @end
+        </div>
+      </div>
+    </section>
+
+    <section id="programmes-a-venir" class="bg-[#101019] py-[clamp(3rem,7svh,6rem)] text-warm-white">
+      <div class="mx-auto max-w-[1360px] px-5 sm:px-8 xl:px-12">
+        <p class="mb-4 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-white/65"><span class="h-px w-7 bg-gold"></span>À L’AGENDA</p>
+        <h2 class="mb-7 font-display text-[clamp(2rem,5vw,4rem)] font-extrabold uppercase leading-tight">Programmes à venir</h2>
+        @if(programs.length)
+          <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            @each(program in programs)
+              <article class="overflow-hidden rounded-2xl border border-white/15 bg-white/5">
+                @if(program.image_url)
+                  <button type="button" class="group relative block w-full cursor-zoom-in bg-[#17131e] text-left" data-open-flyer="{{ program.image_url }}" data-flyer-title="{{ program.title }}" aria-label="Ouvrir l’affiche de {{ program.title }}">
+                    <span class="block overflow-hidden">
+                      <img class="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105 group-active:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none sm:h-56 xl:h-64" src="{{ program.image_url }}" alt="Affiche de {{ program.title }}" loading="lazy" />
+                    </span>
+                    <span class="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/70 px-3 py-1.5 text-xs font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:hidden motion-reduce:transition-none">Agrandir ↗</span>
+                  </button>
+                @end
+                <div class="p-5">
+                  <p class="mb-2 text-xs font-bold text-gold">{{ program.eventDate }} · {{ program.eventTime }}</p>
+                  <h3 class="font-display text-xl font-bold">{{ program.title }}</h3>
+                  @if(program.description)
+                    <p class="mt-2 text-sm text-white/70">{{ program.description }}</p>
+                  @end
+                  @if(program.location)
+                    <p class="mt-2 text-xs text-white/65">{{ program.location }}</p>
+                  @end
+                </div>
+              </article>
+            @end
+          </div>
+        @else
+          @if(featuredProgramInNext)
+            <p class="text-sm text-white/65">Aucun autre programme n'est annoncé pour le moment.</p>
+          @else
+            <p class="text-sm text-white/65">Aucun programme particulier annoncé pour le moment.</p>
+          @end
+        @end
+      </div>
+    </section>
+
+    <section id="evenements" class="bg-paper py-[clamp(4rem,9svh,7rem)] text-[#17131a]">
+      <div class="mx-auto max-w-[1360px] px-5 sm:px-8 xl:px-12">
+        <div class="mb-10 min-w-0"><p class="mb-5 flex items-center gap-3 text-[.66rem] font-bold uppercase tracking-[.19em] text-[#6f6870]"><span class="h-px w-7 bg-gold"></span>À NE PAS MANQUER</p><h2 class="m-0 max-w-full font-display text-[clamp(2.8rem,6vw,5.8rem)] font-extrabold uppercase leading-[.9] tracking-[-.045em] [overflow-wrap:anywhere] max-[640px]:text-[clamp(1.8rem,9vw,3.4rem)] max-[640px]:leading-[1]">Prochain rendez-vous</h2></div>
+        @if(events.length)
+        <article class="grid overflow-hidden rounded-[1.5rem] bg-[#13111b] text-warm-white shadow-[0_24px_70px_rgb(20_16_27_/_0.16)] lg:grid-cols-[.9fr_1.1fr]">
+          <div class="relative min-h-[21rem] overflow-hidden"><img class="absolute inset-0 size-full object-cover [object-position:50%_56%]" src="{{ events[0].image_url || '/images/worship-crowd.jpg' }}" alt="{{ events[0].title }}" loading="lazy" /><div class="absolute inset-0 bg-gradient-to-t from-night/75 via-night/10 to-transparent"></div>
+            @if(events[0].eventDate)
+             <div class="absolute bottom-6 left-6 grid size-[5.5rem] content-center justify-items-center rounded-2xl border border-white/30 bg-night/55 text-center shadow-xl backdrop-blur-lg"><span class="text-[.55rem] font-bold uppercase tracking-[.14em] text-gold">{{ events[0].eventMonth }}</span><span class="font-display text-[2rem] font-bold leading-none text-white">{{ events[0].eventDay }}</span><span class="mt-1 text-[.52rem] font-semibold uppercase tracking-[.1em] text-white/75">{{ events[0].eventDate.slice(0, 4) }}</span></div>
+            @end
+          </div>
+          <div class="flex flex-col items-start justify-center p-[clamp(1.8rem,4vw,3.5rem)]">
+            <p class="mb-4 flex items-center gap-2 text-[.6rem] font-bold uppercase tracking-[.15em] text-gold">{{ events[0].eventDate || 'À venir' }}
+              @if(events[0].eventTime)
+                · {{ events[0].eventTime }}
+              @end
+            </p>
+            <h3 class="m-0 min-w-0 max-w-full font-display text-[clamp(2rem,3.4vw,3.5rem)] font-bold uppercase leading-[.95] tracking-[-.03em] [overflow-wrap:anywhere]">{{ events[0].title }}</h3>
+            <p class="my-4 max-w-full text-[.85rem] leading-[1.7] text-white/70 [overflow-wrap:anywhere]">{{ events[0].description || '' }}</p>
+            @if(events[0].speaker || events[0].theme || events[0].location)
+              <dl class="grid gap-2 text-[.75rem] text-white/65"><div><dt class="inline text-white/40">Orateur</dt><dd class="ml-2 inline font-medium">{{ events[0].speaker || 'Non précisé' }}</dd></div><div><dt class="inline text-white/40">Thème</dt><dd class="ml-2 inline font-medium">{{ events[0].theme || 'Non précisé' }}</dd></div><div><dt class="inline text-white/40">Lieu</dt><dd class="ml-2 inline font-medium">{{ events[0].location || 'Non précisé' }}</dd></div></dl>
+            @end
+          </div>
+        </article>
+        @elseif(!contentConfigured)
+        <article class="grid overflow-hidden rounded-[1.5rem] bg-[#13111b] text-warm-white shadow-[0_24px_70px_rgb(20_16_27_/_0.16)] lg:grid-cols-[.9fr_1.1fr]">
+          <div class="relative min-h-[21rem] overflow-hidden"><img class="absolute inset-0 size-full object-cover [object-position:50%_56%]" src="/images/worship-crowd.jpg" alt="La communauté réunie pour un temps de célébration" loading="lazy" /><div class="absolute inset-0 bg-gradient-to-t from-night/75 via-night/10 to-transparent"></div><div class="absolute bottom-6 left-6 grid size-[5.5rem] content-center justify-items-center rounded-2xl border border-white/30 bg-night/55 text-center shadow-xl backdrop-blur-lg"><span class="text-[.55rem] font-bold uppercase tracking-[.14em] text-gold">JAN</span><span class="font-display text-[2rem] font-bold leading-none text-white">17</span><span class="mt-1 text-[.52rem] font-semibold uppercase tracking-[.1em] text-white/75">2027</span></div></div>
+          <div class="flex flex-col items-start justify-center p-[clamp(1.8rem,4vw,3.5rem)]">
+            <p class="mb-4 flex items-center gap-2 text-[.6rem] font-bold uppercase tracking-[.15em] text-gold">Dimanche · 16h00</p>
+            <h3 class="m-0 font-display text-[clamp(2rem,3.4vw,3.5rem)] font-bold uppercase leading-[.95] tracking-[-.03em]">Une soirée<br />pour raviver la foi.</h3>
+            <p class="my-4 max-w-[25rem] text-[.85rem] leading-[1.7] text-white/70">Un temps de louange, de prière et de partage pour toute la communauté.</p>
+            <dl class="grid gap-2 text-[.75rem] text-white/65"><div><dt class="inline text-white/40">Orateur</dt><dd class="ml-2 inline font-medium">Pasteur LABORNEPEV</dd></div><div><dt class="inline text-white/40">Thème</dt><dd class="ml-2 inline font-medium">Raviver la foi</dd></div><div><dt class="inline text-white/40">Lieu</dt><dd class="ml-2 inline font-medium">02 Bis, Avenue Cibimbi, Mbudi · CPA Mushie</dd></div></dl>
+          </div>
+        </article>
+        @else
+          <p class="text-[#625961]">Aucun événement à venir pour le moment.</p>
+        @end
+      </div>
+    </section>
+
+    <dialog class="m-auto max-h-[94dvh] w-[min(94vw,70rem)] overflow-auto rounded-2xl bg-[#17131e] p-3 text-white shadow-2xl backdrop:bg-black/80" data-flyer-dialog aria-label="Affiche agrandie">
+      <div class="mb-2 flex items-center justify-between gap-3">
+        <p class="m-0 truncate text-sm font-semibold" data-flyer-caption></p>
+        <button type="button" class="grid size-10 shrink-0 place-items-center rounded-full border border-white/30" data-close-flyer aria-label="Fermer l’affiche">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <img class="mx-auto max-h-[80dvh] max-w-full object-contain" data-flyer-image alt="" />
+    </dialog>
+  </main>
+
+  @include('partials/site_footer')
+@end
+
