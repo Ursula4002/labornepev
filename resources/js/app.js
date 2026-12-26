@@ -225,19 +225,19 @@ Alpine.data('heroCarousel', function () {
       {
         number: '01', category: 'Bienvenue', title: 'Une place\npour toi.',
         description: 'Découvre une communauté où la foi grandit et où chacun trouve sa place.',
-        image: '/images/worship-hero.jpg', position: '52% 48%', tint: '#b547ed', layout: 'left',
+        image: '/images/hero-priere.jpg', position: '55% 45%', tint: '#b547ed', layout: 'left',
         primaryLabel: 'Voir une prédication', primaryHref: '/enseignements', secondaryLabel: 'Découvrir l’église', secondaryHref: '#a-propos',
       },
       {
         number: '02', category: 'La foi', title: 'Dieu veut faire\nquelque chose\nde nouveau.',
         description: 'Dieu peut ouvrir un nouveau chapitre. Découvre les rencontres qui font vivre notre communauté.',
-        image: '/images/worship-crowd.jpg', position: '50% 54%', tint: '#3187f5', layout: 'left',
+        image: '/images/hero-culte-couleur.jpg', position: '50% 54%', tint: '#3187f5', layout: 'left',
         primaryLabel: 'Donner ma vie à Jésus', primaryHref: '#aide', secondaryLabel: 'Nos rencontres', secondaryHref: '/programme',
       },
       {
         number: '03', category: 'Invitation', title: 'Nous serions\nheureux de te\nrencontrer.',
         description: 'Tu veux rencontrer l’équipe ou tu as besoin d’aide ? Nous sommes là pour t’accueillir et t’écouter.',
-        image: '/images/worship-leader.jpg', position: '53% 50%', tint: '#e74c88', layout: 'split',
+        image: '/images/hero-culte-noir-blanc.jpg', position: '50% 50%', tint: '#e74c88', layout: 'split',
         primaryLabel: 'Rencontrer l’équipe', primaryHref: '#aide', secondaryLabel: 'Besoin d’aide ?', secondaryHref: '#aide',
       },
     ],

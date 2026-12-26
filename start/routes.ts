@@ -225,14 +225,17 @@ router
       'Culte d’intercession': '/images/intercession.jpg',
       'Rencontre jeunesse': '/images/jeunesse.jpg',
       'Culte dominical': '/images/culte-dominical.jpg',
-      Ecodim: '/images/ecodim.jpg',
+      'Ecodim': '/images/ecodim.jpg',
     }
     const weeklyDescriptions: Record<string, string> = {
-      'Étude biblique': 'Approfondissons ensemble la Parole de Dieu et découvrons comment vivre les Écritures au quotidien.',
-      'Culte d’intercession': 'Prions ensemble pour nos familles, notre église et tous ceux qui ont besoin de soutien.',
+      'Étude biblique':
+        'Approfondissons ensemble la Parole de Dieu et découvrons comment vivre les Écritures au quotidien.',
+      'Culte d’intercession':
+        'Prions ensemble pour nos familles, notre église et tous ceux qui ont besoin de soutien.',
       'Rencontre jeunesse': 'Un temps pour grandir dans la foi et avancer ensemble avec Christ.',
-      'Culte dominical': 'Retrouvons-nous pour célébrer Dieu, recevoir sa Parole et partager un moment de communion.',
-      Ecodim: 'Un temps adapté aux enfants pour découvrir la Bible et grandir dans la foi.',
+      'Culte dominical':
+        'Retrouvons-nous pour célébrer Dieu, recevoir sa Parole et partager un moment de communion.',
+      'Ecodim': 'Un temps adapté aux enfants pour découvrir la Bible et grandir dans la foi.',
     }
     const weeklyAppointment = publicAppointment({
       kind: 'weekly',
@@ -246,17 +249,21 @@ router
       theme: '',
     })
     const nextScheduled = entries[0] ? publicAppointment(entries[0]) : null
-    const upcomingAppointment = nextScheduled &&
-      new Date(nextScheduled.starts_at).getTime() < weekly.startsAtMillis
-      ? nextScheduled
-      : weeklyAppointment
+    const upcomingAppointment =
+      nextScheduled && new Date(nextScheduled.starts_at).getTime() < weekly.startsAtMillis
+        ? nextScheduled
+        : weeklyAppointment
     const featuredProgramInNext = upcomingAppointment.kind === 'program'
     return view.render('pages/programme', {
       contentConfigured: tableExists,
       events: upcomingAppointment ? [upcomingAppointment] : [],
       featuredProgramInNext,
       programs: entries
-        .filter((entry) => entry.kind === 'program' && (!featuredProgramInNext || entry.id !== upcomingAppointment.id))
+        .filter(
+          (entry) =>
+            entry.kind === 'program' &&
+            (!featuredProgramInNext || entry.id !== upcomingAppointment.id)
+        )
         .map(publicAppointment),
     })
   })
