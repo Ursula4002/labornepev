@@ -20,6 +20,14 @@ body { min-width: 320px; margin: 0; overflow-x: clip; background: #090912; color
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes heart-beat {
+  0%, 100% { transform: scale(1); }
+  10% { transform: scale(1.12); }
+  20% { transform: scale(1); }
+  30% { transform: scale(1.08); }
+  42% { transform: scale(1); }
+}
+
 @keyframes back-to-top-hint {
   0%, 72%, 100% { opacity: 0; transform: translateY(3px); }
   78% { opacity: .8; transform: translateY(1px); }
@@ -36,6 +44,11 @@ body { min-width: 320px; margin: 0; overflow-x: clip; background: #090912; color
 .back-to-top-cue svg { opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .heart-beat {
+    animation: heart-beat 2.2s ease-in-out infinite;
+    transform-origin: center;
+  }
+
   [data-back-to-top].is-visible .back-to-top-cue svg {
     animation: back-to-top-hint 2.8s ease-in-out infinite;
   }
