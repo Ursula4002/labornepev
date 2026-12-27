@@ -61,7 +61,9 @@ export function teachingCover(image: string | null, video: string | null): strin
   return image || ''
 }
 
-export function publicAppointment(entry: Record<string, any>) {
+export function publicAppointment<T extends Record<string, any>>(
+  entry: T
+): T & { eventDate: string; eventDay: string; eventMonth: string; eventTime: string } {
   const date = entry.starts_at ? DateTime.fromJSDate(new Date(entry.starts_at)).setZone('Africa/Kinshasa') : null
   return {
     ...entry,

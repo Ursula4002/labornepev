@@ -38,7 +38,6 @@ router
       latestTeaching,
       nextScheduledAppointment,
       upcomingPrograms,
-      upcomingEvent,
     ] = await Promise.all([
       getDailyVerse(),
       testimonialsTableExists
@@ -80,17 +79,6 @@ router
             .orderBy('starts_at', 'asc')
             .then((rows) => rows.filter((entry) => isCurrentAppointment(entry)))
         : [],
-      contentTableExists
-        ? db
-            .from('content_entries')
-            .where('kind', 'event')
-            .where('is_published', true)
-            .whereNotNull('starts_at')
-            .where('starts_at', '>=', DateTime.now().minus({ days: 2 }).toJSDate())
-            .orderBy('starts_at', 'asc')
-            .orderBy('id', 'asc')
-            .then((rows) => rows.find((entry) => isCurrentAppointment(entry)) || null)
-        : null,
     ])
     const weekly = nextWeeklyMeeting()
     const scheduled = nextScheduledAppointment
