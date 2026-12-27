@@ -6,7 +6,7 @@ const allyConfig = defineConfig({
   google: services.google({
     clientId: env.get('GOOGLE_CLIENT_ID') ?? '',
     clientSecret: env.get('GOOGLE_CLIENT_SECRET')?.release() ?? '',
-    callbackUrl: `${env.get('APP_URL')}/oauth/google/callback`,
+    callbackUrl: new URL('/oauth/google/callback', env.get('APP_URL')).toString(),
     scopes: ['openid', 'userinfo.email', 'userinfo.profile'],
     prompt: 'select_account',
     disallowLocalSignup: true,
