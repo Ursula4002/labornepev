@@ -21,7 +21,8 @@ export default class SessionController {
    */
   async store({ request, auth, response, session }: HttpContext) {
     const { email, password } = await request.validateUsing(loginValidator)
-    const user = await User.verifyCredentials(email, password)
+    const normalizedEmail = email.trim().toLowerCase()
+    const user = await User.verifyCredentials(normalizedEmail, password)
     const configuredAdminEmail = env.get('ADMIN_EMAIL')?.trim().toLowerCase()
     const isConfiguredAdmin = configuredAdminEmail === user.email.trim().toLowerCase()
 
